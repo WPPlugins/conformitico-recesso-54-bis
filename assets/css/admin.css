@@ -1,0 +1,456 @@
+/**
+ * Recesso 54-bis — Admin styles
+ */
+
+.r54b-status {
+	display: inline-block;
+	padding: 0.2rem 0.65rem;
+	border-radius: 3px;
+	font-size: 0.85rem;
+	font-weight: 600;
+	line-height: 1.4;
+	text-decoration: none;
+}
+
+a.r54b-status:hover {
+	text-decoration: none;
+	opacity: 0.85;
+}
+
+.r54b-status-pending {
+	background: #fcf9e8;
+	color: #8a6d00;
+}
+
+.r54b-status-accepted {
+	background: #edfaef;
+	color: #00611c;
+}
+
+.r54b-status-rejected {
+	background: #fcf0f1;
+	color: #8a1c1f;
+}
+
+.r54b-status-completed {
+	background: #e7f1fc;
+	color: #1d4e7a;
+}
+
+/* Empty state in the Withdrawal column on the orders screen.
+   Same box dimensions as the badges so the column lines up regardless of
+   whether the row has a request or not. */
+.r54b-status-empty {
+	background: transparent;
+	color: #999;
+}
+
+.r54b-meta-table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-bottom: 1rem;
+}
+
+.r54b-meta-table th {
+	width: 180px;
+	text-align: left;
+	padding: 0.6rem 0.75rem 0.6rem 0;
+	color: #1a1a1a;
+	font-weight: 600;
+	vertical-align: top;
+	border-bottom: 1px solid #f0f0f0;
+}
+
+.r54b-meta-table td {
+	padding: 0.6rem 0;
+	border-bottom: 1px solid #f0f0f0;
+	color: #333;
+}
+
+.r54b-details {
+	background: #f6f7f7;
+	border: 1px solid #e1e1e1;
+	padding: 1rem 1.25rem;
+	border-radius: 4px;
+}
+
+.r54b-details p:last-child {
+	margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Article 16 excluded items list inside the request detail metabox
+   ========================================================================== */
+
+.r54b-excluded-items {
+	margin: 0 0 8px;
+	padding-left: 1.25em;
+	color: #1d2327;
+}
+
+.r54b-excluded-items li {
+	margin-bottom: 4px;
+}
+
+/* ==========================================================================
+   Per-product inherited exclusion notice (product editor)
+   ========================================================================== */
+
+.form-field._r54b_excluded_field input[type="checkbox"][disabled] {
+	opacity: 0.7;
+	cursor: not-allowed;
+}
+
+.form-field._r54b_excluded_field .description {
+	display: block;
+	margin-top: 4px;
+	color: #50575e;
+}
+
+/* Withdrawal status description row: long description rendered below the
+   select, aligned with the input column instead of floating next to it. */
+.form-field.r54b-status-description-row {
+	margin-top: -8px;
+	margin-bottom: 1em;
+	padding-left: 162px; /* matches WooCommerce .form-field label width */
+}
+
+.form-field.r54b-status-description-row .description {
+	display: block;
+	color: #50575e;
+	font-style: italic;
+	line-height: 1.5;
+}
+
+@media (max-width: 782px) {
+
+	.form-field.r54b-status-description-row {
+		padding-left: 0;
+	}
+}
+
+/* ==========================================================================
+   Legal disclaimer block (settings page, right before Save)
+   ========================================================================== */
+
+.r54b-legal-disclaimer {
+	max-width: 820px;
+	margin: 18px 0 10px;
+	padding: 16px 20px;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-left: 4px solid #72aee6;
+	border-radius: 4px;
+	color: #50575e;
+	font-size: 13px;
+	line-height: 1.6;
+}
+
+.r54b-legal-disclaimer__title {
+	margin: 0 0 8px;
+	font-size: 13px;
+	font-weight: 600;
+	color: #1d2327;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.r54b-legal-disclaimer__title .dashicons {
+	color: #2271b1;
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+	line-height: 1;
+}
+
+.r54b-legal-disclaimer__body {
+	margin: 0;
+}
+
+/* ==========================================================================
+   Withdrawal link visibility how-to list
+   ========================================================================== */
+
+.r54b-link-howto {
+	margin-left: 1.25em;
+	padding-left: 0;
+}
+
+.r54b-link-howto > li {
+	margin-bottom: 14px;
+	line-height: 1.6;
+}
+
+.r54b-link-howto code {
+	background: #f0f0f1;
+	padding: 1px 6px;
+	border-radius: 3px;
+	font-size: 0.92em;
+}
+
+/* ==========================================================================
+   Tabbed settings page
+   ========================================================================== */
+
+.r54b-settings-tabs.r54b-tabs-enabled .r54b-tab-panel {
+	display: none;
+}
+
+.r54b-settings-tabs.r54b-tabs-enabled .r54b-tab-panel.is-active {
+	display: block;
+}
+
+.r54b-settings-tabs .nav-tab-wrapper {
+	margin-bottom: 1em;
+}
+/* ==========================================================================
+   Conformitico services hub
+   ========================================================================== */
+
+.r54b-conformitico-hero {
+	max-width: 820px;
+	margin: 12px 0 24px;
+	padding: 20px 24px;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-left: 4px solid #2271b1;
+	border-radius: 4px;
+}
+
+.r54b-conformitico-hero h2 {
+	margin-top: 0;
+}
+
+.r54b-conformitico-actions {
+	margin-bottom: 0;
+}
+
+.r54b-conformitico-services {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 16px;
+	max-width: 820px;
+	margin: 0 0 16px;
+	padding: 0;
+	list-style: none;
+}
+
+.r54b-conformitico-services li {
+	margin: 0;
+	padding: 16px 18px;
+	background: #fff;
+	border: 1px solid #e1e1e1;
+	border-radius: 4px;
+}
+
+.r54b-conformitico-services h3 {
+	margin: 0 0 6px;
+	font-size: 14px;
+}
+
+.r54b-conformitico-services p {
+	margin: 0;
+	color: #50575e;
+}
+
+.r54b-legal-disclaimer__cta {
+	margin: 14px 0 0;
+	padding-top: 14px;
+	border-top: 1px solid #dcdcde;
+	color: #1d2327;
+}
+
+.r54b-legal-disclaimer__action {
+	margin: 12px 0 0;
+}
+
+.r54b-legal-disclaimer__action .button .dashicons {
+	font-size: 16px;
+	line-height: 28px;
+	height: 28px;
+	vertical-align: top;
+}
+
+/* Overview page (Panoramica). */
+.r54b-overview-kpis {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	margin: 16px 0 24px;
+}
+
+/* Reuse WordPress' native .card component (border + subtle shadow); only
+   override the bits that would otherwise break the KPI flex grid. */
+.r54b-overview-card.card {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 220px;
+	min-height: 92px;
+	margin: 0;
+	padding: 18px 20px;
+	max-width: none;
+	text-decoration: none;
+	color: #1d2327;
+}
+
+.r54b-overview-card.card:hover {
+	border-color: #8c8f94;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.r54b-overview-card__value {
+	font-size: 28px;
+	font-weight: 600;
+	line-height: 1.1;
+}
+
+.r54b-overview-card__badge {
+	align-self: flex-start;
+}
+
+.r54b-overview-card__label {
+	font-weight: 600;
+}
+
+.r54b-overview-card__hint {
+	color: #646970;
+	font-size: 12px;
+}
+
+.r54b-overview-setup {
+	max-width: 720px;
+}
+
+.r54b-overview-checklist {
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.r54b-overview-checklist__item {
+	padding: 6px 0;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.r54b-overview-checklist__item .dashicons {
+	vertical-align: middle;
+}
+
+.r54b-overview-checklist__item.is-done .dashicons {
+	color: #00a32a;
+}
+
+.r54b-overview-checklist__item.is-todo .dashicons {
+	color: #dba617;
+}
+
+.r54b-overview-checklist__item.is-info .dashicons {
+	color: #787c82;
+}
+
+.r54b-overview-checklist__hint {
+	color: #646970;
+}
+
+/* Setup wizard. */
+.r54b-setup-progress {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 16px 0 24px;
+	padding: 0;
+	list-style: none;
+	counter-reset: r54b-step;
+}
+
+.r54b-setup-progress__step {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 12px;
+	background: #f0f0f1;
+	border-radius: 16px;
+	color: #646970;
+	font-size: 13px;
+}
+
+.r54b-setup-progress__step.is-current {
+	background: #2271b1;
+	color: #fff;
+}
+
+.r54b-setup-progress__step.is-done {
+	background: #e6f4ea;
+	color: #00692a;
+}
+
+.r54b-setup-progress__num {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.08);
+	font-weight: 600;
+}
+
+.r54b-setup-form {
+	max-width: 720px;
+}
+
+.r54b-setup-nav {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	margin-top: 20px;
+	padding-top: 16px;
+	border-top: 1px solid #dcdcde;
+}
+
+.r54b-setup-skip {
+	margin-left: auto;
+	color: #646970;
+}
+
+/* ==========================================================================
+   Requests list toolbar (status/date filters + CSV export)
+   ========================================================================== */
+
+/* More breathing room between the filter bar and the table, like the
+   WooCommerce orders screen. */
+.post-type-r54b_richiesta .tablenav.top {
+	margin-bottom: 12px;
+}
+
+/* Keep the filter controls vertically centred as they wrap. */
+.post-type-r54b_richiesta .tablenav .actions > select,
+.post-type-r54b_richiesta .tablenav .actions > input[type="date"],
+.post-type-r54b_richiesta .tablenav .actions .r54b-export-controls {
+	vertical-align: middle;
+	margin-bottom: 4px;
+}
+
+/* Export group: PII toggle + button, with lateral spacing from the
+   neighbouring date input and the core "Filter" button that follows. */
+.r54b-export-controls {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 8px 4px 6px;
+}
+
+.r54b-export-controls__pii {
+	white-space: nowrap;
+	color: #50575e;
+}
+
+.r54b-export-controls .button .dashicons {
+	font-size: 16px;
+	line-height: 28px;
+	height: 28px;
+	vertical-align: top;
+}

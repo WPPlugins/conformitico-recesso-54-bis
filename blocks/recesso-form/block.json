@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "conformitico/recesso-form",
+	"version": "1.0.0",
+	"title": "Recesso 54-bis — Withdrawal form",
+	"category": "widgets",
+	"icon": "undo",
+	"description": "Displays the right-of-withdrawal form (the same output as the [r54b_form] shortcode).",
+	"keywords": [ "withdrawal", "recesso", "consumer", "woocommerce" ],
+	"textdomain": "conformitico-recesso-54-bis",
+	"editorScript": "r54b-block-editor",
+	"supports": {
+		"html": false,
+		"multiple": false
+	}
+}

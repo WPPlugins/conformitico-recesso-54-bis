@@ -1,0 +1,25 @@
+<wpml-config>
+	<!--
+		Registers the admin-entered option strings as translatable so WPML and
+		Polylang (both read this file) expose them in their String Translation
+		UI. These hold legal/marketing text typed by the shop owner and are NOT
+		covered by the .pot/.po gettext files. Loco Translate handles the coded
+		strings via the bundled .pot instead.
+	-->
+	<admin-texts>
+		<key name="r54b_form_intro_text" />
+		<key name="r54b_consumer_check_text" />
+		<key name="r54b_consent_a_text" />
+		<key name="r54b_consent_b_text" />
+		<key name="r54b_status_email_body_accepted" />
+		<key name="r54b_status_email_body_rejected" />
+		<key name="r54b_status_email_body_completed" />
+		<key name="r54b_excluded_notice_title_art16m_digital" />
+		<key name="r54b_excluded_notice_body_art16m_digital" />
+		<key name="r54b_excluded_notice_title_art16l_accommodation" />
+		<key name="r54b_excluded_notice_body_art16l_accommodation" />
+		<key name="r54b_excluded_notice_title_art16_other" />
+		<key name="r54b_excluded_notice_body_art16_other" />
+		<key name="r54b_trader_address" />
+	</admin-texts>
+</wpml-config>

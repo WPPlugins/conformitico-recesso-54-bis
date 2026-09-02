@@ -1,0 +1,74 @@
+/**
+ * Standalone receipt-verification page (admin-post.php?action=r54b_verify).
+ *
+ * The page is rendered outside the theme, so this stylesheet is the only one
+ * loaded there (printed via wp_print_styles in ReceiptVerify::output_page()).
+ */
+
+body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background: #f0f0f1;
+	color: #1d2327;
+	margin: 0;
+	padding: 40px 16px;
+}
+
+.box {
+	max-width: 640px;
+	margin: 0 auto;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	padding: 28px 32px;
+}
+
+h1 {
+	font-size: 20px;
+	margin: 0 0 16px;
+}
+
+.badge {
+	display: inline-block;
+	padding: 6px 14px;
+	border-radius: 4px;
+	font-weight: 600;
+	margin-bottom: 16px;
+}
+
+.ok {
+	background: #edfaef;
+	color: #00611c;
+}
+
+.bad {
+	background: #fcf0f1;
+	color: #8a1c1f;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-top: 8px;
+}
+
+th {
+	text-align: left;
+	width: 42%;
+	padding: 8px 8px 8px 0;
+	vertical-align: top;
+	color: #50575e;
+	font-weight: 600;
+	border-bottom: 1px solid #f0f0f0;
+}
+
+td {
+	padding: 8px 0;
+	border-bottom: 1px solid #f0f0f0;
+	word-break: break-all;
+}
+
+p.note {
+	color: #50575e;
+	font-size: 13px;
+	margin-top: 20px;
+}

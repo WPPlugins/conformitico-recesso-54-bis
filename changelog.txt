@@ -1,0 +1,15 @@
+= 1.0.0 =
+* Initial public release.
+* Public two-step withdrawal form (Art. 11a(3)): read-only summary and a dedicated confirmation step, honeypot anti-spam, standalone or WooCommerce-aware.
+* Durable-medium customer acknowledgement email with SHA-256 receipt hash and an optional PDF receipt attachment.
+* Public, login-less verifiable-receipt link (HMAC-signed) with a self-contained verification page.
+* Annex I.B model withdrawal form rendered below the public form, with a printable view.
+* Checkout consents captured on both the classic checkout and the WooCommerce Checkout block (Store API), including the mandatory digital-content consent (Art. 16(m)) and early service start (Art. 14(4)(a)).
+* Article 16 exclusions: per-product and per-category "Withdrawal status" with category inheritance and a product-page exclusion notice.
+* WooCommerce order-detail withdrawal button, status notice and an informational "days left" countdown; My Account withdrawal endpoint; withdrawal block in order emails.
+* Automatic refund recording from WooCommerce (Art. 56 reminder), surfaced on the request screen.
+* Immutable, append-only audit log with a SHA-256 hash chain and an admin integrity check (portable lock; works on MySQL and SQLite).
+* Admin toolkit: requests log (custom post type) with role-based access, status management, filters, bulk actions, overview KPIs, setup wizard, dashboard widget and CSV export (protected against formula injection).
+* Native GDPR integration (personal-data exporter/eraser and privacy-policy snippet).
+* Internationalisation: English source strings with bundled Italian (it_IT) translation; WPML, Polylang and Loco Translate compatible.
+* HPOS compatible; standalone with optional WooCommerce integration.
