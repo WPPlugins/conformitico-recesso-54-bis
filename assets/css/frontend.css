@@ -393,6 +393,17 @@
 	color: #50575e;
 }
 
+/* ==========================================================================
+   My Account "Orders" list — informational withdrawal-status action
+   ========================================================================== */
+
+/* WooCommerce builds the class from the action key (r54b_status); styled as a
+   secondary, informational link rather than a full-strength button, since it
+   only points to the existing status notice on the order-detail page. */
+.woocommerce-button.r54b_status {
+	opacity: 0.75;
+}
+
 /* Optional, opt-in "by Conformitico" credit under the public form. */
 .r54b-credit {
 	margin: 1rem 0 0;

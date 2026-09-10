@@ -2,21 +2,21 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Conformitico - Recesso 54-bis 1.0.0\n"
+"Project-Id-Version: Conformitico Recesso 54-bis for WooCommerce 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/conformitico-recesso-54-bis\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-07-14T20:37:24+00:00\n"
+"POT-Creation-Date: 2026-09-10T14:48:08+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: conformitico-recesso-54-bis\n"
 
 #. Plugin Name of the plugin
 #: conformitico-recesso-54-bis.php
-msgid "Conformitico - Recesso 54-bis"
+msgid "Conformitico Recesso 54-bis for WooCommerce"
 msgstr ""
 
 #. Description of the plugin
@@ -63,7 +63,7 @@ msgid "Goods received"
 msgstr ""
 
 #: src/admin/class-auditlogpage.php:80
-#: src/admin/class-setupwizard.php:108
+#: src/admin/class-setupwizard.php:110
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -92,7 +92,7 @@ msgstr ""
 #: src/admin/class-auditlogpage.php:150
 #: src/admin/class-conformiticopage.php:52
 #: src/admin/class-overview.php:49
-#: src/admin/class-setupwizard.php:175
+#: src/admin/class-setupwizard.php:176
 msgid "You are not allowed to access this page."
 msgstr ""
 
@@ -174,12 +174,12 @@ msgid "Export to CSV"
 msgstr ""
 
 #: src/admin/class-bulkactions.php:186
-#: src/woocommerce/class-integration.php:501
+#: src/woocommerce/class-integration.php:503
 msgid "accepted"
 msgstr ""
 
 #: src/admin/class-bulkactions.php:187
-#: src/woocommerce/class-integration.php:503
+#: src/woocommerce/class-integration.php:505
 msgid "completed"
 msgstr ""
 
@@ -258,8 +258,8 @@ msgstr ""
 #: src/admin/class-dashboard.php:80
 #: src/admin/class-export.php:45
 #: src/admin/class-metaboxes.php:449
-#: src/woocommerce/class-integration.php:750
-#: src/woocommerce/class-integration.php:1048
+#: src/woocommerce/class-integration.php:763
+#: src/woocommerce/class-integration.php:1061
 msgid "Pending"
 msgstr ""
 
@@ -268,8 +268,8 @@ msgstr ""
 #: src/admin/class-export.php:46
 #: src/admin/class-metaboxes.php:349
 #: src/admin/class-metaboxes.php:450
-#: src/woocommerce/class-integration.php:751
-#: src/woocommerce/class-integration.php:1049
+#: src/woocommerce/class-integration.php:764
+#: src/woocommerce/class-integration.php:1062
 msgid "Accepted"
 msgstr ""
 
@@ -277,8 +277,8 @@ msgstr ""
 #: src/admin/class-dashboard.php:82
 #: src/admin/class-export.php:47
 #: src/admin/class-metaboxes.php:451
-#: src/woocommerce/class-integration.php:752
-#: src/woocommerce/class-integration.php:1050
+#: src/woocommerce/class-integration.php:765
+#: src/woocommerce/class-integration.php:1063
 msgid "Rejected"
 msgstr ""
 
@@ -286,8 +286,8 @@ msgstr ""
 #: src/admin/class-dashboard.php:83
 #: src/admin/class-export.php:48
 #: src/admin/class-metaboxes.php:452
-#: src/woocommerce/class-integration.php:753
-#: src/woocommerce/class-integration.php:1051
+#: src/woocommerce/class-integration.php:766
+#: src/woocommerce/class-integration.php:1064
 msgid "Completed"
 msgstr ""
 
@@ -593,8 +593,7 @@ msgid "Timestamp (UTC)"
 msgstr ""
 
 #: src/admin/class-metaboxes.php:387
-#: src/admin/class-setupwizard.php:257
-#: src/admin/class-setupwizard.php:437
+#: src/admin/class-setupwizard.php:419
 #: src/class-settings.php:1777
 msgid "Checkout consents"
 msgstr ""
@@ -736,53 +735,66 @@ msgstr ""
 msgid "Audit log integrity"
 msgstr ""
 
-#: src/admin/class-overview.php:258
+#: src/admin/class-overview.php:277
 msgid "Setup checklist"
 msgstr ""
 
-#: src/admin/class-overview.php:265
-msgid "Start / resume guided setup"
+#: src/admin/class-overview.php:281
+msgid "Everything required is configured."
 msgstr ""
 
-#: src/admin/class-overview.php:324
+#: src/admin/class-overview.php:287
+msgid "Run the quick setup"
+msgstr ""
+
+#: src/admin/class-overview.php:296
+#: src/class-plugin.php:387
+msgid "Quick setup (2 steps)"
+msgstr ""
+
+#: src/admin/class-overview.php:317
+msgid "Suggestions"
+msgstr ""
+
+#: src/admin/class-overview.php:378
 msgid "Withdrawal page published with the form"
 msgstr ""
 
-#: src/admin/class-overview.php:325
+#: src/admin/class-overview.php:379
 msgid "assign a page that contains the withdrawal form"
 msgstr ""
 
-#: src/admin/class-overview.php:333
+#: src/admin/class-overview.php:387
 msgid "Business contact details"
 msgstr ""
 
-#: src/admin/class-overview.php:334
+#: src/admin/class-overview.php:388
 msgid "add the address shown on the model form"
 msgstr ""
 
-#: src/admin/class-overview.php:342
+#: src/admin/class-overview.php:396
 msgid "Email sender address"
 msgstr ""
 
-#: src/admin/class-overview.php:343
+#: src/admin/class-overview.php:397
 msgid "optional, improves deliverability"
 msgstr ""
 
-#: src/admin/class-overview.php:352
-#: src/admin/class-setupwizard.php:377
+#: src/admin/class-overview.php:408
+#: src/admin/class-setupwizard.php:312
 #: src/class-settings.php:154
 msgid "Order statuses that can withdraw"
 msgstr ""
 
-#: src/admin/class-overview.php:353
+#: src/admin/class-overview.php:409
 msgid "choose at least one order status"
 msgstr ""
 
-#: src/admin/class-overview.php:361
+#: src/admin/class-overview.php:417
 msgid "Link the withdrawal page from your footer"
 msgstr ""
 
-#: src/admin/class-overview.php:362
+#: src/admin/class-overview.php:418
 msgid "so customers can always find it"
 msgstr ""
 
@@ -806,253 +818,145 @@ msgstr ""
 msgid "Request not found."
 msgstr ""
 
-#: src/admin/class-setupwizard.php:62
-#: src/admin/class-setupwizard.php:63
+#: src/admin/class-setupwizard.php:64
+#: src/admin/class-setupwizard.php:65
 msgid "Guided setup"
 msgstr ""
 
-#: src/admin/class-setupwizard.php:182
-msgid "Recesso 54-bis — guided setup"
+#: src/admin/class-setupwizard.php:183
+msgid "Recesso 54-bis — quick setup"
 msgstr ""
 
-#: src/admin/class-setupwizard.php:255
-#: src/admin/class-setupwizard.php:309
-msgid "Your business"
+#: src/admin/class-setupwizard.php:247
+#: src/admin/class-setupwizard.php:293
+msgid "Essentials"
 msgstr ""
 
-#: src/admin/class-setupwizard.php:256
-#: src/admin/class-setupwizard.php:363
-#: src/class-settings.php:1773
-msgid "Orders & timing"
+#: src/admin/class-setupwizard.php:248
+msgid "You're live"
 msgstr ""
 
-#: src/admin/class-setupwizard.php:258
-#: src/admin/class-setupwizard.php:488
-#: src/admin/class-setupwizard.php:491
-#: src/admin/class-setupwizard.php:550
-#: src/class-settings.php:131
-msgid "Withdrawal page"
-msgstr ""
-
-#: src/admin/class-setupwizard.php:259
-#: src/admin/class-setupwizard.php:537
-msgid "Review & go live"
-msgstr ""
-
-#: src/admin/class-setupwizard.php:276
+#: src/admin/class-setupwizard.php:265
 msgid "← Back"
 msgstr ""
 
-#: src/admin/class-setupwizard.php:281
-msgid "Finish & go live"
+#: src/admin/class-setupwizard.php:270
+msgid "Finish"
 msgstr ""
 
-#: src/admin/class-setupwizard.php:282
+#: src/admin/class-setupwizard.php:271
 msgid "Save & continue"
 msgstr ""
 
-#: src/admin/class-setupwizard.php:291
+#: src/admin/class-setupwizard.php:280
 msgid "Skip for now"
 msgstr ""
 
-#: src/admin/class-setupwizard.php:310
-msgid "These details appear on the model withdrawal form and on the emails your customers receive."
+#: src/admin/class-setupwizard.php:294
+msgid "Recesso 54-bis is already working with sensible defaults. Confirm the two things that matter most below — everything else can wait."
 msgstr ""
 
-#: src/admin/class-setupwizard.php:316
-#: src/admin/class-setupwizard.php:544
-msgid "Postal address"
-msgstr ""
-
-#: src/admin/class-setupwizard.php:318
-msgid "Where customers send a paper withdrawal. With WooCommerce, your store address is used if you leave this empty."
-msgstr ""
-
-#: src/admin/class-setupwizard.php:323
-msgid "Phone (optional)"
-msgstr ""
-
-#: src/admin/class-setupwizard.php:329
-msgid "Contact email"
-msgstr ""
-
-#: src/admin/class-setupwizard.php:331
-msgid "Shown on the model form as the address customers can write to."
-msgstr ""
-
-#: src/admin/class-setupwizard.php:336
+#: src/admin/class-setupwizard.php:303
 msgid "Notify these addresses of new requests"
 msgstr ""
 
-#: src/admin/class-setupwizard.php:338
+#: src/admin/class-setupwizard.php:305
 msgid "Separate several addresses with commas. Defaults to the site admin email."
 msgstr ""
 
-#: src/admin/class-setupwizard.php:343
-msgid "Email sender name (optional)"
-msgstr ""
-
-#: src/admin/class-setupwizard.php:350
-msgid "Email sender address (optional)"
-msgstr ""
-
-#: src/admin/class-setupwizard.php:352
-msgid "An address on your own domain improves deliverability."
-msgstr ""
-
-#: src/admin/class-setupwizard.php:366
-msgid "WooCommerce is not active. You can still finish setup; these options apply once WooCommerce is installed."
-msgstr ""
-
-#: src/admin/class-setupwizard.php:391
+#: src/admin/class-setupwizard.php:326
 msgid "Defaults to Processing and Completed."
 msgstr ""
 
-#: src/admin/class-setupwizard.php:394
-#: src/class-settings.php:169
-msgid "Start counting the 14 days from"
+#: src/admin/class-setupwizard.php:334
+msgid "Postal address"
 msgstr ""
 
-#: src/admin/class-setupwizard.php:397
-msgid "The order date"
+#: src/admin/class-setupwizard.php:336
+msgid "Where customers send a paper withdrawal. With WooCommerce, your store address is used if you leave this empty."
 msgstr ""
 
-#: src/admin/class-setupwizard.php:398
-msgid "The completion date"
-msgstr ""
-
-#: src/admin/class-setupwizard.php:410
-#: src/class-settings.php:177
-msgid "Extra days you grant"
-msgstr ""
-
-#: src/admin/class-setupwizard.php:412
-#: src/class-settings.php:991
-msgid "days"
-msgstr ""
-
-#: src/admin/class-setupwizard.php:416
-#: src/class-settings.php:185
-msgid "What to do with late requests"
-msgstr ""
-
-#: src/admin/class-setupwizard.php:419
-msgid "Advisory — only flag them for review (recommended)"
-msgstr ""
-
-#: src/admin/class-setupwizard.php:420
-msgid "Strict — block requests past the deadline"
-msgstr ""
-
-#: src/admin/class-setupwizard.php:427
-msgid "The legal 14-day period runs from delivery, which a shop cannot detect automatically: advisory is the safe choice."
-msgstr ""
-
-#: src/admin/class-setupwizard.php:440
-msgid "WooCommerce is not active, so checkout consents cannot be shown yet. You can finish setup and configure them later."
-msgstr ""
-
-#: src/admin/class-setupwizard.php:444
-msgid "Two optional checkboxes you can show at checkout for the products you flag in the product editor. Enable only the ones that fit what you sell."
-msgstr ""
-
-#: src/admin/class-setupwizard.php:462
-#: src/class-settings.php:478
-msgid "Consent for digital content"
-msgstr ""
-
-#: src/admin/class-setupwizard.php:464
-msgid "Enable for downloads, courses, software, eBooks (Art. 16(m))"
-msgstr ""
-
-#: src/admin/class-setupwizard.php:466
-#: src/admin/class-setupwizard.php:475
-msgid "Shown at checkout. Leave the text empty to use the bundled default."
-msgstr ""
-
-#: src/admin/class-setupwizard.php:471
-#: src/class-settings.php:486
-msgid "Consent to start a service early"
-msgstr ""
-
-#: src/admin/class-setupwizard.php:473
-msgid "Enable for services started within the 14 days (Art. 14(4)(a))"
-msgstr ""
-
-#: src/admin/class-setupwizard.php:489
-msgid "The page that hosts the withdrawal form. The plugin created one for you on activation: confirm it here or pick another."
-msgstr ""
-
-#: src/admin/class-setupwizard.php:498
-#: src/class-settings.php:804
-msgid "— Select a page —"
-msgstr ""
-
-#: src/admin/class-setupwizard.php:520
-msgid "Edit this page"
-msgstr ""
-
-#: src/admin/class-setupwizard.php:525
-msgid "Make sure the page contains the <code>[r54b_form]</code> shortcode or the withdrawal-form block."
-msgstr ""
-
-#: src/admin/class-setupwizard.php:538
+#: src/admin/class-setupwizard.php:350
 msgid "A quick recap of what you configured. You can fine-tune everything later under Settings."
 msgstr ""
 
-#: src/admin/class-setupwizard.php:544
-msgid "Set"
-msgstr ""
-
-#: src/admin/class-setupwizard.php:544
-msgid "Using store address / not set"
-msgstr ""
-
-#: src/admin/class-setupwizard.php:545
+#: src/admin/class-setupwizard.php:361
 #: src/class-settings.php:123
 msgid "Notification email"
 msgstr ""
 
-#: src/admin/class-setupwizard.php:546
+#: src/admin/class-setupwizard.php:368
 msgid "Eligible order statuses"
 msgstr ""
 
-#: src/admin/class-setupwizard.php:547
-msgid "Late requests"
+#: src/admin/class-setupwizard.php:376
+#: src/admin/class-setupwizard.php:387
+#: src/class-settings.php:131
+msgid "Withdrawal page"
 msgstr ""
 
-#: src/admin/class-setupwizard.php:547
-msgid "Strict"
+#: src/admin/class-setupwizard.php:381
+msgid "View page"
 msgstr ""
 
-#: src/admin/class-setupwizard.php:547
-msgid "Advisory"
-msgstr ""
-
-#: src/admin/class-setupwizard.php:548
-msgid "Digital-content consent"
-msgstr ""
-
-#: src/admin/class-setupwizard.php:548
-#: src/admin/class-setupwizard.php:549
-msgid "On"
-msgstr ""
-
-#: src/admin/class-setupwizard.php:548
-#: src/admin/class-setupwizard.php:549
-msgid "Off"
-msgstr ""
-
-#: src/admin/class-setupwizard.php:549
-msgid "Service-start consent"
-msgstr ""
-
-#: src/admin/class-setupwizard.php:550
+#: src/admin/class-setupwizard.php:388
 msgid "Not set"
 msgstr ""
 
-#: src/admin/class-setupwizard.php:565
-msgid "Press “Finish & go live” to mark the setup as complete."
+#: src/admin/class-setupwizard.php:394
+msgid "Late requests"
+msgstr ""
+
+#: src/admin/class-setupwizard.php:395
+msgid "Strict"
+msgstr ""
+
+#: src/admin/class-setupwizard.php:395
+msgid "Advisory"
+msgstr ""
+
+#: src/admin/class-setupwizard.php:414
+msgid "Business details"
+msgstr ""
+
+#: src/admin/class-setupwizard.php:415
+msgid "postal address, phone and contact email"
+msgstr ""
+
+#: src/admin/class-setupwizard.php:420
+msgid "digital-content and early-service checkboxes at checkout"
+msgstr ""
+
+#: src/admin/class-setupwizard.php:424
+#: src/class-settings.php:1781
+msgid "Excluded products"
+msgstr ""
+
+#: src/admin/class-setupwizard.php:425
+msgid "Article 16 exceptions by product or category"
+msgstr ""
+
+#: src/admin/class-setupwizard.php:429
+#: src/class-settings.php:1789
+msgid "Emails"
+msgstr ""
+
+#: src/admin/class-setupwizard.php:430
+msgid "sender name, address and status email bodies"
+msgstr ""
+
+#: src/admin/class-setupwizard.php:434
+#: src/class-settings.php:680
+#: src/class-settings.php:1793
+msgid "Who can manage requests"
+msgstr ""
+
+#: src/admin/class-setupwizard.php:435
+msgid "roles allowed to view and manage requests"
+msgstr ""
+
+#: src/admin/class-setupwizard.php:439
+msgid "Fine-tune later"
 msgstr ""
 
 #: src/class-annex.php:164
@@ -1614,7 +1518,7 @@ msgstr ""
 #: src/class-shortcodes.php:87
 #: src/woocommerce/class-emailnotice.php:95
 #: src/woocommerce/class-emailnotice.php:102
-#: src/woocommerce/class-integration.php:565
+#: src/woocommerce/class-integration.php:567
 msgid "Right of withdrawal"
 msgstr ""
 
@@ -1627,28 +1531,36 @@ msgstr ""
 msgid "Withdrawals"
 msgstr ""
 
-#: src/class-plugin.php:350
-msgid "Recesso 54-bis is active."
+#: src/class-plugin.php:351
+msgid "Recesso 54-bis is active and already working."
 msgstr ""
 
-#: src/class-plugin.php:354
-msgid "Art. 54-bis of the Consumer Code (transposing Directive 2023/2673) requires a digital withdrawal function at least as easy to use as the purchase flow. This plugin provides it."
+#. translators: %s: comma-separated list of eligible order status labels.
+#: src/class-plugin.php:362
+#, php-format
+msgid "The \"Withdraw from contract\" button is live in My Account for orders in the following statuses: %s."
 msgstr ""
 
-#: src/class-plugin.php:359
-msgid "A \"Right of withdrawal\" page with a sample legal template was created automatically. Review the text, link the page from your footer and configure the notification email."
+#. translators: %s: withdrawal page title.
+#: src/class-plugin.php:370
+#, php-format
+msgid "The withdrawal form is published on the page \"%s\"."
 msgstr ""
 
-#: src/class-plugin.php:364
-msgid "Start guided setup"
+#: src/class-plugin.php:376
+msgid "Recesso 54-bis is ready to use."
 msgstr ""
 
-#: src/class-plugin.php:367
+#: src/class-plugin.php:382
+msgid "Optional: a two-step quick setup lets you confirm the notification email and the eligible order statuses. Everything else is pre-configured and adjustable later under Settings."
+msgstr ""
+
+#: src/class-plugin.php:391
+msgid "View withdrawal page"
+msgstr ""
+
+#: src/class-plugin.php:395
 msgid "Open settings"
-msgstr ""
-
-#: src/class-plugin.php:371
-msgid "Edit withdrawal page"
 msgstr ""
 
 #: src/class-posttype.php:40
@@ -1887,12 +1799,32 @@ msgstr ""
 msgid "Withdrawal time limit"
 msgstr ""
 
+#: src/class-settings.php:169
+msgid "Start counting the 14 days from"
+msgstr ""
+
+#: src/class-settings.php:177
+msgid "Extra days you grant"
+msgstr ""
+
+#: src/class-settings.php:185
+msgid "What to do with late requests"
+msgstr ""
+
 #: src/class-settings.php:193
 msgid "Products without a withdrawal right"
 msgstr ""
 
 #: src/class-settings.php:471
 msgid "Consents asked at checkout"
+msgstr ""
+
+#: src/class-settings.php:478
+msgid "Consent for digital content"
+msgstr ""
+
+#: src/class-settings.php:486
+msgid "Consent to start a service early"
 msgstr ""
 
 #: src/class-settings.php:494
@@ -1976,11 +1908,6 @@ msgstr ""
 msgid "Conformitico credit"
 msgstr ""
 
-#: src/class-settings.php:680
-#: src/class-settings.php:1793
-msgid "Who can manage requests"
-msgstr ""
-
 #: src/class-settings.php:687
 msgid "Roles allowed to see requests"
 msgstr ""
@@ -1995,6 +1922,10 @@ msgstr ""
 
 #: src/class-settings.php:790
 msgid "<strong>Recommended.</strong> Receives a notification for each withdrawal request. Use commas for multiple addresses. Defaults to the site admin email."
+msgstr ""
+
+#: src/class-settings.php:804
+msgid "— Select a page —"
 msgstr ""
 
 #: src/class-settings.php:825
@@ -2031,6 +1962,10 @@ msgstr ""
 
 #: src/class-settings.php:978
 msgid "<strong>Recommended.</strong> Date used to compute the advisory deadline flag. Falls back to the order date if the order is not yet completed."
+msgstr ""
+
+#: src/class-settings.php:991
+msgid "days"
 msgstr ""
 
 #: src/class-settings.php:994
@@ -2314,16 +2249,12 @@ msgstr ""
 msgid "Getting started"
 msgstr ""
 
-#: src/class-settings.php:1781
-msgid "Excluded products"
+#: src/class-settings.php:1773
+msgid "Orders & timing"
 msgstr ""
 
 #: src/class-settings.php:1785
 msgid "Withdrawal page & form"
-msgstr ""
-
-#: src/class-settings.php:1789
-msgid "Emails"
 msgstr ""
 
 #: src/class-settings.php:1815
@@ -2395,72 +2326,78 @@ msgstr ""
 msgid "Withdraw from contract here"
 msgstr ""
 
-#: src/woocommerce/class-integration.php:463
+#: src/woocommerce/class-integration.php:465
 msgid "partial"
 msgstr ""
 
-#: src/woocommerce/class-integration.php:464
+#: src/woocommerce/class-integration.php:466
 msgid "full"
 msgstr ""
 
 #. translators: 1: scope label, 2: details, 3: log ID.
-#: src/woocommerce/class-integration.php:468
+#: src/woocommerce/class-integration.php:470
 #, php-format
 msgid "EU withdrawal request received (%1$s). Details: %2$s. Log ID: #%3$d"
 msgstr ""
 
-#: src/woocommerce/class-integration.php:500
+#: src/woocommerce/class-integration.php:502
 msgid "pending"
 msgstr ""
 
-#: src/woocommerce/class-integration.php:502
+#: src/woocommerce/class-integration.php:504
 msgid "rejected"
 msgstr ""
 
 #. translators: 1: status label, 2: log ID.
-#: src/woocommerce/class-integration.php:510
+#: src/woocommerce/class-integration.php:512
 #, php-format
 msgid "EU withdrawal request %1$s. Log ID: #%2$d"
 msgstr ""
 
 #. translators: %s: admin comment.
-#: src/woocommerce/class-integration.php:518
+#: src/woocommerce/class-integration.php:520
 #, php-format
 msgid "Comment: %s"
 msgstr ""
 
-#: src/woocommerce/class-integration.php:686
-#: src/woocommerce/class-integration.php:768
+#. translators: %s: withdrawal request status label.
+#: src/woocommerce/class-integration.php:688
+#, php-format
+msgid "Withdrawal: %s"
+msgstr ""
+
+#: src/woocommerce/class-integration.php:699
+#: src/woocommerce/class-integration.php:781
 msgid "Contest the rejection"
 msgstr ""
 
-#: src/woocommerce/class-integration.php:696
-#: src/woocommerce/class-integration.php:777
+#: src/woocommerce/class-integration.php:709
+#: src/woocommerce/class-integration.php:790
 msgid "Withdraw from contract"
 msgstr ""
 
-#: src/woocommerce/class-integration.php:760
+#: src/woocommerce/class-integration.php:773
 msgid "Withdrawal request status:"
 msgstr ""
 
 #. translators: %d: number of days left to withdraw.
-#: src/woocommerce/class-integration.php:801
+#: src/woocommerce/class-integration.php:814
 #, php-format
 msgid "%d day left to withdraw."
 msgid_plural "%d days left to withdraw."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/woocommerce/class-integration.php:805
+#: src/woocommerce/class-integration.php:818
 msgid "The standard 14-day window may have elapsed; depending on the delivery date your right may still apply."
 msgstr ""
 
-#: src/woocommerce/class-integration.php:986
-#: src/woocommerce/class-integration.php:992
+#: src/woocommerce/class-integration.php:999
+#: src/woocommerce/class-integration.php:1005
 msgid "Withdrawal"
 msgstr ""
 
-#: src/woocommerce/class-integration.php:1041
+#: src/woocommerce/class-integration.php:1054
 msgid "No withdrawal request"
 msgstr ""
 

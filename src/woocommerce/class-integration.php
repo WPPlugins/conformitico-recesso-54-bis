@@ -7,6 +7,8 @@
 
 namespace Conformitico\Recesso54bis\WooCommerce;
 
+use Conformitico\Recesso54bis\Admin\Export;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -675,8 +677,19 @@ class Integration {
 			$existing_status = get_post_meta( $existing, '_r54b_status', true );
 			$existing_status = $existing_status ? $existing_status : 'pending';
 
-			// A non-rejected request is already open: nothing to offer the customer here.
+			// A non-rejected request is already open: nothing to offer the customer
+			// here, but let them see where things stand without opening the order.
 			if ( 'rejected' !== $existing_status ) {
+
+				$actions['r54b_status'] = array(
+					'url'  => $order->get_view_order_url(),
+					'name' => sprintf(
+						/* translators: %s: withdrawal request status label. */
+						__( 'Withdrawal: %s', 'conformitico-recesso-54-bis' ),
+						Export::status_label( $existing_status )
+					),
+				);
+
 				return $actions;
 			}
 

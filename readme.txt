@@ -1,10 +1,10 @@
-=== Conformitico - Recesso 54-bis ===
+=== Conformitico Recesso 54-bis for WooCommerce ===
 Contributors: conformitico
 Tags: withdrawal, consumer-rights, gdpr, woocommerce, compliance
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,6 +15,8 @@ Right-of-withdrawal toolkit (Directive 2023/2673): form, checkout consents, mode
 From **19 June 2026**, EU Directive 2023/2673 requires every online retailer in the European Union to offer a digital withdrawal function that is at least as easy to use as the purchase flow. This plugin ships the complete set of building blocks an EU store needs to put that function in place — and works as a self-contained tool with or without WooCommerce.
 
 It is built with Italian e-commerce in mind (the "diritto di recesso" rules of art. 52 ff. of the Codice del Consumo and the new art. 54-*bis*), but the interface is in English and the plugin is fully translation-ready, so a shop that also sells across the EU can deliver the same workflow in several languages.
+
+**Works out of the box, everything included.** Activate and you are live: no setup required, no PRO version, no feature locked behind a paywall. Guest orders, configurable deadline, translations, audit log and GDPR tools are all part of the free plugin.
 
 = Multilingual by design =
 
@@ -49,7 +51,7 @@ It is built with Italian e-commerce in mind (the "diritto di recesso" rules of a
 
 = Standalone mode =
 
-The form, shortcode, request log, email notifications, SHA-256 receipt hash, Annex I.B model and GDPR integration all run **without WooCommerce**. The plugin always lives under its own top-level **Withdrawals** menu with a **Settings** submenu — the same path with or without WooCommerce. Activating WooCommerce later lights up the store features; deactivating it leaves the standalone features intact.
+The form, shortcode, request log, email notifications, SHA-256 receipt hash, Annex I.B model and GDPR integration all run **without WooCommerce**. The plugin always lives under its own top-level **Recesso 54-bis** menu with a **Settings** submenu — the same path with or without WooCommerce. Activating WooCommerce later lights up the store features; deactivating it leaves the standalone features intact.
 
 = Shortcodes =
 
@@ -72,15 +74,19 @@ This plugin is a technical tool, not legal advice. It provides building blocks t
 
 1. Upload the plugin folder to `/wp-content/plugins/`, or install the ZIP from **Plugins → Add New → Upload Plugin**.
 2. Activate the plugin from the **Plugins** screen.
-3. The plugin creates a "Right of withdrawal" page automatically with a sample template. Review and edit it from **Pages**.
-4. Go to **Withdrawals → Settings** to set the notification email address and the page that hosts the form.
-5. Add the URL of the withdrawal page to your footer or legal-links section so it is reachable from any page.
+3. That's it: the "Withdraw from contract" button is live in My Account for orders in Processing and Completed status, and a "Right of withdrawal" page with the form and a sample legal template is published.
+4. Optional: run the two-step quick setup from the activation notice (or from Recesso 54-bis → Overview) to confirm the notification email and the eligible order statuses.
+5. Review the sample legal text of the withdrawal page and link the page from your footer.
 
 == Frequently Asked Questions ==
 
+= Do I need to configure anything after activation? =
+
+No — the plugin works right after activation with sensible defaults: the "Withdraw from contract" button appears for orders in Processing and Completed status (with WooCommerce), or the "Right of withdrawal" page is published (without it), and notifications go to the site admin email. The optional two-step quick setup, reachable from the activation notice or from Recesso 54-bis → Overview, only lets you confirm the notification email and the eligible order statuses — everything else can be fine-tuned later under Settings, with no obligation to do so.
+
 = Does the form reject requests after the 14-day deadline? =
 
-No, not by default. The 14-day period legally starts when the goods are delivered (or, for digital content, when the download begins) — a date the shop cannot detect automatically — so auto-rejecting on the order or completion date could turn away customers who are still within their legal window. Instead the plugin **flags** requests that look past the approximate window in the admin notification and lets you check the real delivery date and decide. You can tune the advisory calculation (order date vs. completion date, plus grace days) under **Withdrawals → Settings**. If your start date is reliable (services, digital content, shop pickup, predictable carriers) you can switch the **Deadline enforcement** setting from *Advisory* to *Strict*, which hides the button and blocks new requests once the deadline plus grace days has passed. *Advisory* is the default and the safe choice for goods with unpredictable delivery.
+No, not by default. The 14-day period legally starts when the goods are delivered (or, for digital content, when the download begins) — a date the shop cannot detect automatically — so auto-rejecting on the order or completion date could turn away customers who are still within their legal window. Instead the plugin **flags** requests that look past the approximate window in the admin notification and lets you check the real delivery date and decide. You can tune the advisory calculation (order date vs. completion date, plus grace days) under **Recesso 54-bis → Settings**. If your start date is reliable (services, digital content, shop pickup, predictable carriers) you can switch the **Deadline enforcement** setting from *Advisory* to *Strict*, which hides the button and blocks new requests once the deadline plus grace days has passed. *Advisory* is the default and the safe choice for goods with unpredictable delivery.
 
 = How do I mark products excluded from the right of withdrawal (Article 16)? =
 
@@ -102,11 +108,11 @@ When the cart contains flagged products, the plugin can inject two consent check
 * **Mandatory (Art. 16(m))** for digital content: the customer must accept it to complete the order; without it recorded, the customer keeps the 14-day right even after accessing the content.
 * **Optional (Art. 14(4)(a))** for services started within the window: if accepted, the trader may charge a pro-rated amount on an early withdrawal; without it, an early withdrawal forces a full refund.
 
-The exact text shown, the accepted/declined state, timestamp, IP and user agent are stored on the order. Both checkboxes can be enabled or disabled and fully re-worded under **Withdrawals → Settings → Checkout consent**.
+The exact text shown, the accepted/declined state, timestamp, IP and user agent are stored on the order. Both checkboxes can be enabled or disabled and fully re-worded under **Recesso 54-bis → Settings → Checkout consent**.
 
 = I sell to businesses (B2B). Can I exclude them? =
 
-The right of withdrawal protects consumers (natural persons acting outside their trade or profession), not business buyers, but the plugin never decides that for you. Enable **Consumer self-declaration** under **Withdrawals → Settings** and the form shows a required checkbox where the buyer declares they purchased as a consumer; a business that cannot declare it self-excludes, and the declaration is stored with the request as proof. It is off by default. The `r54b_show_consumer_check` filter lets you decide per order (VIES validation, a customer-type field, etc.).
+The right of withdrawal protects consumers (natural persons acting outside their trade or profession), not business buyers, but the plugin never decides that for you. Enable **Consumer self-declaration** under **Recesso 54-bis → Settings** and the form shows a required checkbox where the buyer declares they purchased as a consumer; a business that cannot declare it self-excludes, and the declaration is stored with the request as proof. It is off by default. The `r54b_show_consumer_check` filter lets you decide per order (VIES validation, a customer-type field, etc.).
 
 = Does it include the Annex I.B model withdrawal form? =
 
@@ -118,7 +124,7 @@ It is a **SHA-256 hash** computed from the request data (post ID, customer name,
 
 = Where are requests stored and who can manage them? =
 
-Each request is a private custom post type entry (`r54b_richiesta`), not publicly accessible from the frontend, managed under the top-level **Withdrawals** menu. Because each request holds personal data (name, email, IP), you choose under **Withdrawals → Settings → Permissions** which roles, besides the administrator, may view and manage them. The administrator always has access.
+Each request is a private custom post type entry (`r54b_richiesta`), not publicly accessible from the frontend, managed under the top-level **Recesso 54-bis** menu. Because each request holds personal data (name, email, IP), you choose under **Recesso 54-bis → Settings → Permissions** which roles, besides the administrator, may view and manage them. The administrator always has access.
 
 = Does it support HPOS (High-Performance Order Storage)? =
 
@@ -126,11 +132,11 @@ Yes. The plugin declares HPOS compatibility on load.
 
 = Does the plugin work without WooCommerce? =
 
-Yes. The form, shortcode, request log, email notifications, SHA-256 receipt hash, Annex I.B model and GDPR integration all run as a standalone tool under their own **Withdrawals** menu. When WooCommerce is active, the plugin adds order/email validation, the My Account endpoint, the email notice, private order notes and the Article 16 product/category exclusions on top.
+Yes. The form, shortcode, request log, email notifications, SHA-256 receipt hash, Annex I.B model and GDPR integration all run as a standalone tool under their own **Recesso 54-bis** menu. When WooCommerce is active, the plugin adds order/email validation, the My Account endpoint, the email notice, private order notes and the Article 16 product/category exclusions on top.
 
 = Can I customise the emails? =
 
-Yes. Under **Withdrawals → Settings** you can set the sender ("From name" and "From address") and edit the body of the accepted, rejected and completed status emails; left empty, each falls back to the bundled default. All strings remain translatable through the text domain. Emails are sent in plain text.
+Yes. Under **Recesso 54-bis → Settings** you can set the sender ("From name" and "From address") and edit the body of the accepted, rejected and completed status emails; left empty, each falls back to the bundled default. All strings remain translatable through the text domain. Emails are sent in plain text.
 
 = Which hooks does the plugin expose for developers? =
 
@@ -157,7 +163,7 @@ It covers the functional building blocks the directive imposes EU-wide from 19 J
 
 = Can I get my withdrawal texts reviewed by a lawyer? =
 
-Yes. The plugin generates sample legal texts (the withdrawal page, Article 59 exclusion notices, checkout consents and emails) and reminds you to have them reviewed before publishing. Conformitico — the team behind this plugin, lawyers and technicians — offers professional review and tailoring of those texts, and drafts your Terms & Conditions to match. See **Withdrawals → Legal services** in the admin. These are optional paid services; the plugin stays free and fully functional on its own.
+Yes. The plugin generates sample legal texts (the withdrawal page, Article 59 exclusion notices, checkout consents and emails) and reminds you to have them reviewed before publishing. Conformitico — the team behind this plugin, lawyers and technicians — offers professional review and tailoring of those texts, and drafts your Terms & Conditions to match. See **Recesso 54-bis → Legal services** in the admin. These are optional paid services; the plugin stays free and fully functional on its own.
 
 == Screenshots ==
 
@@ -180,6 +186,16 @@ This plugin builds on the foundations of "EU Withdrawal Compliance" by Fernando 
 
 == Changelog ==
 
+= 1.1.0 =
+* Display name changed to "Conformitico Recesso 54-bis for WooCommerce" for clarity in search; the plugin slug, features and behaviour are unchanged, and it still runs with or without WooCommerce.
+* Guided setup wizard reduced from five steps to two ("Essentials" and "You're live"): only the notification email and the eligible order statuses are asked; everything else stays in Settings.
+* Activation notice rewritten to lead with what already works (the live button/page and the eligible order statuses) before offering the now-optional quick setup.
+* Overview checklist now separates required items from optional "Suggestions" and shows a clear "Everything required is configured" state.
+* My Account → Orders shows a "Withdrawal: <status>" indicator for orders that already have a request.
+* Italian translation thoroughly revised: consistent terminology (withdrawal page, model form, deadline modes, "Tipo di recesso"), clearer settings help texts, plain-Italian wording throughout.
+* Refreshed WordPress.org icon, banners and screenshots.
+* Readme rewritten for the zero-configuration onboarding flow.
+
 = 1.0.0 =
 * Initial public release.
 * Public two-step withdrawal form (Art. 11a(3)): read-only summary and a dedicated confirmation step, honeypot anti-spam, standalone or WooCommerce-aware.
@@ -196,6 +212,9 @@ This plugin builds on the foundations of "EU Withdrawal Compliance" by Fernando 
 * HPOS compatible; standalone with optional WooCommerce integration.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Two-step quick setup, revised Italian translation and new display name. Nothing to reconfigure: existing settings and requests are preserved.
 
 = 1.0.0 =
 First public release.

@@ -2,11 +2,11 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Conformitico - Recesso 54-bis 1.0.0\n"
+"Project-Id-Version: Conformitico Recesso 54-bis for WooCommerce 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/conformitico-"
 "recesso-54-bis\n"
-"POT-Creation-Date: 2026-07-14T20:37:24+00:00\n"
-"PO-Revision-Date: 2026-06-29 12:00+0000\n"
+"POT-Creation-Date: 2026-09-10T14:48:08+00:00\n"
+"PO-Revision-Date: 2026-09-10 12:00+0000\n"
 "Last-Translator: Samuele Madrigali <samuele.madrigali@gmail.com>\n"
 "Language-Team: Italian <it@li.org>\n"
 "Language: it_IT\n"
@@ -19,8 +19,8 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: conformitico-recesso-54-bis.php
-msgid "Conformitico - Recesso 54-bis"
-msgstr "Conformitico - Recesso 54-bis"
+msgid "Conformitico Recesso 54-bis for WooCommerce"
+msgstr "Conformitico Recesso 54-bis for WooCommerce"
 
 #. Description of the plugin
 #: conformitico-recesso-54-bis.php
@@ -31,12 +31,12 @@ msgid ""
 "I part B), Article 16 exclusions (Italian art. 59, Legislative Decree "
 "206/2005), durable-medium confirmation. Use with or without WooCommerce."
 msgstr ""
-"Set di strumenti completo come previsto dalla Direttiva 2011/83/UE "
-"(Normativa italiana art. 54 bis D.Lgs. 206/2005), modificata dalla Direttiva "
-"(UE) 2023/2673, sul diritto di recesso: modulo di recesso, consensi al "
-"checkout, modulo di recesso tipo (Allegato I parte B), esclusioni "
-"dell'articolo 16 (Normativa italiana art. 59 D.Lgs. 206/2005), supporto "
-"durevole della richiesta. Da utilizzare con o senza WooCommerce."
+"Strumenti completi per il diritto di recesso ai sensi della Direttiva "
+"2011/83/UE (art. 54-bis Codice del Consumo, D.Lgs. 206/2005), come "
+"modificata dalla Direttiva (UE) 2023/2673: modulo di recesso, consensi al "
+"checkout, modulo di recesso tipo (Allegato I, parte B), esclusioni dell'art. "
+"16 (art. 59 Codice del Consumo), conferma di ricezione su supporto durevole. "
+"Funziona con o senza WooCommerce."
 
 #. Author of the plugin
 #: conformitico-recesso-54-bis.php
@@ -73,7 +73,7 @@ msgstr "Rimborso registrato"
 msgid "Goods received"
 msgstr "Merce ricevuta"
 
-#: src/admin/class-auditlogpage.php:80 src/admin/class-setupwizard.php:108
+#: src/admin/class-auditlogpage.php:80 src/admin/class-setupwizard.php:110
 msgid "You are not allowed to do this."
 msgstr "Non hai il permesso di eseguire questa operazione."
 
@@ -102,17 +102,17 @@ msgstr ""
 "registro."
 
 #: src/admin/class-auditlogpage.php:150 src/admin/class-conformiticopage.php:52
-#: src/admin/class-overview.php:49 src/admin/class-setupwizard.php:175
+#: src/admin/class-overview.php:49 src/admin/class-setupwizard.php:176
 msgid "You are not allowed to access this page."
-msgstr "Non disponi delle autorizzazioni per accedere a questa pagina."
+msgstr "Non hai i permessi per accedere a questa pagina."
 
 #: src/admin/class-auditlogpage.php:163
 msgid ""
 "Append-only, hash-chained record of every withdrawal event. Any later change "
 "or deletion breaks the chain and is detectable below."
 msgstr ""
-"Registro in sola aggiunta, concatenato tramite hash, di ogni evento di "
-"recesso. Qualsiasi modifica o cancellazione successiva rompe la catena ed è "
+"Registro a sola aggiunta, con catena di hash, di ogni evento di recesso. "
+"Qualsiasi modifica o cancellazione successiva rompe la catena ed è "
 "rilevabile qui sotto."
 
 #: src/admin/class-auditlogpage.php:177
@@ -139,7 +139,7 @@ msgstr "ID"
 
 #: src/admin/class-auditlogpage.php:199
 msgid "When (UTC)"
-msgstr "Quando (UTC)"
+msgstr "Data e ora (UTC)"
 
 #: src/admin/class-auditlogpage.php:200
 msgid "Event"
@@ -159,11 +159,11 @@ msgstr "Nessun evento registrato finora."
 
 #: src/admin/class-auditlogpage.php:232
 msgid "« Previous"
-msgstr "« Precedente"
+msgstr "“ Precedente"
 
 #: src/admin/class-auditlogpage.php:233
 msgid "Next »"
-msgstr "Successiva »"
+msgstr "Successiva ”"
 
 #. translators: %s: linked "Conformitico product" credit.
 #: src/admin/class-branding.php:63
@@ -188,12 +188,12 @@ msgid "Export to CSV"
 msgstr "Esporta in CSV"
 
 #: src/admin/class-bulkactions.php:186
-#: src/woocommerce/class-integration.php:501
+#: src/woocommerce/class-integration.php:503
 msgid "accepted"
 msgstr "accettata"
 
 #: src/admin/class-bulkactions.php:187
-#: src/woocommerce/class-integration.php:503
+#: src/woocommerce/class-integration.php:505
 msgid "completed"
 msgstr "completata"
 
@@ -228,7 +228,7 @@ msgstr "Ordine"
 #: src/admin/class-metaboxes.php:82 src/class-emails.php:135
 #: src/class-emails.php:340 src/class-privacy.php:133
 msgid "Scope"
-msgstr "Ambito"
+msgstr "Tipo di recesso"
 
 #: src/admin/class-columns.php:50 src/admin/class-export.php:83
 #: src/admin/class-metaboxes.php:49 src/admin/class-metaboxes.php:357
@@ -256,29 +256,29 @@ msgstr "Totale"
 
 #: src/admin/class-columns.php:112 src/admin/class-columns.php:118
 #: src/admin/class-dashboard.php:80 src/admin/class-export.php:45
-#: src/admin/class-metaboxes.php:449 src/woocommerce/class-integration.php:750
-#: src/woocommerce/class-integration.php:1048
+#: src/admin/class-metaboxes.php:449 src/woocommerce/class-integration.php:763
+#: src/woocommerce/class-integration.php:1061
 msgid "Pending"
 msgstr "In attesa"
 
 #: src/admin/class-columns.php:113 src/admin/class-dashboard.php:81
 #: src/admin/class-export.php:46 src/admin/class-metaboxes.php:349
-#: src/admin/class-metaboxes.php:450 src/woocommerce/class-integration.php:751
-#: src/woocommerce/class-integration.php:1049
+#: src/admin/class-metaboxes.php:450 src/woocommerce/class-integration.php:764
+#: src/woocommerce/class-integration.php:1062
 msgid "Accepted"
 msgstr "Accettata"
 
 #: src/admin/class-columns.php:114 src/admin/class-dashboard.php:82
 #: src/admin/class-export.php:47 src/admin/class-metaboxes.php:451
-#: src/woocommerce/class-integration.php:752
-#: src/woocommerce/class-integration.php:1050
+#: src/woocommerce/class-integration.php:765
+#: src/woocommerce/class-integration.php:1063
 msgid "Rejected"
 msgstr "Respinta"
 
 #: src/admin/class-columns.php:115 src/admin/class-dashboard.php:83
 #: src/admin/class-export.php:48 src/admin/class-metaboxes.php:452
-#: src/woocommerce/class-integration.php:753
-#: src/woocommerce/class-integration.php:1051
+#: src/woocommerce/class-integration.php:766
+#: src/woocommerce/class-integration.php:1064
 msgid "Completed"
 msgstr "Completata"
 
@@ -300,7 +300,7 @@ msgstr "Rimborso: tutti"
 
 #: src/admin/class-columns.php:215
 msgid "Refund: overdue"
-msgstr "Rimborso: in ritardo"
+msgstr "Rimborso: scaduto"
 
 #: src/admin/class-columns.php:216
 msgid "Refund: due soon"
@@ -316,7 +316,7 @@ msgstr "Resi: tutti"
 
 #: src/admin/class-columns.php:236
 msgid "Returns: overdue"
-msgstr "Resi: in ritardo"
+msgstr "Resi: scaduti"
 
 #: src/admin/class-columns.php:237
 msgid "Returns: due soon"
@@ -336,12 +336,11 @@ msgstr "Alla data"
 
 #: src/admin/class-columns.php:282
 msgid "Include IP / user agent"
-msgstr "Includi IP / user agent"
+msgstr "Includi IP e user agent"
 
 #: src/admin/class-columns.php:436
 msgid "You are not allowed to export withdrawal requests."
-msgstr ""
-"Non disponi delle autorizzazioni per esportare le richieste di recesso."
+msgstr "Non hai i permessi per esportare le richieste di recesso."
 
 #: src/admin/class-conformitico.php:48 src/admin/class-conformiticopage.php:39
 msgid "Legal services"
@@ -357,9 +356,9 @@ msgid ""
 "Article 59 exclusions, checkout consents and emails) to your business model "
 "and catalogue."
 msgstr ""
-"Revisioniamo e adattiamo i testi generati dal plugin (pagina di recesso, "
-"esclusioni art. 59, consensi al checkout ed email) al tuo modello di "
-"business e catalogo."
+"Rivediamo e adattiamo i testi generati dal plugin (pagina di recesso, "
+"esclusioni ex art. 59, consensi al checkout ed email) al tuo modello di "
+"business e al tuo catalogo."
 
 #: src/admin/class-conformitico.php:91
 msgid "Terms & Conditions"
@@ -384,9 +383,9 @@ msgid ""
 "solid, shop-tailored texts, and drafts matching Terms & Conditions."
 msgstr ""
 "Questo plugin fornisce la funzione tecnica di recesso e testi legali di "
-"esempio. Conformitico, avvocati e tecnici, trasforma quei modelli in testi "
-"solidi su misura per il tuo negozio, e redige i Termini e Condizioni "
-"coerenti."
+"esempio. Conformitico, un team di avvocati e tecnici, trasforma questi "
+"modelli in testi solidi e su misura per il tuo negozio e redige Termini e "
+"Condizioni coerenti."
 
 #: src/admin/class-conformitico.php:109 src/class-settings.php:1754
 msgid "Request a review"
@@ -576,8 +575,8 @@ msgid ""
 "You may withhold the refund until you receive the goods back or the customer "
 "provides proof of having sent them (Art. 56(3) Consumer Code)."
 msgstr ""
-"Puoi trattenere il rimborso fino a quando non ricevi i beni o il cliente "
-"fornisce la prova di averli spediti (art. 56(3) Cod. Consumo)."
+"Puoi trattenere il rimborso finché non ricevi i beni o il cliente fornisce "
+"la prova di averli spediti (art. 56, comma 3 Codice del Consumo)."
 
 #: src/admin/class-metaboxes.php:270
 msgid "Goods return"
@@ -590,8 +589,8 @@ msgid ""
 "they arrive."
 msgstr ""
 "Il cliente deve restituire i beni entro 14 giorni dalla comunicazione del "
-"recesso (art. 57 Cod. Consumo). Registra la ricezione dal riquadro Stato "
-"all'arrivo."
+"recesso (art. 57 Codice del Consumo). Quando arrivano, registra la ricezione "
+"dal riquadro Stato."
 
 #: src/admin/class-metaboxes.php:327
 msgid "Type A — Digital content (Art. 16(m))"
@@ -615,10 +614,10 @@ msgstr "Testo mostrato al checkout"
 
 #: src/admin/class-metaboxes.php:365 src/admin/class-metaboxes.php:429
 msgid "Timestamp (UTC)"
-msgstr "Marca temporale (UTC)"
+msgstr "Data e ora (UTC)"
 
-#: src/admin/class-metaboxes.php:387 src/admin/class-setupwizard.php:257
-#: src/admin/class-setupwizard.php:437 src/class-settings.php:1777
+#: src/admin/class-metaboxes.php:387 src/admin/class-setupwizard.php:419
+#: src/class-settings.php:1777
 msgid "Checkout consents"
 msgstr "Consensi al checkout"
 
@@ -627,13 +626,12 @@ msgid ""
 "Snapshot of the exact consent text shown at checkout, with timestamp, IP and "
 "user agent, durable proof if the customer later contests the request."
 msgstr ""
-"Istantanea del testo di consenso esatto mostrato al checkout, con marca "
-"temporale, IP e user agent, prova durevole se il cliente contesta in "
-"seguito la richiesta."
+"Copia esatta del testo di consenso mostrato al checkout, con data e ora, IP "
+"e user agent: una prova durevole se il cliente dovesse contestare in seguito."
 
 #: src/admin/class-metaboxes.php:410 src/class-settings.php:664
 msgid "Consumer self-declaration"
-msgstr "Autodichiarazione di consumatore"
+msgstr "Dichiarazione di acquisto come consumatore"
 
 #: src/admin/class-metaboxes.php:415
 msgid "Declared"
@@ -653,7 +651,7 @@ msgstr "Imposta stato"
 
 #: src/admin/class-metaboxes.php:470
 msgid "Track the internal handling state of this request."
-msgstr "Traccia lo stato di gestione interna di questa richiesta."
+msgstr "Registra lo stato di lavorazione interno di questa richiesta."
 
 #: src/admin/class-metaboxes.php:473
 msgid "Comments for the customer"
@@ -662,21 +660,20 @@ msgstr "Commenti per il cliente"
 #: src/admin/class-metaboxes.php:474
 msgid ""
 "Will be included in the email sent to the customer when the status changes."
-msgstr ""
-"Saranno inclusi nell'email inviata al cliente alla modifica dello stato."
+msgstr "Vengono inclusi nell'email inviata al cliente quando cambi lo stato."
 
 #: src/admin/class-metaboxes.php:476
 msgid ""
 "Required when rejecting a request, optional when marking as completed. Not "
 "stored: sent in the email and saved to the order note."
 msgstr ""
-"Obbligatorio in caso di rifiuto di una richiesta, facoltativo quando la si "
-"segna come completata. Non viene memorizzato: inviato nell'email e salvato "
-"nella nota dell'ordine."
+"Obbligatorio se respingi la richiesta, facoltativo se la segni come "
+"completata. Non viene salvato sulla richiesta: finisce nell'email al cliente "
+"e nella nota dell'ordine."
 
 #: src/admin/class-metaboxes.php:482
 msgid "Mark refund as issued"
-msgstr "Segna rimborso effettuato"
+msgstr "Segna il rimborso come emesso"
 
 #: src/admin/class-metaboxes.php:483
 msgid ""
@@ -696,14 +693,14 @@ msgstr "es. 49,90"
 
 #: src/admin/class-metaboxes.php:502
 msgid "Mark goods as received"
-msgstr "Segna merce ricevuta"
+msgstr "Segna la merce come ricevuta"
 
 #: src/admin/class-metaboxes.php:503
 msgid ""
 "Record that the returned goods have arrived (Art. 57). This is your evidence "
 "and can release the refund."
 msgstr ""
-"Registra l'arrivo dei beni restituiti (art. 57). È la tua prova e può "
+"Registra l'arrivo della merce restituita (art. 57). È la tua prova e può "
 "sbloccare il rimborso."
 
 #: src/admin/class-metaboxes.php:507
@@ -715,8 +712,8 @@ msgid ""
 "A comment is required when rejecting a withdrawal request. Status not "
 "changed."
 msgstr ""
-"È richiesto un commento per respingere una richiesta di recesso. Stato non "
-"modificato."
+"Per respingere una richiesta di recesso è obbligatorio un commento. Stato "
+"non modificato."
 
 #: src/admin/class-overview.php:55
 msgid "Right of withdrawal — overview"
@@ -740,8 +737,8 @@ msgstr "Richieste in attesa di risposta"
 #, php-format
 msgid "%d overdue"
 msgid_plural "%d overdue"
-msgstr[0] "%d in ritardo"
-msgstr[1] "%d in ritardo"
+msgstr[0] "%d scaduto"
+msgstr[1] "%d scaduti"
 
 #. translators: %d: number of returns.
 #. translators: %d: number of refunds.
@@ -754,13 +751,13 @@ msgstr[1] "%d in scadenza"
 
 #: src/admin/class-overview.php:125 src/admin/class-overview.php:177
 msgid "All on track"
-msgstr "Tutto in regola"
+msgstr "Tutto nei termini"
 
 #. translators: 1: overdue count, 2: due-soon count.
 #: src/admin/class-overview.php:134 src/admin/class-overview.php:186
 #, php-format
 msgid "%1$d overdue · %2$d due soon"
-msgstr "%1$d in ritardo · %2$d in scadenza"
+msgstr "%1$d scaduti · %2$d in scadenza"
 
 #: src/admin/class-overview.php:144
 msgid "Goods returns"
@@ -782,52 +779,64 @@ msgstr "Compromesso"
 msgid "Audit log integrity"
 msgstr "Integrità del registro di audit"
 
-#: src/admin/class-overview.php:258
+#: src/admin/class-overview.php:277
 msgid "Setup checklist"
-msgstr "Lista di configurazione"
+msgstr "Checklist di configurazione"
 
-#: src/admin/class-overview.php:265
-msgid "Start / resume guided setup"
-msgstr "Avvia / riprendi la configurazione guidata"
+#: src/admin/class-overview.php:281
+msgid "Everything required is configured."
+msgstr "Tutto il necessario è configurato."
 
-#: src/admin/class-overview.php:324
+#: src/admin/class-overview.php:287
+msgid "Run the quick setup"
+msgstr "Avvia la configurazione rapida"
+
+#: src/admin/class-overview.php:296 src/class-plugin.php:387
+msgid "Quick setup (2 steps)"
+msgstr "Configurazione rapida (2 passaggi)"
+
+#: src/admin/class-overview.php:317
+msgid "Suggestions"
+msgstr "Suggerimenti"
+
+#: src/admin/class-overview.php:378
 msgid "Withdrawal page published with the form"
 msgstr "Pagina di recesso pubblicata con il modulo"
 
-#: src/admin/class-overview.php:325
+#: src/admin/class-overview.php:379
 msgid "assign a page that contains the withdrawal form"
 msgstr "assegna una pagina che contenga il modulo di recesso"
 
-#: src/admin/class-overview.php:333
+#: src/admin/class-overview.php:387
 msgid "Business contact details"
-msgstr "Dati di contatto dell'attività"
+msgstr "Dati di contatto dell'azienda"
 
-#: src/admin/class-overview.php:334
+#: src/admin/class-overview.php:388
 msgid "add the address shown on the model form"
 msgstr "aggiungi l'indirizzo mostrato sul modulo tipo"
 
-#: src/admin/class-overview.php:342
+#: src/admin/class-overview.php:396
 msgid "Email sender address"
 msgstr "Indirizzo mittente delle email"
 
-#: src/admin/class-overview.php:343
+#: src/admin/class-overview.php:397
 msgid "optional, improves deliverability"
-msgstr "facoltativo, migliora la recapitabilità"
+msgstr "facoltativo, migliora la consegna delle email"
 
-#: src/admin/class-overview.php:352 src/admin/class-setupwizard.php:377
+#: src/admin/class-overview.php:408 src/admin/class-setupwizard.php:312
 #: src/class-settings.php:154
 msgid "Order statuses that can withdraw"
-msgstr "Stati ordine che possono recedere"
+msgstr "Stati ordine per cui è ammesso il recesso"
 
-#: src/admin/class-overview.php:353
+#: src/admin/class-overview.php:409
 msgid "choose at least one order status"
 msgstr "scegli almeno uno stato ordine"
 
-#: src/admin/class-overview.php:361
+#: src/admin/class-overview.php:417
 msgid "Link the withdrawal page from your footer"
 msgstr "Collega la pagina di recesso dal footer"
 
-#: src/admin/class-overview.php:362
+#: src/admin/class-overview.php:418
 msgid "so customers can always find it"
 msgstr "così i clienti la trovano sempre"
 
@@ -855,220 +864,75 @@ msgstr "Non hai i permessi per scaricare questa ricevuta."
 msgid "Request not found."
 msgstr "Richiesta non trovata."
 
-#: src/admin/class-setupwizard.php:62 src/admin/class-setupwizard.php:63
+#: src/admin/class-setupwizard.php:64 src/admin/class-setupwizard.php:65
 msgid "Guided setup"
 msgstr "Configurazione guidata"
 
-#: src/admin/class-setupwizard.php:182
-msgid "Recesso 54-bis — guided setup"
-msgstr "Recesso 54-bis — configurazione guidata"
+#: src/admin/class-setupwizard.php:183
+msgid "Recesso 54-bis — quick setup"
+msgstr "Recesso 54-bis — configurazione rapida"
 
-#: src/admin/class-setupwizard.php:255 src/admin/class-setupwizard.php:309
-msgid "Your business"
-msgstr "La tua attività"
+#: src/admin/class-setupwizard.php:247 src/admin/class-setupwizard.php:293
+msgid "Essentials"
+msgstr "L'essenziale"
 
-#: src/admin/class-setupwizard.php:256 src/admin/class-setupwizard.php:363
-#: src/class-settings.php:1773
-msgid "Orders & timing"
-msgstr "Ordini e tempistiche"
+#: src/admin/class-setupwizard.php:248
+msgid "You're live"
+msgstr "Sei operativo"
 
-#: src/admin/class-setupwizard.php:258 src/admin/class-setupwizard.php:488
-#: src/admin/class-setupwizard.php:491 src/admin/class-setupwizard.php:550
-#: src/class-settings.php:131
-msgid "Withdrawal page"
-msgstr "Pagina del recesso"
-
-#: src/admin/class-setupwizard.php:259 src/admin/class-setupwizard.php:537
-msgid "Review & go live"
-msgstr "Riepilogo e pubblicazione"
-
-#: src/admin/class-setupwizard.php:276
+#: src/admin/class-setupwizard.php:265
 msgid "← Back"
 msgstr "← Indietro"
 
-#: src/admin/class-setupwizard.php:281
-msgid "Finish & go live"
-msgstr "Concludi e pubblica"
+#: src/admin/class-setupwizard.php:270
+msgid "Finish"
+msgstr "Concludi"
 
-#: src/admin/class-setupwizard.php:282
+#: src/admin/class-setupwizard.php:271
 msgid "Save & continue"
 msgstr "Salva e continua"
 
-#: src/admin/class-setupwizard.php:291
+#: src/admin/class-setupwizard.php:280
 msgid "Skip for now"
 msgstr "Salta per ora"
 
-#: src/admin/class-setupwizard.php:310
+#: src/admin/class-setupwizard.php:294
 msgid ""
-"These details appear on the model withdrawal form and on the emails your "
-"customers receive."
+"Recesso 54-bis is already working with sensible defaults. Confirm the two "
+"things that matter most below — everything else can wait."
 msgstr ""
-"Questi dati compaiono sul modulo tipo di recesso e sulle email che ricevono "
-"i clienti."
+"Recesso 54-bis è già operativo con impostazioni predefinite ragionevoli. "
+"Conferma qui sotto le due cose che contano di più: tutto il resto può "
+"aspettare."
 
-#: src/admin/class-setupwizard.php:316 src/admin/class-setupwizard.php:544
+#: src/admin/class-setupwizard.php:303
+msgid "Notify these addresses of new requests"
+msgstr "Notifica le nuove richieste a questi indirizzi"
+
+#: src/admin/class-setupwizard.php:305
+msgid ""
+"Separate several addresses with commas. Defaults to the site admin email."
+msgstr ""
+"Separa più indirizzi con una virgola. Se vuoto, usa l'email "
+"dell'amministratore del sito."
+
+#: src/admin/class-setupwizard.php:326
+msgid "Defaults to Processing and Completed."
+msgstr "Per impostazione predefinita: In lavorazione e Completato."
+
+#: src/admin/class-setupwizard.php:334
 msgid "Postal address"
 msgstr "Indirizzo postale"
 
-#: src/admin/class-setupwizard.php:318
+#: src/admin/class-setupwizard.php:336
 msgid ""
 "Where customers send a paper withdrawal. With WooCommerce, your store "
 "address is used if you leave this empty."
 msgstr ""
-"Dove i clienti inviano un recesso cartaceo. Con WooCommerce, se lo lasci "
-"vuoto viene usato l'indirizzo del negozio."
-
-#: src/admin/class-setupwizard.php:323
-msgid "Phone (optional)"
-msgstr "Telefono (facoltativo)"
-
-#: src/admin/class-setupwizard.php:329
-msgid "Contact email"
-msgstr "Email di contatto"
-
-#: src/admin/class-setupwizard.php:331
-msgid "Shown on the model form as the address customers can write to."
-msgstr ""
-"Mostrata sul modulo tipo come indirizzo a cui i clienti possono scrivere."
-
-#: src/admin/class-setupwizard.php:336
-msgid "Notify these addresses of new requests"
-msgstr "Notifica le nuove richieste a questi indirizzi"
-
-#: src/admin/class-setupwizard.php:338
-msgid ""
-"Separate several addresses with commas. Defaults to the site admin email."
-msgstr ""
-"Separa più indirizzi con le virgole. Per impostazione predefinita usa "
-"l'email dell'amministratore del sito."
-
-#: src/admin/class-setupwizard.php:343
-msgid "Email sender name (optional)"
-msgstr "Nome mittente delle email (facoltativo)"
+"Indirizzo a cui i clienti possono spedire un recesso cartaceo. Con "
+"WooCommerce, se lo lasci vuoto viene usato l'indirizzo del negozio."
 
 #: src/admin/class-setupwizard.php:350
-msgid "Email sender address (optional)"
-msgstr "Indirizzo mittente delle email (facoltativo)"
-
-#: src/admin/class-setupwizard.php:352
-msgid "An address on your own domain improves deliverability."
-msgstr "Un indirizzo sul tuo dominio migliora la recapitabilità."
-
-#: src/admin/class-setupwizard.php:366
-msgid ""
-"WooCommerce is not active. You can still finish setup; these options apply "
-"once WooCommerce is installed."
-msgstr ""
-"WooCommerce non è attivo. Puoi comunque completare la configurazione; queste "
-"opzioni si applicheranno una volta installato WooCommerce."
-
-#: src/admin/class-setupwizard.php:391
-msgid "Defaults to Processing and Completed."
-msgstr "Per impostazione predefinita: In lavorazione e Completato."
-
-#: src/admin/class-setupwizard.php:394 src/class-settings.php:169
-msgid "Start counting the 14 days from"
-msgstr "Conta i 14 giorni a partire da"
-
-#: src/admin/class-setupwizard.php:397
-msgid "The order date"
-msgstr "La data dell'ordine"
-
-#: src/admin/class-setupwizard.php:398
-msgid "The completion date"
-msgstr "La data di completamento"
-
-#: src/admin/class-setupwizard.php:410 src/class-settings.php:177
-msgid "Extra days you grant"
-msgstr "Giorni extra concessi"
-
-#: src/admin/class-setupwizard.php:412 src/class-settings.php:991
-msgid "days"
-msgstr "giorni"
-
-#: src/admin/class-setupwizard.php:416 src/class-settings.php:185
-msgid "What to do with late requests"
-msgstr "Cosa fare con le richieste tardive"
-
-#: src/admin/class-setupwizard.php:419
-msgid "Advisory — only flag them for review (recommended)"
-msgstr "Consultivo — segnala solo per revisione (consigliato)"
-
-#: src/admin/class-setupwizard.php:420
-msgid "Strict — block requests past the deadline"
-msgstr "Rigido — blocca le richieste oltre il termine"
-
-#: src/admin/class-setupwizard.php:427
-msgid ""
-"The legal 14-day period runs from delivery, which a shop cannot detect "
-"automatically: advisory is the safe choice."
-msgstr ""
-"Il termine legale di 14 giorni decorre dalla consegna, che il negozio non "
-"può rilevare automaticamente: la modalità consultiva è la scelta sicura."
-
-#: src/admin/class-setupwizard.php:440
-msgid ""
-"WooCommerce is not active, so checkout consents cannot be shown yet. You can "
-"finish setup and configure them later."
-msgstr ""
-"WooCommerce non è attivo, quindi i consensi al checkout non possono ancora "
-"essere mostrati. Puoi completare la configurazione e impostarli più avanti."
-
-#: src/admin/class-setupwizard.php:444
-msgid ""
-"Two optional checkboxes you can show at checkout for the products you flag "
-"in the product editor. Enable only the ones that fit what you sell."
-msgstr ""
-"Due caselle facoltative che puoi mostrare al checkout per i prodotti che "
-"contrassegni nell'editor del prodotto. Attiva solo quelle adatte a ciò che "
-"vendi."
-
-#: src/admin/class-setupwizard.php:462 src/class-settings.php:478
-msgid "Consent for digital content"
-msgstr "Consenso per contenuti digitali"
-
-#: src/admin/class-setupwizard.php:464
-msgid "Enable for downloads, courses, software, eBooks (Art. 16(m))"
-msgstr "Attiva per download, corsi, software, eBook (art. 16(m))"
-
-#: src/admin/class-setupwizard.php:466 src/admin/class-setupwizard.php:475
-msgid "Shown at checkout. Leave the text empty to use the bundled default."
-msgstr ""
-"Mostrato al checkout. Lascia vuoto il testo per usare il valore predefinito."
-
-#: src/admin/class-setupwizard.php:471 src/class-settings.php:486
-msgid "Consent to start a service early"
-msgstr "Consenso ad avviare subito un servizio"
-
-#: src/admin/class-setupwizard.php:473
-msgid "Enable for services started within the 14 days (Art. 14(4)(a))"
-msgstr "Attiva per i servizi avviati entro i 14 giorni (art. 14(4)(a))"
-
-#: src/admin/class-setupwizard.php:489
-msgid ""
-"The page that hosts the withdrawal form. The plugin created one for you on "
-"activation: confirm it here or pick another."
-msgstr ""
-"La pagina che ospita il modulo di recesso. Il plugin ne ha creata una "
-"all'attivazione: confermala qui o scegline un'altra."
-
-#: src/admin/class-setupwizard.php:498 src/class-settings.php:804
-msgid "— Select a page —"
-msgstr "— Seleziona una pagina —"
-
-#: src/admin/class-setupwizard.php:520
-msgid "Edit this page"
-msgstr "Modifica questa pagina"
-
-#: src/admin/class-setupwizard.php:525
-msgid ""
-"Make sure the page contains the <code>[r54b_form]</code> shortcode or the "
-"withdrawal-form block."
-msgstr ""
-"Assicurati che la pagina contenga lo shortcode <code>[r54b_form]</code> o il "
-"blocco del modulo di recesso."
-
-#: src/admin/class-setupwizard.php:538
 msgid ""
 "A quick recap of what you configured. You can fine-tune everything later "
 "under Settings."
@@ -1076,58 +940,80 @@ msgstr ""
 "Un riepilogo veloce di ciò che hai configurato. Potrai rifinire tutto più "
 "avanti in Impostazioni."
 
-#: src/admin/class-setupwizard.php:544
-msgid "Set"
-msgstr "Impostato"
-
-#: src/admin/class-setupwizard.php:544
-msgid "Using store address / not set"
-msgstr "Usa l'indirizzo del negozio / non impostato"
-
-#: src/admin/class-setupwizard.php:545 src/class-settings.php:123
+#: src/admin/class-setupwizard.php:361 src/class-settings.php:123
 msgid "Notification email"
 msgstr "Email di notifica"
 
-#: src/admin/class-setupwizard.php:546
+#: src/admin/class-setupwizard.php:368
 msgid "Eligible order statuses"
-msgstr "Stati dell'ordine idonei"
+msgstr "Stati ordine ammessi"
 
-#: src/admin/class-setupwizard.php:547
-msgid "Late requests"
-msgstr "Richieste tardive"
+#: src/admin/class-setupwizard.php:376 src/admin/class-setupwizard.php:387
+#: src/class-settings.php:131
+msgid "Withdrawal page"
+msgstr "Pagina di recesso"
 
-#: src/admin/class-setupwizard.php:547
-msgid "Strict"
-msgstr "Rigido"
+#: src/admin/class-setupwizard.php:381
+msgid "View page"
+msgstr "Vedi la pagina"
 
-#: src/admin/class-setupwizard.php:547
-msgid "Advisory"
-msgstr "Consultivo"
-
-#: src/admin/class-setupwizard.php:548
-msgid "Digital-content consent"
-msgstr "Consenso contenuti digitali"
-
-#: src/admin/class-setupwizard.php:548 src/admin/class-setupwizard.php:549
-msgid "On"
-msgstr "Attivo"
-
-#: src/admin/class-setupwizard.php:548 src/admin/class-setupwizard.php:549
-msgid "Off"
-msgstr "Disattivo"
-
-#: src/admin/class-setupwizard.php:549
-msgid "Service-start consent"
-msgstr "Consenso all'avvio del servizio"
-
-#: src/admin/class-setupwizard.php:550
+#: src/admin/class-setupwizard.php:388
 msgid "Not set"
 msgstr "Non impostato"
 
-#: src/admin/class-setupwizard.php:565
-msgid "Press “Finish & go live” to mark the setup as complete."
+#: src/admin/class-setupwizard.php:394
+msgid "Late requests"
+msgstr "Richieste fuori termine"
+
+#: src/admin/class-setupwizard.php:395
+msgid "Strict"
+msgstr "Blocca"
+
+#: src/admin/class-setupwizard.php:395
+msgid "Advisory"
+msgstr "Segnala soltanto"
+
+#: src/admin/class-setupwizard.php:414
+msgid "Business details"
+msgstr "Dati dell'azienda"
+
+#: src/admin/class-setupwizard.php:415
+msgid "postal address, phone and contact email"
+msgstr "indirizzo postale, telefono ed email di contatto"
+
+#: src/admin/class-setupwizard.php:420
+msgid "digital-content and early-service checkboxes at checkout"
 msgstr ""
-"Premi «Concludi e pubblica» per segnare la configurazione come completata."
+"caselle per contenuti digitali e avvio anticipato del servizio al checkout"
+
+#: src/admin/class-setupwizard.php:424 src/class-settings.php:1781
+msgid "Excluded products"
+msgstr "Prodotti esclusi"
+
+#: src/admin/class-setupwizard.php:425
+msgid "Article 16 exceptions by product or category"
+msgstr "eccezioni dell'art. 16 per prodotto o categoria"
+
+#: src/admin/class-setupwizard.php:429 src/class-settings.php:1789
+msgid "Emails"
+msgstr "Email"
+
+#: src/admin/class-setupwizard.php:430
+msgid "sender name, address and status email bodies"
+msgstr "nome mittente, indirizzo e corpo delle email di stato"
+
+#: src/admin/class-setupwizard.php:434 src/class-settings.php:680
+#: src/class-settings.php:1793
+msgid "Who can manage requests"
+msgstr "Chi gestisce le richieste"
+
+#: src/admin/class-setupwizard.php:435
+msgid "roles allowed to view and manage requests"
+msgstr "ruoli abilitati a consultare e gestire le richieste"
+
+#: src/admin/class-setupwizard.php:439
+msgid "Fine-tune later"
+msgstr "Da rifinire in seguito"
 
 #: src/class-annex.php:164
 msgid "[Trader name]"
@@ -1221,7 +1107,7 @@ msgstr "Modulo di recesso tipo (Allegato I.B)"
 
 #: src/class-annex.php:390
 msgid "Back to withdrawal page"
-msgstr "Torna alla pagina del recesso"
+msgstr "Torna alla pagina di recesso"
 
 #: src/class-annex.php:392
 msgid "Print / Save as PDF"
@@ -1400,8 +1286,8 @@ msgstr ""
 msgid ""
 "⚠ This request may be outside the 14-day window based on the order date."
 msgstr ""
-"⚠ Questa richiesta potrebbe essere al di fuori del periodo di 14 giorni in "
-"base alla data dell'ordine."
+"⚠ In base alla data dell'ordine, questa richiesta potrebbe essere fuori dal "
+"termine di 14 giorni."
 
 #: src/class-emails.php:368
 msgid ""
@@ -1410,10 +1296,11 @@ msgid ""
 "Check the actual delivery date (e.g. the carrier tracking) before deciding. "
 "Never auto-rejected."
 msgstr ""
-"Il periodo legale decorre dalla data di consegna (o, per i contenuti "
-"digitali, dall'inizio del download), che il plugin non è in grado di "
-"rilevare automaticamente. Verifica l'effettiva data di consegna (ad es. il "
-"tracking del corriere) prima di decidere. Mai respinto automaticamente."
+"Il termine di legge decorre dalla data di consegna (o, per i contenuti "
+"digitali, dall'inizio del download), che il plugin non può rilevare "
+"automaticamente. Verifica la data di consegna effettiva (ad es. dal tracking "
+"del corriere) prima di decidere. La richiesta non viene mai respinta "
+"automaticamente."
 
 #: src/class-emails.php:372
 msgid "View in admin:"
@@ -1496,8 +1383,8 @@ msgid ""
 "restore the regular right of withdrawal."
 msgstr ""
 "Questo prodotto eredita “%1$s” dalla categoria “%2$s”. Scegli uno stato "
-"esplicito per sovrascriverlo solo per questo prodotto, incluso "
-"<em>Standard</em> per ripristinare il normale diritto di recesso."
+"esplicito per sovrascriverlo solo per questo prodotto, incluso <em>Standard</"
+"em> per ripristinare il normale diritto di recesso."
 
 #: src/class-exclusions.php:383
 msgid "— Inherit from category (Standard)"
@@ -1607,10 +1494,10 @@ msgid ""
 "protection law. Submitting it registers your request and we will confirm by "
 "email; it does not by itself mean the withdrawal is accepted."
 msgstr ""
-"Utilizza questo modulo per esercitare il tuo diritto di recesso ai sensi "
-"della normativa UE a tutela dei consumatori applicabile. L'invio registra la "
-"tua richiesta e ti invieremo una conferma via email; non comporta di per sé "
-"l'accettazione del recesso."
+"Con questo modulo puoi esercitare il tuo diritto di recesso, previsto dalla "
+"normativa europea a tutela dei consumatori. Inviandolo, la tua richiesta "
+"viene registrata e riceverai una conferma via email. L'invio non comporta, "
+"di per sé, l'accettazione del recesso."
 
 #: src/class-form.php:55
 msgid ""
@@ -1665,7 +1552,7 @@ msgstr "Lo trovi nell'email di conferma che ti abbiamo inviato."
 
 #: src/class-form.php:333 src/class-form.php:532
 msgid "Scope of the withdrawal"
-msgstr "Ambito del recesso"
+msgstr "Tipo di recesso"
 
 #: src/class-form.php:335 src/class-form.php:500
 msgid "Full order"
@@ -1734,7 +1621,8 @@ msgstr "Seleziona i prodotti da cui recedere"
 #: src/class-form.php:596
 msgid ""
 "Tick each product and adjust the quantity if you are not returning all of it."
-msgstr "Spunta ogni prodotto e regola la quantità se non lo restituisci tutto."
+msgstr ""
+"Seleziona i prodotti e, se non li restituisci tutti, indica la quantità."
 
 #: src/class-form.php:606
 msgid "Quantity"
@@ -1744,7 +1632,7 @@ msgstr "Quantità"
 #: src/class-form.php:612
 #, php-format
 msgid "of %d"
-msgstr "di %d"
+msgstr "su %d"
 
 #: src/class-form.php:634
 msgid "Security check failed. Please refresh the page and try again."
@@ -1880,11 +1768,11 @@ msgid ""
 "amount for the work already performed (Art. 14(4)(a) of Directive 2011/83/"
 "EU). Your express request is collected at checkout."
 msgstr ""
-"Quando ci chiedi di iniziare a fornire un servizio prima che sia scaduto il "
-"periodo di recesso di 14 giorni, puoi comunque recedere, ma ci devi un "
-"importo proporzionale al lavoro già svolto (art. 14(4)(a) della Direttiva "
-"2011/83/UE; art. 57, comma 3 D.Lgs. 206/2005). La tua richiesta espressa "
-"viene raccolta al checkout."
+"Se ci chiedi di iniziare a fornire un servizio prima che sia scaduto il "
+"periodo di recesso di 14 giorni, puoi comunque recedere, ma dovrai "
+"corrispondere un importo proporzionale al servizio già prestato (art. 14(4)"
+"(a) della Direttiva 2011/83/UE; art. 57, comma 3 D.Lgs. 206/2005). La tua "
+"richiesta espressa viene raccolta al checkout."
 
 #: src/class-plugin.php:132
 msgid "Custom-made, perishable, hygiene-sealed or sealed media items"
@@ -1903,10 +1791,10 @@ msgstr ""
 "Gli articoli realizzati secondo le tue specifiche o chiaramente "
 "personalizzati, i beni che rischiano di deteriorarsi o scadere rapidamente "
 "(deperibili), gli articoli sigillati per motivi igienici o di protezione "
-"della salute e aperti dopo la consegna, nonché le registrazioni audio, video "
-"o software sigillate e aperte dopo la consegna sono esclusi dal diritto di "
-"recesso (art. 16(a), (c), (d), (e), (i) della Direttiva 2011/83/UE; art. "
-"59, comma 1 D.Lgs. 206/2005)."
+"della salute e aperti dopo la consegna, nonché i supporti audio, video o "
+"software sigillati e aperti dopo la consegna sono esclusi dal diritto di "
+"recesso (art. 16(a), (c), (d), (e), (i) della Direttiva 2011/83/UE; art. 59, "
+"comma 1 D.Lgs. 206/2005)."
 
 #: src/class-plugin.php:135
 msgid "Dated accommodation, rentals, catering or leisure services"
@@ -1931,7 +1819,7 @@ msgstr ""
 #: src/class-plugin.php:161 src/class-shortcodes.php:87
 #: src/woocommerce/class-emailnotice.php:95
 #: src/woocommerce/class-emailnotice.php:102
-#: src/woocommerce/class-integration.php:565
+#: src/woocommerce/class-integration.php:567
 msgid "Right of withdrawal"
 msgstr "Diritto di recesso"
 
@@ -1943,41 +1831,47 @@ msgstr "Impostazioni"
 msgid "Withdrawals"
 msgstr "Richieste di recesso"
 
-#: src/class-plugin.php:350
-msgid "Recesso 54-bis is active."
-msgstr "Recesso 54-bis è attivo."
+#: src/class-plugin.php:351
+msgid "Recesso 54-bis is active and already working."
+msgstr "Recesso 54-bis è attivo e già operativo."
 
-#: src/class-plugin.php:354
+#. translators: %s: comma-separated list of eligible order status labels.
+#: src/class-plugin.php:362
+#, php-format
 msgid ""
-"Art. 54-bis of the Consumer Code (transposing Directive 2023/2673) requires "
-"a digital withdrawal function at least as easy to use as the purchase flow. "
-"This plugin provides it."
+"The \"Withdraw from contract\" button is live in My Account for orders in "
+"the following statuses: %s."
 msgstr ""
-"L'art. 54-bis del Codice del Consumo (di recepimento della Direttiva "
-"2023/2673) impone una funzione di recesso digitale almeno facile da usare "
-"quanto l'acquisto. Questo plugin te la offre."
+"Il pulsante \"Recedi dal contratto\" è attivo nella sezione \"Il mio "
+"account\" per gli ordini nei seguenti stati: %s."
 
-#: src/class-plugin.php:359
+#. translators: %s: withdrawal page title.
+#: src/class-plugin.php:370
+#, php-format
+msgid "The withdrawal form is published on the page \"%s\"."
+msgstr "Il modulo di recesso è pubblicato nella pagina \"%s\"."
+
+#: src/class-plugin.php:376
+msgid "Recesso 54-bis is ready to use."
+msgstr "Recesso 54-bis è pronto all'uso."
+
+#: src/class-plugin.php:382
 msgid ""
-"A \"Right of withdrawal\" page with a sample legal template was created "
-"automatically. Review the text, link the page from your footer and configure "
-"the notification email."
+"Optional: a two-step quick setup lets you confirm the notification email and "
+"the eligible order statuses. Everything else is pre-configured and "
+"adjustable later under Settings."
 msgstr ""
-"È stata creata automaticamente una pagina \"Diritto di recesso\" con un "
-"modello legale di esempio. Verifica il testo, collega la pagina dal footer e "
-"configura l'email di notifica."
+"Facoltativo: una configurazione rapida in due passaggi ti permette di "
+"confermare l'email di notifica e gli stati ordine ammessi. Tutto il resto è "
+"già preconfigurato e regolabile in seguito da Impostazioni."
 
-#: src/class-plugin.php:364
-msgid "Start guided setup"
-msgstr "Avvia la configurazione guidata"
+#: src/class-plugin.php:391
+msgid "View withdrawal page"
+msgstr "Vedi la pagina di recesso"
 
-#: src/class-plugin.php:367
+#: src/class-plugin.php:395
 msgid "Open settings"
 msgstr "Apri le impostazioni"
-
-#: src/class-plugin.php:371
-msgid "Edit withdrawal page"
-msgstr "Modifica la pagina del recesso"
 
 #: src/class-posttype.php:40
 msgctxt "post type general name"
@@ -2063,10 +1957,10 @@ msgid ""
 "fulfilling the legal traceability of consumer rights under EU Directive "
 "2023/2673:"
 msgstr ""
-"Quando invii una richiesta di recesso tramite il nostro modulo per il "
-"diritto di recesso, raccogliamo e conserviamo i seguenti dati personali al "
-"solo scopo di garantire la tracciabilità di legge dei diritti dei "
-"consumatori ai sensi della Direttiva UE 2023/2673:"
+"Quando invii una richiesta di recesso tramite il nostro modulo, raccogliamo "
+"e conserviamo i seguenti dati personali al solo scopo di documentare "
+"l'esercizio del diritto di recesso, come previsto dalla Direttiva UE "
+"2023/2673:"
 
 #: src/class-privacy.php:47
 msgid "Customer name and email address."
@@ -2084,7 +1978,7 @@ msgstr ""
 
 #: src/class-privacy.php:50
 msgid "Submission timestamp (UTC) and SHA-256 receipt hash."
-msgstr "Marca temporale dell'invio (UTC) e hash della ricevuta SHA-256."
+msgstr "Data e ora dell'invio (UTC) e hash SHA-256 della ricevuta."
 
 #: src/class-privacy.php:51
 msgid "Free-text details optionally provided by the customer."
@@ -2222,7 +2116,7 @@ msgstr ""
 
 #: src/class-settings.php:40
 msgid "Withdrawal settings"
-msgstr "Impostazioni recesso"
+msgstr "Impostazioni del diritto di recesso"
 
 #: src/class-settings.php:116
 msgid "Notifications & withdrawal page"
@@ -2240,6 +2134,18 @@ msgstr "Quando offrire il recesso"
 msgid "Withdrawal time limit"
 msgstr "Termine per il recesso"
 
+#: src/class-settings.php:169
+msgid "Start counting the 14 days from"
+msgstr "Calcola i 14 giorni a partire da"
+
+#: src/class-settings.php:177
+msgid "Extra days you grant"
+msgstr "Giorni extra concessi"
+
+#: src/class-settings.php:185
+msgid "What to do with late requests"
+msgstr "Richieste fuori termine"
+
 #: src/class-settings.php:193
 msgid "Products without a withdrawal right"
 msgstr "Prodotti senza diritto di recesso"
@@ -2248,9 +2154,17 @@ msgstr "Prodotti senza diritto di recesso"
 msgid "Consents asked at checkout"
 msgstr "Consensi richiesti al checkout"
 
+#: src/class-settings.php:478
+msgid "Consent for digital content"
+msgstr "Consenso per contenuti digitali"
+
+#: src/class-settings.php:486
+msgid "Consent to start a service early"
+msgstr "Consenso ad avviare subito un servizio"
+
 #: src/class-settings.php:494
 msgid "Standard withdrawal form (Annex I.B)"
-msgstr "Modulo tipo di recesso (Allegato I.B)"
+msgstr "Modulo di recesso tipo (Allegato I.B)"
 
 #: src/class-settings.php:501
 msgid "Show model form"
@@ -2258,15 +2172,15 @@ msgstr "Mostra il modulo tipo"
 
 #: src/class-settings.php:509
 msgid "Trader postal address"
-msgstr "Indirizzo postale del professionista"
+msgstr "Indirizzo postale dell'azienda"
 
 #: src/class-settings.php:517
 msgid "Trader phone (optional)"
-msgstr "Telefono del professionista (facoltativo)"
+msgstr "Telefono dell'azienda (facoltativo)"
 
 #: src/class-settings.php:525
 msgid "Trader contact email"
-msgstr "Email di contatto del professionista"
+msgstr "Email di contatto dell'azienda"
 
 #: src/class-settings.php:533
 msgid "On-page notice for excluded products"
@@ -2331,11 +2245,7 @@ msgstr "Testo introduttivo"
 
 #: src/class-settings.php:672
 msgid "Conformitico credit"
-msgstr "Credito Conformitico"
-
-#: src/class-settings.php:680 src/class-settings.php:1793
-msgid "Who can manage requests"
-msgstr "Chi gestisce le richieste"
+msgstr "Menzione Conformitico"
 
 #: src/class-settings.php:687
 msgid "Roles allowed to see requests"
@@ -2362,6 +2272,10 @@ msgstr ""
 "recesso. Usa le virgole per più indirizzi. Il valore predefinito è l'email "
 "dell'amministratore del sito."
 
+#: src/class-settings.php:804
+msgid "— Select a page —"
+msgstr "— Seleziona una pagina —"
+
 #: src/class-settings.php:825
 msgid ""
 "<strong>Mandatory.</strong> Page hosting the withdrawal form via the "
@@ -2378,8 +2292,8 @@ msgid ""
 "disables the prompt without disabling the plugin."
 msgstr ""
 "Stati dell'ordine che attivano il pulsante di recesso e l'avviso via email, "
-"sia in \"Il mio account\" sia nelle email transazionali. Deselezionare tutti "
-"gli stati disabilita solo l'invito."
+"sia in \"Il mio account\" sia nelle email transazionali. Se li deselezioni "
+"tutti disattivi solo l'invito al recesso, non il plugin."
 
 #: src/class-settings.php:895
 msgid ""
@@ -2390,7 +2304,7 @@ msgstr ""
 
 #: src/class-settings.php:903
 msgid "Order statuses eligible for withdrawal"
-msgstr "Stati dell'ordine idonei al recesso"
+msgstr "Stati ordine per cui è ammesso il recesso"
 
 #: src/class-settings.php:919
 msgid ""
@@ -2409,10 +2323,10 @@ msgid ""
 "requests are flagged for manual review instead of blocked. These settings "
 "tune that calculation."
 msgstr ""
-"La Direttiva 2011/83/UE stabilisce un periodo di recesso di 14 giorni. "
-"Poiché decorre per legge dalla consegna (che il negozio non può rilevare "
-"automaticamente), le richieste che sembrano fuori termine vengono segnalate "
-"per una verifica manuale anziché bloccate. Queste impostazioni regolano tale "
+"La Direttiva 2011/83/UE fissa un termine di recesso di 14 giorni. Poiché per "
+"legge decorre dalla consegna, che il negozio non può rilevare "
+"automaticamente, le richieste che sembrano fuori termine vengono evidenziate "
+"per una verifica manuale anziché bloccate. Queste impostazioni regolano quel "
 "calcolo."
 
 #: src/class-settings.php:963
@@ -2430,32 +2344,34 @@ msgid ""
 "<strong>Recommended.</strong> Date used to compute the advisory deadline "
 "flag. Falls back to the order date if the order is not yet completed."
 msgstr ""
-"<strong>Consigliato.</strong> Data usata per calcolare la segnalazione "
-"indicativa del termine. Se l'ordine non è ancora completato, si utilizza la "
-"data dell'ordine."
+"<strong>Consigliato.</strong> Data da cui calcolare il termine di 14 giorni. "
+"Se l'ordine non è ancora completato, si usa la data dell'ordine."
+
+#: src/class-settings.php:991
+msgid "days"
+msgstr "giorni"
 
 #: src/class-settings.php:994
 msgid ""
 "<strong>Optional.</strong> Extra days added to the 14-day minimum when "
 "computing the deadline flag, useful if you offer a longer return window."
 msgstr ""
-"<strong>Facoltativo.</strong> Giorni aggiuntivi sommati al minimo di 14 "
-"giorni nel calcolo della segnalazione del termine, utile se offri un "
-"periodo di reso più lungo."
+"<strong>Facoltativo.</strong> Giorni aggiunti ai 14 di legge nel calcolo del "
+"termine, utili se offri un periodo di reso più lungo."
 
 #: src/class-settings.php:1005
 msgid "Advisory — never block, only flag late requests for manual review"
 msgstr ""
-"Indicativo — non blocca mai, segnala solo le richieste tardive per una "
-"verifica manuale"
+"Segnala soltanto — non blocca mai: le richieste fuori termine vengono "
+"evidenziate per una verifica manuale"
 
 #: src/class-settings.php:1006
 msgid ""
 "Strict — hide the button and reject requests past the deadline plus grace "
 "days"
 msgstr ""
-"Rigoroso — nasconde il pulsante e respinge le richieste oltre il termine più "
-"i giorni di tolleranza"
+"Blocca — nasconde il pulsante e respinge le richieste oltre il termine, "
+"giorni extra compresi"
 
 #: src/class-settings.php:1020
 msgid ""
@@ -2463,10 +2379,10 @@ msgid ""
 "delivery, strict mode risks turning away consumers still within their real "
 "window. Use it only if the order or completion date reliably tracks delivery."
 msgstr ""
-"<strong>Consigliato: Indicativo.</strong> Poiché il periodo legale decorre "
-"dalla consegna, la modalità rigorosa rischia di respingere consumatori "
-"ancora entro il termine effettivo. Usala solo se la data dell'ordine o di "
-"completamento rispecchia in modo affidabile la consegna."
+"<strong>Consigliato: Segnala soltanto.</strong> Poiché il termine di legge "
+"decorre dalla consegna, la modalità Blocca rischia di respingere consumatori "
+"ancora entro il termine reale. Usala solo se la data dell'ordine o di "
+"completamento riflette in modo affidabile la consegna."
 
 #: src/class-settings.php:1040
 msgid ""
@@ -2526,10 +2442,10 @@ msgid ""
 "Article 16 exception to the right of withdrawal. They only appear for "
 "products or categories whose “Withdrawal status” is set accordingly."
 msgstr ""
-"Queste due caselle registrano il consenso al checkout necessario per "
-"applicare un'eccezione dell'articolo 16 al diritto di recesso. Compaiono "
-"solo per i prodotti o le categorie il cui «Stato del recesso» è impostato "
-"di conseguenza."
+"Le due caselle qui sotto raccolgono al checkout il consenso necessario per "
+"applicare al diritto di recesso una delle eccezioni previste dall'articolo "
+"16. Compaiono solo per i prodotti, o le categorie, il cui “Stato del "
+"recesso” lo richiede."
 
 #: src/class-settings.php:1081
 msgid ""
@@ -2538,10 +2454,10 @@ msgid ""
 "<strong>“Withdrawal status”</strong> dropdown on the product or category, "
 "the same one used by the Excluded products tab."
 msgstr ""
-"Questa scheda imposta solo <strong>l'attivazione e il testo</strong> di "
-"ciascuna casella. Quali prodotti la mostrano si decide altrove: imposta il "
-"menu a tendina <strong>«Stato del recesso»</strong> sul prodotto o sulla "
-"categoria, lo stesso usato dalla scheda Prodotti esclusi."
+"In questa scheda decidi soltanto <strong>se attivare ciascuna casella e con "
+"quale testo</strong>. Per scegliere su quali prodotti mostrarla, imposta lo "
+"<strong>“Stato del recesso”</strong> nella scheda del prodotto o della "
+"categoria: è lo stesso menu usato nella scheda Prodotti esclusi."
 
 #: src/class-settings.php:1090
 msgid "Heads up:"
@@ -2556,12 +2472,12 @@ msgid ""
 "shortcode checkout, instead, shows the checkbox only when it is actually "
 "needed."
 msgstr ""
-"la tua pagina di checkout usa il blocco Checkout di WooCommerce. I consensi "
-"funzionano anche lì, ma il checkout a blocchi non può mostrare o nascondere "
-"un campo per singolo carrello: una casella abilitata appare su ogni "
-"checkout, ma è richiesta e registrata solo quando il carrello contiene "
-"effettivamente un prodotto che la attiva. Il checkout classico con "
-"shortcode, invece, mostra la casella solo quando serve davvero."
+"il tuo checkout usa il blocco Checkout di WooCommerce. I consensi funzionano "
+"anche lì, ma il checkout a blocchi non può mostrare o nascondere una casella "
+"in base al contenuto del carrello: una casella attiva compare sempre, ma è "
+"obbligatoria e viene registrata solo se nel carrello c'è un prodotto che la "
+"richiede. Il checkout classico con shortcode, invece, la mostra solo quando "
+"serve."
 
 #: src/class-settings.php:1128 src/class-settings.php:1170
 msgid "WooCommerce is not active, so checkout consents cannot be injected."
@@ -2571,7 +2487,7 @@ msgstr ""
 
 #: src/class-settings.php:1143 src/class-settings.php:1185
 msgid "Enable globally"
-msgstr "Abilita globalmente"
+msgstr "Attiva questa casella al checkout"
 
 #: src/class-settings.php:1148
 msgid ""
@@ -2600,8 +2516,8 @@ msgid ""
 "Leave empty to fall back to the bundled default. Basic HTML allowed: links, "
 "strong, em."
 msgstr ""
-"Lascia vuoto per utilizzare il valore predefinito incluso. È consentito "
-"l'HTML di base: link, strong, em."
+"Lascia vuoto per usare il testo predefinito. HTML di base consentito: link, "
+"strong, em."
 
 #: src/class-settings.php:1190
 msgid ""
@@ -2680,9 +2596,9 @@ msgid ""
 "<strong>Optional.</strong> Annex I.B includes a phone line in the trader "
 "address block: leave empty if you only want email contact."
 msgstr ""
-"<strong>Facoltativo.</strong> L'Allegato I.B include un recapito telefonico "
-"nel blocco dell'indirizzo del professionista: lascia vuoto se desideri solo "
-"il contatto via email."
+"<strong>Facoltativo.</strong> L'Allegato I.B prevede un recapito telefonico "
+"nel blocco con l'indirizzo dell'azienda: lascia vuoto se vuoi solo il "
+"contatto via email."
 
 #: src/class-settings.php:1295
 msgid ""
@@ -2690,9 +2606,9 @@ msgid ""
 "Leave empty to use the first notification address above, falling back to the "
 "site admin email."
 msgstr ""
-"<strong>Facoltativo.</strong> Email di contatto mostrata nel modulo tipo "
-"dell'Allegato I.B. Lascia vuoto per utilizzare il primo indirizzo di "
-"notifica indicato sopra, con ripiego sull'email dell'amministratore del sito."
+"<strong>Facoltativo.</strong> Email di contatto mostrata nel modulo di "
+"recesso tipo (Allegato I.B). Lascia vuoto per usare il primo indirizzo di "
+"notifica indicato sopra o, in mancanza, l'email dell'amministratore del sito."
 
 #: src/class-settings.php:1303
 msgid ""
@@ -2744,8 +2660,8 @@ msgid ""
 "hash."
 msgstr ""
 "<strong>Consigliato.</strong> Chiunque abbia il link può verificare online "
-"che una ricevuta corrisponda al record memorizzato e non manomesso (senza "
-"necessità di accesso). Il link è firmato; rivela solo il riferimento della "
+"che una ricevuta corrisponda al record memorizzato e non manomesso, senza "
+"dover accedere. Il link è firmato e rivela solo il riferimento della "
 "richiesta, l'ordine, l'ora di invio e l'hash."
 
 #: src/class-settings.php:1367
@@ -2767,17 +2683,17 @@ msgstr ""
 msgid ""
 "Show a small “Withdrawal form by Conformitico” credit under the public form"
 msgstr ""
-"Mostra un piccolo credito «Modulo di recesso a cura di Conformitico» sotto "
-"il form pubblico"
+"Mostra una piccola menzione “Modulo di recesso a cura di Conformitico” sotto "
+"il modulo pubblico"
 
 #: src/class-settings.php:1393
 msgid ""
 "Off by default. Optional and never required for the form to work. Turn it on "
 "to display a discreet credit link to Conformitico on the front-end form."
 msgstr ""
-"Disattivato per impostazione predefinita. Opzionale e mai necessario al "
-"funzionamento del form. Attivalo per mostrare un discreto link di credito a "
-"Conformitico sul form pubblico."
+"Disattivata per impostazione predefinita. Facoltativa e mai necessaria al "
+"funzionamento del modulo. Attivala per mostrare un link discreto a "
+"Conformitico sotto il modulo pubblico."
 
 #: src/class-settings.php:1433
 msgid "Title"
@@ -2793,10 +2709,9 @@ msgid ""
 "supports basic HTML and the <code>{withdrawal_page_link}</code> placeholder, "
 "which links to the configured withdrawal page."
 msgstr ""
-"<strong>Facoltativo.</strong> Lascia vuoto per usare il valore predefinito "
-"incluso. Il corpo supporta l'HTML di base e il segnaposto "
-"<code>{withdrawal_page_link}</code>, che rimanda alla pagina di recesso "
-"configurata."
+"<strong>Facoltativo.</strong> Lascia vuoto per usare il testo predefinito. "
+"Il corpo accetta HTML di base e il segnaposto <code>{withdrawal_page_link}</"
+"code>, che rimanda alla pagina di recesso configurata."
 
 #: src/class-settings.php:1489
 msgid ""
@@ -2808,9 +2723,10 @@ msgid ""
 msgstr ""
 "L'articolo 11 bis della Direttiva 2023/2673 richiede che la funzione di "
 "recesso resti chiaramente identificabile e accessibile per tutta la durata "
-"del periodo di recesso, in genere un link permanente nel footer accanto "
-"alla privacy policy e ai termini di servizio. Il plugin non lo inserisce mai "
-"automaticamente: scegli il percorso più adatto al tuo tema."
+"del periodo di recesso, in genere con un link permanente nel footer accanto "
+"all'informativa sulla privacy e ai termini di servizio. Il plugin non lo "
+"inserisce mai automaticamente: scegli qui sotto la strada più adatta al tuo "
+"tema."
 
 #: src/class-settings.php:1493
 msgid "Classic themes (Appearance → Menus)"
@@ -2859,9 +2775,9 @@ msgid ""
 "change messages your customers receive. Leave a field empty to keep the "
 "current default."
 msgstr ""
-"Personalizza il mittente delle email del plugin e il testo dei messaggi di "
-"cambio stato che i tuoi clienti ricevono. Lascia un campo vuoto per "
-"mantenere il valore predefinito attuale."
+"Scegli il mittente delle email del plugin e il testo dei messaggi di cambio "
+"stato che ricevono i tuoi clienti. Lascia vuoto un campo per mantenere il "
+"testo predefinito."
 
 #: src/class-settings.php:1532
 msgid ""
@@ -2879,9 +2795,9 @@ msgid ""
 "your own domain improves deliverability. Leave empty for the WordPress "
 "default."
 msgstr ""
-"<strong>Facoltativo.</strong> Indirizzo del mittente per le email del "
-"plugin, usare un dominio proprio migliora la recapitabilità. Lascia vuoto "
-"per il valore predefinito di WordPress."
+"<strong>Facoltativo.</strong> Indirizzo mittente delle email del plugin. "
+"Usare un indirizzo del tuo dominio migliora la consegna delle email. Lascia "
+"vuoto per il valore predefinito di WordPress."
 
 #: src/class-settings.php:1581
 msgid ""
@@ -2889,10 +2805,9 @@ msgid ""
 "sober sign-off are always appended automatically, as is any per-request "
 "comment you add when changing the status."
 msgstr ""
-"Lascia vuoto per utilizzare il valore predefinito incluso. Il numero "
-"d'ordine e una chiusura sobria vengono sempre aggiunti automaticamente, così "
-"come l'eventuale commento per singola richiesta che inserisci al cambio di "
-"stato."
+"Lascia vuoto per usare il testo predefinito. Il numero d'ordine e una "
+"chiusura sobria vengono sempre aggiunti in coda, insieme all'eventuale "
+"commento che scrivi quando cambi lo stato della richiesta."
 
 #: src/class-settings.php:1613
 msgid ""
@@ -2900,13 +2815,13 @@ msgid ""
 "intro cannot be edited because it must stay identical across the form, the "
 "confirmation screen and the acknowledgement email."
 msgstr ""
-"Affina il modulo di recesso pubblico. La nota legale fissa mostrata sotto "
-"l'introduzione non può essere modificata perché deve rimanere identica nel "
-"modulo, nella schermata di conferma e nell'email di conferma di ricezione."
+"Qui personalizzi il modulo di recesso pubblico. La nota legale che compare "
+"sotto l'introduzione non è modificabile: deve restare identica nel modulo, "
+"nella schermata di riepilogo e nell'email di conferma di ricezione."
 
 #: src/class-settings.php:1632
 msgid "Show the intro paragraph above the form"
-msgstr "Mostra il paragrafo introduttivo sopra il modulo"
+msgstr "Mostra un testo introduttivo sopra il modulo"
 
 #: src/class-settings.php:1639
 msgid ""
@@ -2914,9 +2829,9 @@ msgid ""
 "bundled default. Plain text only; the fixed legal note is always shown below "
 "it."
 msgstr ""
-"Deseleziona la casella per nascondere completamente l'introduzione. Lascia "
-"vuoto il testo per utilizzare il valore predefinito incluso. Solo testo "
-"semplice; la nota legale fissa è sempre mostrata sotto di essa."
+"Togli la spunta per nascondere del tutto l'introduzione. Lascia il campo "
+"vuoto per usare il testo predefinito. Solo testo semplice, senza HTML; la "
+"nota legale compare sempre subito sotto."
 
 #: src/class-settings.php:1661
 msgid "Require a “bought as a consumer” self-declaration on the form"
@@ -2931,10 +2846,11 @@ msgid ""
 "declaring the purchase was made as a consumer (a good-faith declaration, not "
 "a legal guarantee)."
 msgstr ""
-"<strong>Facoltativo, disattivato di default.</strong> Il diritto di recesso "
-"tutela i consumatori, non gli acquirenti B2B. Se abilitato, il modulo "
-"richiede una casella che dichiara l'acquisto come consumatore (una "
-"dichiarazione in buona fede, non una garanzia legale)."
+"<strong>Facoltativo, disattivato per impostazione predefinita.</strong> Il "
+"diritto di recesso tutela i consumatori, non gli acquirenti B2B. Se "
+"abilitato, il modulo richiede una casella con cui il cliente dichiara di "
+"aver acquistato come consumatore (una dichiarazione in buona fede, non una "
+"garanzia legale)."
 
 #: src/class-settings.php:1672
 msgid "Declaration text shown on the form"
@@ -2943,8 +2859,7 @@ msgstr "Testo della dichiarazione mostrato sul modulo"
 #: src/class-settings.php:1676
 msgid "Leave empty to use the bundled default. Plain text only."
 msgstr ""
-"Lascia vuoto per utilizzare il valore predefinito incluso. Solo testo "
-"semplice."
+"Lascia vuoto per usare il testo predefinito. Solo testo semplice, senza HTML."
 
 #: src/class-settings.php:1687
 msgid ""
@@ -2954,9 +2869,9 @@ msgid ""
 "on the site."
 msgstr ""
 "Scegli quali ruoli utente, oltre all'amministratore, possono visualizzare e "
-"gestire le richieste di recesso. Poiché ogni richiesta memorizza dati "
+"gestire le richieste di recesso. Poiché ogni richiesta contiene dati "
 "personali (nome, email, IP), l'accesso è limitato ai ruoli che selezioni qui "
-"anziché a ogni editor del sito."
+"anziché esteso a tutti gli editor del sito."
 
 #: src/class-settings.php:1699
 msgid "Roles allowed to manage withdrawal requests"
@@ -2972,10 +2887,10 @@ msgid ""
 "Tick a role to let it view and manage requests; unticking it revokes access "
 "immediately. New sites start with the administrator only."
 msgstr ""
-"<strong>Rafforzamento della privacy.</strong> L'amministratore ha sempre "
-"accesso. Spunta un ruolo per consentirgli di visualizzare e gestire le "
-"richieste; deselezionandolo l'accesso viene revocato immediatamente. I nuovi "
-"siti partono con il solo amministratore."
+"<strong>Tutela della privacy.</strong> L'amministratore ha sempre accesso. "
+"Spunta un ruolo per consentirgli di visualizzare e gestire le richieste; "
+"deselezionandolo l'accesso viene revocato immediatamente. I nuovi siti "
+"partono con il solo amministratore."
 
 #: src/class-settings.php:1740
 msgid "Legal note"
@@ -3000,24 +2915,20 @@ msgid ""
 "Conformitico, the plugin’s lawyers, can review and tailor your withdrawal "
 "texts and draft your Terms & Conditions."
 msgstr ""
-"Conformitico, gli avvocati del plugin, può revisionare e adattare i tuoi "
-"testi di recesso e redigere i tuoi Termini e Condizioni."
+"Conformitico, lo studio legale dietro al plugin, può rivedere e adattare i "
+"tuoi testi di recesso e redigere i tuoi Termini e Condizioni."
 
 #: src/class-settings.php:1769
 msgid "Getting started"
 msgstr "Per iniziare"
 
-#: src/class-settings.php:1781
-msgid "Excluded products"
-msgstr "Prodotti esclusi"
+#: src/class-settings.php:1773
+msgid "Orders & timing"
+msgstr "Ordini e termini"
 
 #: src/class-settings.php:1785
 msgid "Withdrawal page & form"
 msgstr "Pagina e modulo di recesso"
-
-#: src/class-settings.php:1789
-msgid "Emails"
-msgstr "Email"
 
 #: src/class-settings.php:1815
 msgid "Settings sections"
@@ -3126,92 +3037,98 @@ msgid ""
 "You have 14 days from receipt to withdraw without giving a reason. Use our "
 "online withdrawal function:"
 msgstr ""
-"Hai 14 giorni dal ricevimento per recedere senza fornire motivazioni. Usa la "
-"nostra funzione di recesso online:"
+"Hai 14 giorni dalla ricezione per recedere senza dover indicare il motivo. "
+"Usa la nostra funzione di recesso online:"
 
 #: src/woocommerce/class-emailnotice.php:103
 msgid ""
 "You have 14 days from receipt to exercise your withdrawal right without "
 "giving any reason."
 msgstr ""
-"Hai 14 giorni dal ricevimento per esercitare il tuo diritto di recesso senza "
-"dover fornire alcuna motivazione."
+"Hai 14 giorni dalla ricezione per esercitare il diritto di recesso senza "
+"dover indicare alcun motivo."
 
 #: src/woocommerce/class-emailnotice.php:106
 msgid "Withdraw from contract here"
 msgstr "Recedi dal contratto qui"
 
-#: src/woocommerce/class-integration.php:463
+#: src/woocommerce/class-integration.php:465
 msgid "partial"
 msgstr "parziale"
 
-#: src/woocommerce/class-integration.php:464
+#: src/woocommerce/class-integration.php:466
 msgid "full"
 msgstr "totale"
 
 #. translators: 1: scope label, 2: details, 3: log ID.
-#: src/woocommerce/class-integration.php:468
+#: src/woocommerce/class-integration.php:470
 #, php-format
 msgid "EU withdrawal request received (%1$s). Details: %2$s. Log ID: #%3$d"
 msgstr ""
-"Richiesta di recesso UE ricevuta (%1$s). Dettagli: %2$s. ID registro: n. %3$d"
+"Richiesta di recesso UE ricevuta (%1$s). Dettagli: %2$s. ID registro: #%3$d"
 
-#: src/woocommerce/class-integration.php:500
+#: src/woocommerce/class-integration.php:502
 msgid "pending"
 msgstr "in attesa"
 
-#: src/woocommerce/class-integration.php:502
+#: src/woocommerce/class-integration.php:504
 msgid "rejected"
 msgstr "respinta"
 
 #. translators: 1: status label, 2: log ID.
-#: src/woocommerce/class-integration.php:510
+#: src/woocommerce/class-integration.php:512
 #, php-format
 msgid "EU withdrawal request %1$s. Log ID: #%2$d"
-msgstr "Richiesta di recesso UE %1$s. ID registro: n. %2$d"
+msgstr "Richiesta di recesso UE %1$s. ID registro: #%2$d"
 
 #. translators: %s: admin comment.
-#: src/woocommerce/class-integration.php:518
+#: src/woocommerce/class-integration.php:520
 #, php-format
 msgid "Comment: %s"
 msgstr "Commento: %s"
 
-#: src/woocommerce/class-integration.php:686
-#: src/woocommerce/class-integration.php:768
+#. translators: %s: withdrawal request status label.
+#: src/woocommerce/class-integration.php:688
+#, php-format
+msgid "Withdrawal: %s"
+msgstr "Recesso: %s"
+
+#: src/woocommerce/class-integration.php:699
+#: src/woocommerce/class-integration.php:781
 msgid "Contest the rejection"
 msgstr "Contesta il rifiuto"
 
-#: src/woocommerce/class-integration.php:696
-#: src/woocommerce/class-integration.php:777
+#: src/woocommerce/class-integration.php:709
+#: src/woocommerce/class-integration.php:790
 msgid "Withdraw from contract"
 msgstr "Recedi dal contratto"
 
-#: src/woocommerce/class-integration.php:760
+#: src/woocommerce/class-integration.php:773
 msgid "Withdrawal request status:"
 msgstr "Stato della richiesta di recesso:"
 
 #. translators: %d: number of days left to withdraw.
-#: src/woocommerce/class-integration.php:801
+#: src/woocommerce/class-integration.php:814
 #, php-format
 msgid "%d day left to withdraw."
 msgid_plural "%d days left to withdraw."
 msgstr[0] "%d giorno rimasto per recedere."
 msgstr[1] "%d giorni rimasti per recedere."
 
-#: src/woocommerce/class-integration.php:805
+#: src/woocommerce/class-integration.php:818
 msgid ""
 "The standard 14-day window may have elapsed; depending on the delivery date "
 "your right may still apply."
 msgstr ""
-"Il periodo standard di 14 giorni potrebbe essere trascorso; a seconda della "
-"data di consegna il tuo diritto potrebbe comunque applicarsi."
+"Il termine standard di 14 giorni potrebbe essere trascorso; in base alla "
+"data di consegna potresti avere ancora diritto a recedere."
 
-#: src/woocommerce/class-integration.php:986
-#: src/woocommerce/class-integration.php:992
+#: src/woocommerce/class-integration.php:999
+#: src/woocommerce/class-integration.php:1005
 msgid "Withdrawal"
 msgstr "Recesso"
 
-#: src/woocommerce/class-integration.php:1041
+#: src/woocommerce/class-integration.php:1054
 msgid "No withdrawal request"
 msgstr "Nessuna richiesta di recesso"
 
@@ -3224,8 +3141,8 @@ msgid ""
 "using the same means of payment. Log ID: #%3$d"
 msgstr ""
 "Recesso UE: registrato rimborso di %1$s %2$s. Promemoria (art. 56 Codice del "
-"Consumo): il rimborso è dovuto entro 14 giorni dall'informazione del "
-"recesso, utilizzando lo stesso mezzo di pagamento. ID log: #%3$d"
+"Consumo): il rimborso è dovuto entro 14 giorni da quando sei stato informato "
+"del recesso, con lo stesso mezzo di pagamento. ID registro: #%3$d"
 
 #: blocks/recesso-form/block.json
 msgctxt "block title"
@@ -3260,3 +3177,163 @@ msgstr "consumatore"
 msgctxt "block keyword"
 msgid "woocommerce"
 msgstr "woocommerce"
+
+#~ msgid "Start / resume guided setup"
+#~ msgstr "Avvia / riprendi la configurazione guidata"
+
+#~ msgid "Recesso 54-bis — guided setup"
+#~ msgstr "Recesso 54-bis — configurazione guidata"
+
+#~ msgid "Your business"
+#~ msgstr "La tua attività"
+
+#~ msgid "Review & go live"
+#~ msgstr "Riepilogo e pubblicazione"
+
+#~ msgid "Finish & go live"
+#~ msgstr "Concludi e pubblica"
+
+#~ msgid ""
+#~ "These details appear on the model withdrawal form and on the emails your "
+#~ "customers receive."
+#~ msgstr ""
+#~ "Questi dati compaiono sul modulo tipo di recesso e sulle email che "
+#~ "ricevono i clienti."
+
+#~ msgid "Phone (optional)"
+#~ msgstr "Telefono (facoltativo)"
+
+#~ msgid "Contact email"
+#~ msgstr "Email di contatto"
+
+#~ msgid "Shown on the model form as the address customers can write to."
+#~ msgstr ""
+#~ "Mostrata sul modulo tipo come indirizzo a cui i clienti possono scrivere."
+
+#~ msgid "Email sender name (optional)"
+#~ msgstr "Nome mittente delle email (facoltativo)"
+
+#~ msgid "Email sender address (optional)"
+#~ msgstr "Indirizzo mittente delle email (facoltativo)"
+
+#~ msgid "An address on your own domain improves deliverability."
+#~ msgstr "Un indirizzo sul tuo dominio migliora la recapitabilità."
+
+#~ msgid ""
+#~ "WooCommerce is not active. You can still finish setup; these options "
+#~ "apply once WooCommerce is installed."
+#~ msgstr ""
+#~ "WooCommerce non è attivo. Puoi comunque completare la configurazione; "
+#~ "queste opzioni si applicheranno una volta installato WooCommerce."
+
+#~ msgid "The order date"
+#~ msgstr "La data dell'ordine"
+
+#~ msgid "The completion date"
+#~ msgstr "La data di completamento"
+
+#~ msgid "Advisory — only flag them for review (recommended)"
+#~ msgstr "Consultivo — segnala solo per revisione (consigliato)"
+
+#~ msgid "Strict — block requests past the deadline"
+#~ msgstr "Rigido — blocca le richieste oltre il termine"
+
+#~ msgid ""
+#~ "The legal 14-day period runs from delivery, which a shop cannot detect "
+#~ "automatically: advisory is the safe choice."
+#~ msgstr ""
+#~ "Il termine legale di 14 giorni decorre dalla consegna, che il negozio non "
+#~ "può rilevare automaticamente: la modalità consultiva è la scelta sicura."
+
+#~ msgid ""
+#~ "WooCommerce is not active, so checkout consents cannot be shown yet. You "
+#~ "can finish setup and configure them later."
+#~ msgstr ""
+#~ "WooCommerce non è attivo, quindi i consensi al checkout non possono "
+#~ "ancora essere mostrati. Puoi completare la configurazione e impostarli "
+#~ "più avanti."
+
+#~ msgid ""
+#~ "Two optional checkboxes you can show at checkout for the products you "
+#~ "flag in the product editor. Enable only the ones that fit what you sell."
+#~ msgstr ""
+#~ "Due caselle facoltative che puoi mostrare al checkout per i prodotti che "
+#~ "contrassegni nell'editor del prodotto. Attiva solo quelle adatte a ciò "
+#~ "che vendi."
+
+#~ msgid "Enable for downloads, courses, software, eBooks (Art. 16(m))"
+#~ msgstr "Attiva per download, corsi, software, eBook (art. 16(m))"
+
+#~ msgid "Shown at checkout. Leave the text empty to use the bundled default."
+#~ msgstr ""
+#~ "Mostrato al checkout. Lascia vuoto il testo per usare il valore "
+#~ "predefinito."
+
+#~ msgid "Enable for services started within the 14 days (Art. 14(4)(a))"
+#~ msgstr "Attiva per i servizi avviati entro i 14 giorni (art. 14(4)(a))"
+
+#~ msgid ""
+#~ "The page that hosts the withdrawal form. The plugin created one for you "
+#~ "on activation: confirm it here or pick another."
+#~ msgstr ""
+#~ "La pagina che ospita il modulo di recesso. Il plugin ne ha creata una "
+#~ "all'attivazione: confermala qui o scegline un'altra."
+
+#~ msgid "Edit this page"
+#~ msgstr "Modifica questa pagina"
+
+#~ msgid ""
+#~ "Make sure the page contains the <code>[r54b_form]</code> shortcode or the "
+#~ "withdrawal-form block."
+#~ msgstr ""
+#~ "Assicurati che la pagina contenga lo shortcode <code>[r54b_form]</code> o "
+#~ "il blocco del modulo di recesso."
+
+#~ msgid "Set"
+#~ msgstr "Impostato"
+
+#~ msgid "Using store address / not set"
+#~ msgstr "Usa l'indirizzo del negozio / non impostato"
+
+#~ msgid "Digital-content consent"
+#~ msgstr "Consenso contenuti digitali"
+
+#~ msgid "On"
+#~ msgstr "Attivo"
+
+#~ msgid "Off"
+#~ msgstr "Disattivo"
+
+#~ msgid "Service-start consent"
+#~ msgstr "Consenso all'avvio del servizio"
+
+#~ msgid "Press “Finish & go live” to mark the setup as complete."
+#~ msgstr ""
+#~ "Premi “Concludi e pubblica” per segnare la configurazione come completata."
+
+#~ msgid "Recesso 54-bis is active."
+#~ msgstr "Recesso 54-bis è attivo."
+
+#~ msgid ""
+#~ "Art. 54-bis of the Consumer Code (transposing Directive 2023/2673) "
+#~ "requires a digital withdrawal function at least as easy to use as the "
+#~ "purchase flow. This plugin provides it."
+#~ msgstr ""
+#~ "L'art. 54-bis del Codice del Consumo (di recepimento della Direttiva "
+#~ "2023/2673) impone una funzione di recesso digitale almeno facile da usare "
+#~ "quanto l'acquisto. Questo plugin te la offre."
+
+#~ msgid ""
+#~ "A \"Right of withdrawal\" page with a sample legal template was created "
+#~ "automatically. Review the text, link the page from your footer and "
+#~ "configure the notification email."
+#~ msgstr ""
+#~ "È stata creata automaticamente una pagina \"Diritto di recesso\" con un "
+#~ "modello legale di esempio. Verifica il testo, collega la pagina dal "
+#~ "footer e configura l'email di notifica."
+
+#~ msgid "Start guided setup"
+#~ msgstr "Avvia la configurazione guidata"
+
+#~ msgid "Edit withdrawal page"
+#~ msgstr "Modifica la pagina del recesso"

@@ -342,35 +342,58 @@ class Plugin {
 
 		delete_transient( 'r54b_just_activated' );
 
+		$wc_active = class_exists( 'WooCommerce' );
 		$page_id   = (int) get_option( 'r54b_page_id', 0 );
-		$page_edit = ( $page_id && get_post( $page_id ) ) ? get_edit_post_link( $page_id ) : '';
+		$page      = ( $page_id && get_post( $page_id ) ) ? get_post( $page_id ) : null;
 		?>
 		<div class="notice notice-success is-dismissible">
 			<p>
-				<strong><?php esc_html_e( 'Recesso 54-bis is active.', 'conformitico-recesso-54-bis' ); ?></strong>
+				<strong><?php esc_html_e( 'Recesso 54-bis is active and already working.', 'conformitico-recesso-54-bis' ); ?></strong>
 			</p>
 			<p>
 				<?php
-				esc_html_e( 'Art. 54-bis of the Consumer Code (transposing Directive 2023/2673) requires a digital withdrawal function at least as easy to use as the purchase flow. This plugin provides it.', 'conformitico-recesso-54-bis' );
+				if ( $wc_active ) {
+
+					$statuses = (array) get_option( 'r54b_allowed_statuses', array( 'processing', 'completed' ) );
+					$labels   = array_map( 'wc_get_order_status_name', $statuses );
+
+					printf(
+						/* translators: %s: comma-separated list of eligible order status labels. */
+						esc_html__( 'The "Withdraw from contract" button is live in My Account for orders in the following statuses: %s.', 'conformitico-recesso-54-bis' ),
+						esc_html( implode( ', ', $labels ) )
+					);
+
+				} elseif ( $page ) {
+
+					printf(
+						/* translators: %s: withdrawal page title. */
+						esc_html__( 'The withdrawal form is published on the page "%s".', 'conformitico-recesso-54-bis' ),
+						esc_html( get_the_title( $page ) )
+					);
+
+				} else {
+
+					esc_html_e( 'Recesso 54-bis is ready to use.', 'conformitico-recesso-54-bis' );
+				}
 				?>
 			</p>
 			<p>
 				<?php
-				esc_html_e( 'A "Right of withdrawal" page with a sample legal template was created automatically. Review the text, link the page from your footer and configure the notification email.', 'conformitico-recesso-54-bis' );
+				esc_html_e( 'Optional: a two-step quick setup lets you confirm the notification email and the eligible order statuses. Everything else is pre-configured and adjustable later under Settings.', 'conformitico-recesso-54-bis' );
 				?>
 			</p>
 			<p>
 				<a href="<?php echo esc_url( admin_url( 'admin.php?page=r54b-setup' ) ); ?>" class="button button-primary">
-					<?php esc_html_e( 'Start guided setup', 'conformitico-recesso-54-bis' ); ?>
+					<?php esc_html_e( 'Quick setup (2 steps)', 'conformitico-recesso-54-bis' ); ?>
 				</a>
+				<?php if ( $page ) : ?>
+					<a href="<?php echo esc_url( get_permalink( $page ) ); ?>" class="button" target="_blank" rel="noopener">
+						<?php esc_html_e( 'View withdrawal page', 'conformitico-recesso-54-bis' ); ?>
+					</a>
+				<?php endif; ?>
 				<a href="<?php echo esc_url( self::get_settings_url() ); ?>" class="button">
 					<?php esc_html_e( 'Open settings', 'conformitico-recesso-54-bis' ); ?>
 				</a>
-				<?php if ( $page_edit ) : ?>
-					<a href="<?php echo esc_url( $page_edit ); ?>" class="button">
-						<?php esc_html_e( 'Edit withdrawal page', 'conformitico-recesso-54-bis' ); ?>
-					</a>
-				<?php endif; ?>
 			</p>
 		</div>
 		<?php

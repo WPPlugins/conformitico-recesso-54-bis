@@ -1,3 +1,13 @@
+= 1.1.0 =
+* Display name changed to "Conformitico Recesso 54-bis for WooCommerce" for clarity in search; slug, features and behaviour unchanged.
+* Guided setup wizard reduced from five steps to two ("Essentials" and "You're live"), keeping only the notification email and the eligible order statuses (or the trader address without WooCommerce); everything else stays in Settings, unchanged.
+* Activation notice rewritten to lead with what already works — the button/page that is already live, and in which order statuses — before offering the now-optional quick setup; dropped the "edit withdrawal page" action.
+* Overview checklist now separates required items from an optional "Suggestions" block, and shows a clear "Everything required is configured" state with a secondary "Run the quick setup" action once nothing is outstanding.
+* My Account → Orders now shows a "Withdrawal: <status>" indicator, linking to the order detail, for orders that already have a non-rejected request.
+* Readme rewritten for the zero-configuration onboarding flow (Installation steps, a new FAQ and a "works out of the box" note), with every "Recesso 54-bis → Settings" menu path corrected.
+* Italian translation thoroughly revised: consistent terminology (withdrawal page, model form, deadline modes, "Tipo di recesso"), clearer settings help texts, plain-Italian wording throughout.
+* Refreshed WordPress.org icon, banners and screenshots; screenshot generator made block-theme aware.
+
 = 1.0.0 =
 * Initial public release.
 * Public two-step withdrawal form (Art. 11a(3)): read-only summary and a dedicated confirmation step, honeypot anti-spam, standalone or WooCommerce-aware.

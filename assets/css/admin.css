@@ -354,6 +354,33 @@ a.r54b-status:hover {
 	color: #646970;
 }
 
+.r54b-overview-checklist__done {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 8px 0 0;
+	color: #00a32a;
+	font-weight: 600;
+}
+
+.r54b-overview-checklist__done .dashicons {
+	color: #00a32a;
+}
+
+/* Suggestions: optional items the plugin cannot verify (e.g. a footer link),
+   styled discreetly so they read as secondary to the required checklist. */
+.r54b-overview-suggestions {
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+	color: #646970;
+	font-size: 13px;
+}
+
+.r54b-overview-suggestions__item {
+	padding: 4px 0;
+}
+
 /* Setup wizard. */
 .r54b-setup-progress {
 	display: flex;

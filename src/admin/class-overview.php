@@ -245,7 +245,8 @@ class Overview {
 	}
 
 	/**
-	 * Render the setup checklist with deep links to each setting.
+	 * Render the setup checklist with deep links to each setting, plus a
+	 * separate "Suggestions" block for the items the plugin cannot verify.
 	 *
 	 * @param bool $is_admin Whether the current user can manage options.
 	 */
@@ -254,51 +255,104 @@ class Overview {
 		$items     = self::get_checklist( $is_admin );
 		$completed = (bool) get_option( 'r54b_setup_completed', '' );
 
+		$core_items = array();
+		$todo_items = array();
+		$info_items = array();
+
+		foreach ( $items as $item ) {
+
+			if ( 'info' === $item['state'] ) {
+				$info_items[] = $item;
+				continue;
+			}
+
+			$core_items[] = $item;
+
+			if ( 'todo' === $item['state'] ) {
+				$todo_items[] = $item;
+			}
+		}
+
 		echo '<div class="r54b-overview-setup">';
 		echo '<h2>' . esc_html__( 'Setup checklist', 'conformitico-recesso-54-bis' ) . '</h2>';
 
-		// Prominent "start / resume" call to action for admins until setup is done.
-		if ( $is_admin && ! $completed ) {
+		if ( empty( $todo_items ) ) {
+
+			echo '<p class="r54b-overview-checklist__done"><span class="dashicons dashicons-yes-alt" aria-hidden="true"></span> ' . esc_html__( 'Everything required is configured.', 'conformitico-recesso-54-bis' ) . '</p>';
+
+			if ( $is_admin ) {
+				printf(
+					'<p><a class="button" href="%1$s">%2$s</a></p>',
+					esc_url( Menu::page_url( 'r54b-setup' ) ),
+					esc_html__( 'Run the quick setup', 'conformitico-recesso-54-bis' )
+				);
+			}
+		} elseif ( $is_admin && ! $completed ) {
+
+			// Prominent call to action for admins until setup is done.
 			printf(
 				'<p><a class="button button-primary" href="%1$s">%2$s</a></p>',
 				esc_url( Menu::page_url( 'r54b-setup' ) ),
-				esc_html__( 'Start / resume guided setup', 'conformitico-recesso-54-bis' )
+				esc_html__( 'Quick setup (2 steps)', 'conformitico-recesso-54-bis' )
 			);
 		}
 
 		echo '<ul class="r54b-overview-checklist">';
 
-		foreach ( $items as $item ) {
+		foreach ( $core_items as $item ) {
 
-			$icon = 'dashicons-marker';
-			$cls  = 'is-info';
+			$is_done = 'done' === $item['state'];
 
-			if ( 'done' === $item['state'] ) {
-				$icon = 'dashicons-yes-alt';
-				$cls  = 'is-done';
-			} elseif ( 'todo' === $item['state'] ) {
-				$icon = 'dashicons-warning';
-				$cls  = 'is-todo';
-			}
-
-			echo '<li class="r54b-overview-checklist__item ' . esc_attr( $cls ) . '">';
-			echo '<span class="dashicons ' . esc_attr( $icon ) . '" aria-hidden="true"></span> ';
-
-			if ( ! empty( $item['url'] ) ) {
-				printf( '<a href="%1$s">%2$s</a>', esc_url( $item['url'] ), esc_html( $item['label'] ) );
-			} else {
-				echo esc_html( $item['label'] );
-			}
-
-			if ( ! empty( $item['hint'] ) ) {
-				echo ' <span class="r54b-overview-checklist__hint">— ' . esc_html( $item['hint'] ) . '</span>';
-			}
-
-			echo '</li>';
+			self::render_checklist_item(
+				$item,
+				$is_done ? 'dashicons-yes-alt' : 'dashicons-warning',
+				'r54b-overview-checklist__item ' . ( $is_done ? 'is-done' : 'is-todo' )
+			);
 		}
 
 		echo '</ul>';
+
+		if ( ! empty( $info_items ) ) {
+
+			echo '<h3>' . esc_html__( 'Suggestions', 'conformitico-recesso-54-bis' ) . '</h3>';
+			echo '<ul class="r54b-overview-suggestions">';
+
+			foreach ( $info_items as $item ) {
+				self::render_checklist_item( $item, '', 'r54b-overview-suggestions__item' );
+			}
+
+			echo '</ul>';
+		}
+
 		echo '</div>';
+	}
+
+	/**
+	 * Render one checklist/suggestion list item.
+	 *
+	 * @param array<string,string> $item     Item with label/hint/url.
+	 * @param string               $icon     Dashicon slug, or '' for no icon (Suggestions).
+	 * @param string               $li_class Full class attribute for the <li>.
+	 */
+	private static function render_checklist_item( $item, $icon, $li_class ) {
+
+		echo '<li class="' . esc_attr( $li_class ) . '">';
+
+		if ( '' !== $icon ) {
+			echo '<span class="dashicons ' . esc_attr( $icon ) . '" aria-hidden="true"></span> ';
+		}
+
+		if ( ! empty( $item['url'] ) ) {
+			printf( '<a href="%1$s">%2$s</a>', esc_url( $item['url'] ), esc_html( $item['label'] ) );
+		} else {
+			echo esc_html( $item['label'] );
+		}
+
+		if ( ! empty( $item['hint'] ) ) {
+			echo ' <span class="r54b-overview-checklist__hint">— ' . esc_html( $item['hint'] ) . '</span>';
+		}
+
+		echo '</li>';
 	}
 
 	/**
@@ -346,7 +400,9 @@ class Overview {
 
 		// Eligible order statuses (WooCommerce only).
 		if ( $wc_active ) {
-			$has_statuses = ! empty( (array) get_option( 'r54b_allowed_statuses', array() ) );
+			// Same default as the registered setting and the front-end gate, so a
+			// fresh install (option row not yet written) does not read as "to do".
+			$has_statuses = ! empty( (array) get_option( 'r54b_allowed_statuses', array( 'processing', 'completed' ) ) );
 			$items[]      = array(
 				'state' => $has_statuses ? 'done' : 'todo',
 				'label' => __( 'Order statuses that can withdraw', 'conformitico-recesso-54-bis' ),
