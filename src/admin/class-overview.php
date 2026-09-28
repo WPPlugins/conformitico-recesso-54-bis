@@ -52,11 +52,14 @@ class Overview {
 		$is_admin = current_user_can( 'manage_options' );
 
 		echo '<div class="wrap r54b-overview">';
+		\Conformitico\Recesso54bis\Admin\Branding::render_brandbar();
 		echo '<h1>' . esc_html__( 'Right of withdrawal — overview', 'conformitico-recesso-54-bis' ) . '</h1>';
 		echo '<p class="description">' . esc_html__( 'A quick read on your withdrawal requests, the integrity of the audit log and what is left to configure.', 'conformitico-recesso-54-bis' ) . '</p>';
 
 		self::render_kpis( $is_admin );
 		self::render_checklist( $is_admin );
+
+		Conformitico::render_hero( array( 'content' => 'overview-hero' ) );
 
 		echo '</div>';
 	}
@@ -372,12 +375,28 @@ class Overview {
 
 		$items = array();
 
-		// Withdrawal page published and carrying the form.
+		// Withdrawal page published and carrying the form. The page is created as a
+		// draft, so the usual to-do is "review the texts and publish it".
+		$page_ready = self::withdrawal_page_ready();
+		$page_post  = get_post( (int) get_option( 'r54b_page_id', 0 ) );
+		$page_draft = $page_post && 'publish' !== $page_post->post_status;
+
+		if ( $page_ready ) {
+			$page_hint = '';
+			$page_url  = $is_admin ? Menu::page_url( 'r54b-settings' ) . '#r54b-tab-general' : '';
+		} elseif ( $page_draft ) {
+			$page_hint = __( 'the page is still a draft: review the texts, delete the sections that do not apply to your shop and publish it', 'conformitico-recesso-54-bis' );
+			$page_url  = $is_admin ? (string) get_edit_post_link( $page_post->ID, 'raw' ) : '';
+		} else {
+			$page_hint = __( 'assign a page that contains the withdrawal form', 'conformitico-recesso-54-bis' );
+			$page_url  = $is_admin ? Menu::page_url( 'r54b-settings' ) . '#r54b-tab-general' : '';
+		}
+
 		$items[] = array(
-			'state' => self::withdrawal_page_ready() ? 'done' : 'todo',
+			'state' => $page_ready ? 'done' : 'todo',
 			'label' => __( 'Withdrawal page published with the form', 'conformitico-recesso-54-bis' ),
-			'hint'  => self::withdrawal_page_ready() ? '' : __( 'assign a page that contains the withdrawal form', 'conformitico-recesso-54-bis' ),
-			'url'   => $is_admin ? Menu::page_url( 'r54b-settings' ) . '#r54b-tab-general' : '',
+			'hint'  => $page_hint,
+			'url'   => $page_url,
 		);
 
 		// Trader/professional address (used in the Annex I.B model form).
@@ -411,11 +430,34 @@ class Overview {
 			);
 		}
 
+		// Checkout consents that are switched on but that no product would trigger.
+		if ( $wc_active ) {
+
+			$consent_map = array(
+				'a' => array( 'art16m_digital', __( 'The checkout consent for digital content is on, but no product or category uses it', 'conformitico-recesso-54-bis' ), __( 'set the “Withdrawal status” to Digital content on the products you sell as downloads or online courses', 'conformitico-recesso-54-bis' ) ),
+				'b' => array( 'art14_4a_service', __( 'The checkout consent for services is on, but no product or category uses it', 'conformitico-recesso-54-bis' ), __( 'set the “Withdrawal status” to Service started early on your services', 'conformitico-recesso-54-bis' ) ),
+			);
+
+			foreach ( $consent_map as $type => $consent ) {
+
+				if ( ! \Conformitico\Recesso54bis\WooCommerce\CheckoutConsent::consent_is_enabled( $type ) || \Conformitico\Recesso54bis\Exclusions::has_items_with_status( $consent[0] ) ) {
+					continue;
+				}
+
+				$items[] = array(
+					'state' => 'info',
+					'label' => $consent[1],
+					'hint'  => $consent[2],
+					'url'   => $is_admin ? Menu::page_url( 'r54b-settings' ) . '#r54b-tab-consents' : '',
+				);
+			}
+		}
+
 		// Footer link — not auto-detectable, shown as a reminder.
 		$items[] = array(
 			'state' => 'info',
 			'label' => __( 'Link the withdrawal page from your footer', 'conformitico-recesso-54-bis' ),
-			'hint'  => __( 'so customers can always find it', 'conformitico-recesso-54-bis' ),
+			'hint'  => __( 'so customers can always find it: add it to your menu or footer, or use the [r54b_link] shortcode', 'conformitico-recesso-54-bis' ),
 			'url'   => $is_admin ? Menu::page_url( 'r54b-settings' ) . '#r54b-tab-form' : '',
 		);
 

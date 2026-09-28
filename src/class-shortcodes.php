@@ -70,15 +70,10 @@ class Shortcodes {
 			'r54b_link'
 		);
 
-		$page_id = \Conformitico\Recesso54bis\Plugin::get_page_id();
+		// Only link the page once it is published (it is created as a draft).
+		$url = \Conformitico\Recesso54bis\Plugin::get_public_page_url();
 
-		if ( ! $page_id || ! get_post( $page_id ) ) {
-			return '';
-		}
-
-		$url = get_permalink( $page_id );
-
-		if ( ! $url ) {
+		if ( '' === $url ) {
 			return '';
 		}
 

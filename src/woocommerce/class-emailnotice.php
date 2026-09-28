@@ -74,13 +74,13 @@ class EmailNotice {
 		}
 
 		// Resolve the URL of the withdrawal page (translation-aware for multilingual sites).
-		$page_id = \Conformitico\Recesso54bis\Plugin::get_page_id();
+		// Only published pages: the page is created as a draft, and a link to a
+		// draft would send the customer to a 404.
+		$page_url = \Conformitico\Recesso54bis\Plugin::get_public_page_url();
 
-		if ( ! $page_id || ! get_post( $page_id ) ) {
+		if ( '' === $page_url ) {
 			return;
 		}
-
-		$page_url = get_permalink( $page_id );
 
 		// Append order_id so the form can be pre-filled. Use the displayed order
 		// number when available (Sequential Order Numbers and similar plugins) so

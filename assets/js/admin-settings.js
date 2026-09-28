@@ -34,6 +34,11 @@
 
 		container.classList.add( 'r54b-tabs-enabled' );
 
+		// Optional accent colour field (wp-color-picker, a jQuery plugin).
+		if ( window.jQuery && window.jQuery.fn && window.jQuery.fn.wpColorPicker ) {
+			window.jQuery( '.r54b-color-field' ).wpColorPicker();
+		}
+
 		var keys    = tabs.map( function ( tab ) { return tab.getAttribute( 'data-tab' ); } );
 		var initial = ( window.location.hash || '' ).replace( '#r54b-tab-', '' );
 
@@ -42,6 +47,30 @@
 		}
 
 		activate( initial, tabs, panels );
+
+		// Links inside a panel that point to another tab (data-r54b-goto="<key>").
+		container.addEventListener( 'click', function ( event ) {
+			var link = event.target.closest ? event.target.closest( 'a[data-r54b-goto]' ) : null;
+
+			if ( ! link ) {
+				return;
+			}
+
+			var key = link.getAttribute( 'data-r54b-goto' );
+
+			if ( keys.indexOf( key ) === -1 ) {
+				return;
+			}
+
+			event.preventDefault();
+			activate( key, tabs, panels );
+
+			if ( window.history && window.history.replaceState ) {
+				window.history.replaceState( null, '', '#r54b-tab-' + key );
+			}
+
+			container.scrollIntoView( { behavior: 'smooth', block: 'start' } );
+		} );
 
 		tabs.forEach( function ( tab ) {
 			tab.addEventListener( 'click', function ( event ) {

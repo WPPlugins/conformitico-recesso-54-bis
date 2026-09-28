@@ -158,6 +158,7 @@ class AuditLogPage {
 		$rows   = AuditLog::get_rows( self::PER_PAGE, $offset );
 
 		echo '<div class="wrap">';
+		\Conformitico\Recesso54bis\Admin\Branding::render_brandbar();
 		echo '<h1>' . esc_html__( 'Audit log', 'conformitico-recesso-54-bis' ) . '</h1>';
 
 		echo '<p class="description">' . esc_html__( 'Append-only, hash-chained record of every withdrawal event. Any later change or deletion breaks the chain and is detectable below.', 'conformitico-recesso-54-bis' ) . '</p>';

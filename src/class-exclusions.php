@@ -525,6 +525,59 @@ class Exclusions {
 	}
 
 	/**
+	 * Whether at least one product or product category carries a given withdrawal status.
+	 *
+	 * Used by the Overview checklist to tell the owner when a checkout consent is
+	 * switched on but nothing in the catalogue would ever trigger it. Only the
+	 * first match is fetched, so this stays cheap on large catalogues.
+	 *
+	 * @param string $status Canonical withdrawal status (e.g. 'art16m_digital').
+	 * @return bool
+	 */
+	public static function has_items_with_status( $status ) {
+
+		$status = sanitize_key( $status );
+
+		if ( '' === $status || ! post_type_exists( 'product' ) ) {
+			return false;
+		}
+
+		$meta_query = array(
+			array(
+				'key'   => '_r54b_withdrawal_status',
+				'value' => $status,
+			),
+		);
+
+		$products = get_posts(
+			array(
+				'post_type'      => 'product',
+				'post_status'    => array( 'publish', 'draft', 'private' ),
+				'fields'         => 'ids',
+				'posts_per_page' => 1,
+				'no_found_rows'  => true,
+				'meta_query'     => $meta_query, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Admin-only single-row existence check.
+			)
+		);
+
+		if ( ! empty( $products ) ) {
+			return true;
+		}
+
+		$terms = get_terms(
+			array(
+				'taxonomy'   => 'product_cat',
+				'hide_empty' => false,
+				'fields'     => 'ids',
+				'number'     => 1,
+				'meta_query' => $meta_query, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Admin-only single-row existence check.
+			)
+		);
+
+		return ! is_wp_error( $terms ) && ! empty( $terms );
+	}
+
+	/**
 	 * Whether a product (by ID) is excluded from the right of withdrawal.
 	 *
 	 * Derived from the canonical withdrawal status: the three "excluded" statuses
@@ -722,13 +775,13 @@ class Exclusions {
 
 		if ( false !== strpos( $body, '{withdrawal_page_link}' ) ) {
 
-			$page_id   = \Conformitico\Recesso54bis\Plugin::get_page_id();
+			$page_url  = \Conformitico\Recesso54bis\Plugin::get_public_page_url();
 			$page_link = '';
 
-			if ( $page_id && get_post( $page_id ) ) {
+			if ( '' !== $page_url ) {
 				$page_link = sprintf(
 					'<a href="%1$s" rel="noopener nofollow">%2$s</a>',
-					esc_url( get_permalink( $page_id ) ),
+					esc_url( $page_url ),
 					esc_html__( 'See the full withdrawal policy', 'conformitico-recesso-54-bis' )
 				);
 			}

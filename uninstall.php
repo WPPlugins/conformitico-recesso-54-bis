@@ -20,6 +20,9 @@ delete_option( 'r54b_version' );
 delete_option( 'r54b_setup_completed' );
 delete_option( 'r54b_setup_skipped' );
 
+// Remove the per-user dismissal of the withdrawal page editor tip.
+delete_metadata( 'user', 0, 'r54b_page_tip_dismissed', '', true );
+
 // Optionally delete all withdrawal records.
 if ( defined( 'R54B_DELETE_DATA' ) && R54B_DELETE_DATA ) {
 

@@ -4,7 +4,7 @@ Tags: withdrawal, consumer-rights, gdpr, woocommerce, compliance
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,7 +16,7 @@ From **19 June 2026**, EU Directive 2023/2673 requires every online retailer in 
 
 It is built with Italian e-commerce in mind (the "diritto di recesso" rules of art. 52 ff. of the Codice del Consumo and the new art. 54-*bis*), but the interface is in English and the plugin is fully translation-ready, so a shop that also sells across the EU can deliver the same workflow in several languages.
 
-**Works out of the box, everything included.** Activate and you are live: no setup required, no PRO version, no feature locked behind a paywall. Guest orders, configurable deadline, translations, audit log and GDPR tools are all part of the free plugin.
+**Works out of the box, everything included.** Activate, review the withdrawal page the plugin prepares for you, and you are live: no complex setup, no PRO version, no feature locked behind a paywall. Guest orders, configurable deadline, translations, audit log and GDPR tools are all part of the free plugin.
 
 = Multilingual by design =
 
@@ -74,15 +74,15 @@ This plugin is a technical tool, not legal advice. It provides building blocks t
 
 1. Upload the plugin folder to `/wp-content/plugins/`, or install the ZIP from **Plugins → Add New → Upload Plugin**.
 2. Activate the plugin from the **Plugins** screen.
-3. That's it: the "Withdraw from contract" button is live in My Account for orders in Processing and Completed status, and a "Right of withdrawal" page with the form and a sample legal template is published.
+3. The "Withdraw from contract" button is live in My Account for orders in Processing and Completed status, and a "Right of withdrawal" page with the form and a sample legal template is created as a draft.
 4. Optional: run the two-step quick setup from the activation notice (or from Recesso 54-bis → Overview) to confirm the notification email and the eligible order statuses.
-5. Review the sample legal text of the withdrawal page and link the page from your footer.
+5. Review the sample legal text of the withdrawal page, delete the exclusion sections that do not apply to your shop, publish it and link it from your menu or footer. An admin notice reminds you until the page is published.
 
 == Frequently Asked Questions ==
 
 = Do I need to configure anything after activation? =
 
-No — the plugin works right after activation with sensible defaults: the "Withdraw from contract" button appears for orders in Processing and Completed status (with WooCommerce), or the "Right of withdrawal" page is published (without it), and notifications go to the site admin email. The optional two-step quick setup, reachable from the activation notice or from Recesso 54-bis → Overview, only lets you confirm the notification email and the eligible order statuses — everything else can be fine-tuned later under Settings, with no obligation to do so.
+No — the plugin works right after activation with sensible defaults: the "Withdraw from contract" button appears for orders in Processing and Completed status (with WooCommerce), and a "Right of withdrawal" page is prepared as a draft for you to review and publish; notifications go to the site admin email. The optional two-step quick setup, reachable from the activation notice or from Recesso 54-bis → Overview, only lets you confirm the notification email and the eligible order statuses — everything else can be fine-tuned later under Settings, with no obligation to do so.
 
 = Does the form reject requests after the 14-day deadline? =
 
@@ -108,7 +108,7 @@ When the cart contains flagged products, the plugin can inject two consent check
 * **Mandatory (Art. 16(m))** for digital content: the customer must accept it to complete the order; without it recorded, the customer keeps the 14-day right even after accessing the content.
 * **Optional (Art. 14(4)(a))** for services started within the window: if accepted, the trader may charge a pro-rated amount on an early withdrawal; without it, an early withdrawal forces a full refund.
 
-The exact text shown, the accepted/declined state, timestamp, IP and user agent are stored on the order. Both checkboxes can be enabled or disabled and fully re-worded under **Recesso 54-bis → Settings → Checkout consent**.
+Each checkbox appears only when the cart needs it, on both the classic checkout and the WooCommerce Checkout block. The exact text shown, the accepted/declined state, timestamp, IP and user agent are stored on the order. Both checkboxes can be enabled or disabled and fully re-worded under **Recesso 54-bis → Settings → Checkout consent**.
 
 = I sell to businesses (B2B). Can I exclude them? =
 
@@ -137,6 +137,10 @@ Yes. The form, shortcode, request log, email notifications, SHA-256 receipt hash
 = Can I customise the emails? =
 
 Yes. Under **Recesso 54-bis → Settings** you can set the sender ("From name" and "From address") and edit the body of the accepted, rejected and completed status emails; left empty, each falls back to the bundled default. All strings remain translatable through the text domain. Emails are sent in plain text.
+
+= How do I set the Privacy Policy link shown in the form? =
+
+The form uses the Privacy Policy page configured in WordPress itself, so there is no separate setting in the plugin. Go to **Settings → Privacy**, select your page (it must be published) and click **Use This Page**: the consent checkbox will link to it automatically. If no Privacy Policy page is set, the checkbox shows a plain confirmation without a link.
 
 = Which hooks does the plugin expose for developers? =
 
@@ -171,9 +175,9 @@ Yes. The plugin generates sample legal texts (the withdrawal page, Article 59 ex
 2. Two-step confirmation screen (Art. 11a(3)): read-only summary of the declaration with the dedicated "Confirm withdrawal" button.
 3. Withdrawal request log in the WordPress admin.
 4. Per-request detail screen with status management and the captured checkout consents (text, accepted/declined, timestamp, IP, user agent).
-5. Checkout consents tab of the settings page (WooCommerce active): each consent can be switched on globally and its exact wording edited.
+5. Checkout consents tab of the settings page (WooCommerce active): how the two consents work, the switch and exact wording of each one, and the legal note.
 6. Per-product and per-category "Withdrawal status" dropdown with the category-inheritance notice.
-7. Excluded-product notice on the product page and the mandatory digital-content consent (Art. 16(m)) at the WooCommerce checkout.
+7. Excluded-product notice on the product page, and the WooCommerce Checkout block refusing the order until the mandatory digital-content consent (Art. 16(m)) is ticked.
 8. Annex I.B model withdrawal form rendered as a collapsible block below the public form, with its printable view.
 
 == About Conformitico ==
@@ -186,12 +190,22 @@ This plugin builds on the foundations of "EU Withdrawal Compliance" by Fernando 
 
 == Changelog ==
 
+= 1.2.0 =
+* The withdrawal page is now created as a draft on first activation, so you can review the sample texts before it goes public. An admin notice reminds you to review and publish it, and emails and the [r54b_link] shortcode only link to the page once it is published. Existing sites are not changed.
+* Block checkout: the consent checkboxes now appear only when the cart contains a product that needs them, and the mandatory digital-content consent no longer reads "(optional)". This needs a WooCommerce version that supports conditional checkout-field rules; older versions keep the previous behaviour, still enforced on the server.
+* Clearer explanation of the checkout consents in Settings, and an Overview suggestion when a consent is switched on but no product or category uses it.
+* The confirmation shown after sending a withdrawal request is now a proper card with the next steps, instead of a short message on an otherwise empty page.
+* The public form follows your theme's accent colour, with an optional accent colour setting.
+* The optional "Withdrawal form by Conformitico" credit can be switched on from the setup wizard (never enabled by default) and shows the Conformitico mark.
+* Conformitico branding on the plugin's admin pages (logo bar, menu icon, legal review callout). Links to Conformitico now carry UTM parameters. The plugin does not send any data anywhere.
+* Fixed: the form block used on a page other than the configured withdrawal page loaded without its styles.
+
 = 1.1.0 =
 * Display name changed to "Conformitico Recesso 54-bis for WooCommerce" for clarity in search; the plugin slug, features and behaviour are unchanged, and it still runs with or without WooCommerce.
 * Guided setup wizard reduced from five steps to two ("Essentials" and "You're live"): only the notification email and the eligible order statuses are asked; everything else stays in Settings.
 * Activation notice rewritten to lead with what already works (the live button/page and the eligible order statuses) before offering the now-optional quick setup.
 * Overview checklist now separates required items from optional "Suggestions" and shows a clear "Everything required is configured" state.
-* My Account → Orders shows a "Withdrawal: <status>" indicator for orders that already have a request.
+* My Account → Orders shows a "Withdrawal: [status]" indicator for orders that already have a request.
 * Italian translation thoroughly revised: consistent terminology (withdrawal page, model form, deadline modes, "Tipo di recesso"), clearer settings help texts, plain-Italian wording throughout.
 * Refreshed WordPress.org icon, banners and screenshots.
 * Readme rewritten for the zero-configuration onboarding flow.
@@ -212,6 +226,9 @@ This plugin builds on the foundations of "EU Withdrawal Compliance" by Fernando 
 * HPOS compatible; standalone with optional WooCommerce integration.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+On new installs the withdrawal page is now created as a draft for you to review. Block-checkout consents show only when the cart needs them. Existing settings and requests are preserved.
 
 = 1.1.0 =
 Two-step quick setup, revised Italian translation and new display name. Nothing to reconfigure: existing settings and requests are preserved.

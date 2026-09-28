@@ -41,12 +41,12 @@ class Assets {
 			return true;
 		}
 
-		// Any post containing the shortcode.
+		// Any post containing the shortcode or the form block.
 		if ( is_singular() ) {
 
 			$post = get_post();
 
-			if ( $post && has_shortcode( $post->post_content, 'r54b_form' ) ) {
+			if ( $post && ( has_shortcode( $post->post_content, 'r54b_form' ) || has_block( 'conformitico/recesso-form', $post ) ) ) {
 				return true;
 			}
 		}
@@ -94,6 +94,13 @@ class Assets {
 			array(),
 			R54B_VERSION
 		);
+
+		// Optional accent colour chosen in Settings; empty means "follow the theme".
+		$accent = sanitize_hex_color( (string) get_option( 'r54b_accent_color', '' ) );
+
+		if ( $accent ) {
+			wp_add_inline_style( 'r54b-frontend', '.r54b-wrapper{--r54b-accent:' . $accent . ';}' );
+		}
 	}
 
 	/**
@@ -207,10 +214,14 @@ class Assets {
 
 		// Tabbed settings page: small vanilla-JS switcher.
 		if ( $is_settings_screen ) {
+
+			// Colour picker for the optional accent colour of the public form.
+			wp_enqueue_style( 'wp-color-picker' );
+
 			wp_enqueue_script(
 				'r54b-admin-settings',
 				R54B_URL . 'assets/js/admin-settings.js',
-				array(),
+				array( 'wp-color-picker' ),
 				R54B_VERSION,
 				true
 			);

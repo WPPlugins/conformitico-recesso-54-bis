@@ -137,6 +137,9 @@ class SetupWizard {
 				break;
 
 			case 2:
+				// Opt-in credit under the public form: unticked unless explicitly chosen.
+				self::save_option( 'r54b_frontend_credit_enabled', isset( $_POST['r54b_frontend_credit_enabled'] ) ? 'yes' : 'no' );
+
 				update_option( 'r54b_setup_completed', '1' );
 				delete_option( 'r54b_setup_skipped' );
 				wp_safe_redirect( add_query_arg( 'r54b_setup', 'done', Overview::url() ) );
@@ -180,6 +183,7 @@ class SetupWizard {
 		$step = isset( $_GET['step'] ) ? min( self::STEPS, max( 1, absint( wp_unslash( $_GET['step'] ) ) ) ) : 1;
 
 		echo '<div class="wrap r54b-setup">';
+		\Conformitico\Recesso54bis\Admin\Branding::render_brandbar();
 		echo '<h1>' . esc_html__( 'Recesso 54-bis — quick setup', 'conformitico-recesso-54-bis' ) . '</h1>';
 
 		self::render_progress( $step );
@@ -245,7 +249,7 @@ class SetupWizard {
 
 		return array(
 			1 => __( 'Essentials', 'conformitico-recesso-54-bis' ),
-			2 => __( "You're live", 'conformitico-recesso-54-bis' ),
+			2 => __( 'Final steps', 'conformitico-recesso-54-bis' ),
 		);
 	}
 
@@ -354,7 +358,37 @@ class SetupWizard {
 		$page      = $page_id ? get_post( $page_id ) : null;
 		$mode      = (string) get_option( 'r54b_deadline_mode', 'advisory' );
 
-		echo '<table class="widefat striped" style="max-width:640px;"><tbody>';
+		echo '<table class="widefat striped"><tbody>';
+
+		// Withdrawal page first: it is created as a draft and needs the owner's review.
+		if ( $page ) {
+
+			$is_published = 'publish' === $page->post_status;
+
+			printf(
+				'<tr><th scope="row" style="width:40%%;">%1$s</th><td>%2$s %3$s</td></tr>',
+				esc_html__( 'Withdrawal page', 'conformitico-recesso-54-bis' ),
+				esc_html( get_the_title( $page ) ),
+				$is_published
+					? sprintf(
+						'<a href="%1$s" target="_blank" rel="noopener">%2$s</a>',
+						esc_url( get_permalink( $page ) ),
+						esc_html__( 'View page', 'conformitico-recesso-54-bis' )
+					)
+					: sprintf(
+						'<strong>%1$s</strong> <a href="%2$s" class="button button-primary button-small">%3$s</a>',
+						esc_html__( 'Draft', 'conformitico-recesso-54-bis' ),
+						esc_url( get_edit_post_link( $page->ID, 'raw' ) ),
+						esc_html__( 'Review and publish', 'conformitico-recesso-54-bis' )
+					)
+			);
+		} else {
+			printf(
+				'<tr><th scope="row" style="width:40%%;">%1$s</th><td>%2$s</td></tr>',
+				esc_html__( 'Withdrawal page', 'conformitico-recesso-54-bis' ),
+				esc_html__( 'Not set', 'conformitico-recesso-54-bis' )
+			);
+		}
 
 		printf(
 			'<tr><th scope="row" style="width:40%%;">%1$s</th><td>%2$s</td></tr>',
@@ -370,25 +404,6 @@ class SetupWizard {
 			);
 		}
 
-		if ( $page ) {
-			printf(
-				'<tr><th scope="row" style="width:40%%;">%1$s</th><td>%2$s %3$s</td></tr>',
-				esc_html__( 'Withdrawal page', 'conformitico-recesso-54-bis' ),
-				esc_html( get_the_title( $page ) ),
-				sprintf(
-					'<a href="%1$s" target="_blank" rel="noopener">%2$s</a>',
-					esc_url( get_permalink( $page ) ),
-					esc_html__( 'View page', 'conformitico-recesso-54-bis' )
-				)
-			);
-		} else {
-			printf(
-				'<tr><th scope="row" style="width:40%%;">%1$s</th><td>%2$s</td></tr>',
-				esc_html__( 'Withdrawal page', 'conformitico-recesso-54-bis' ),
-				esc_html__( 'Not set', 'conformitico-recesso-54-bis' )
-			);
-		}
-
 		printf(
 			'<tr><th scope="row" style="width:40%%;">%1$s</th><td>%2$s</td></tr>',
 			esc_html__( 'Late requests', 'conformitico-recesso-54-bis' ),
@@ -397,7 +412,27 @@ class SetupWizard {
 
 		echo '</tbody></table>';
 
+		self::render_support_card();
+
 		self::render_finetune_links();
+	}
+
+	/**
+	 * Opt-in card: offer the small "Withdrawal form by Conformitico" credit.
+	 *
+	 * The checkbox is never pre-ticked (WordPress.org requires an explicit opt-in
+	 * for any front-end credit) and the plugin works identically without it.
+	 */
+	private static function render_support_card() {
+
+		printf(
+			'<div class="r54b-support-card"><img src="%1$s" width="40" height="40" alt="" class="r54b-support-card__mark"><div><h3>%2$s</h3><p>%3$s</p><label><input type="checkbox" name="r54b_frontend_credit_enabled" value="yes" %4$s> %5$s</label></div></div>',
+			esc_url( R54B_URL . 'assets/images/brand-mark.svg' ),
+			esc_html__( 'Support the free plugin', 'conformitico-recesso-54-bis' ),
+			esc_html__( 'This plugin is free and built by Conformitico. If you want, show a small credit link under your public withdrawal form. It is only a link: nothing is tracked and nothing is sent.', 'conformitico-recesso-54-bis' ),
+			checked( 'yes', get_option( 'r54b_frontend_credit_enabled', 'no' ), false ),
+			esc_html__( 'Show “Withdrawal form by Conformitico” under the form', 'conformitico-recesso-54-bis' )
+		);
 	}
 
 	/**

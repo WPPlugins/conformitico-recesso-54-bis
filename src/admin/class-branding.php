@@ -62,10 +62,43 @@ class Branding {
 			/* translators: %s: linked "Conformitico product" credit. */
 			esc_html__( 'Recesso 54-bis — a %s', 'conformitico-recesso-54-bis' ),
 			sprintf(
-				'<a href="%1$s" target="_blank" rel="noopener">%2$s</a>',
-				esc_url( \Conformitico\Recesso54bis\Plugin::conformitico_url( 'services' ) ),
+				'<a href="%1$s" target="_blank" rel="noopener" class="r54b-footer-credit"><img src="%2$s" width="14" height="14" alt="" class="r54b-footer-credit__mark"> %3$s</a>',
+				esc_url( \Conformitico\Recesso54bis\Plugin::conformitico_url( 'services', 'footer' ) ),
+				esc_url( R54B_URL . 'assets/images/brand-mark.svg' ),
 				esc_html__( 'Conformitico product', 'conformitico-recesso-54-bis' )
 			)
 		);
+	}
+
+	/**
+	 * Print the Conformitico brand bar at the top of a plugin admin page.
+	 *
+	 * Just a logo, the product name and (optionally) an invitation to ask
+	 * Conformitico for help with the setup: no remote calls, no tracking.
+	 * Component styling stays native WordPress.
+	 *
+	 * @param bool $show_cta Whether to show the technical-support call to action.
+	 */
+	public static function render_brandbar( $show_cta = true ) {
+
+		echo '<div class="r54b-brandbar">';
+
+		printf(
+			'<a class="r54b-brandbar__logo" href="%1$s" target="_blank" rel="noopener"><img src="%2$s" width="122" height="28" alt="%3$s"></a>',
+			esc_url( \Conformitico\Recesso54bis\Plugin::conformitico_url( 'services', 'brandbar' ) ),
+			esc_url( R54B_URL . 'assets/images/logo-on-light.svg' ),
+			esc_attr__( 'Conformitico', 'conformitico-recesso-54-bis' )
+		);
+
+		echo '<span class="r54b-brandbar__product">' . esc_html__( 'Recesso 54-bis', 'conformitico-recesso-54-bis' ) . '</span>';
+
+		if ( $show_cta ) {
+			echo '<span class="r54b-brandbar__cta">';
+			echo '<span class="r54b-brandbar__help">' . esc_html__( 'Need help setting up the plugin?', 'conformitico-recesso-54-bis' ) . '</span> ';
+			Conformitico::cta_link( __( 'Technical support', 'conformitico-recesso-54-bis' ), 'contact', true, '', 'brandbar-support' );
+			echo '</span>';
+		}
+
+		echo '</div>';
 	}
 }

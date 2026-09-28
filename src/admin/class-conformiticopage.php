@@ -53,6 +53,7 @@ class ConformiticoPage {
 		}
 
 		echo '<div class="wrap r54b-conformitico-wrap">';
+		\Conformitico\Recesso54bis\Admin\Branding::render_brandbar( false );
 		echo '<h1>' . esc_html__( 'Conformitico — Legal services', 'conformitico-recesso-54-bis' ) . '</h1>';
 
 		Conformitico::render_hub();

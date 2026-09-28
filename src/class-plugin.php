@@ -56,6 +56,7 @@ class Plugin {
 		Admin\AuditLogPage::register();
 		Admin\Conformitico::register();
 		Admin\ConformiticoPage::register();
+		Admin\PageNotice::register();
 
 		self::register();
 	}
@@ -107,12 +108,12 @@ class Plugin {
 		// Trigger the welcome notice on the next admin page load.
 		set_transient( 'r54b_just_activated', 1, MINUTE_IN_SECONDS );
 
-		// Create the withdrawal page if it does not exist yet.
+		// Create the withdrawal page if it does not exist yet. It is created as a
+		// DRAFT on purpose: the shop owner must review the legal texts (and delete
+		// the exclusion sections that do not apply) before it goes public.
 		$page_id = (int) get_option( 'r54b_page_id', 0 );
 
 		if ( ! $page_id || ! get_post( $page_id ) ) {
-
-			$disclaimer = __( '[Sample template: review with a legal advisor before publishing. Delete the sections below that don\'t apply to your shop.]', 'conformitico-recesso-54-bis' );
 
 			$h2_right = __( 'Your 14-day right of withdrawal', 'conformitico-recesso-54-bis' );
 			$p_right  = __( 'You have a 14-day withdrawal period from the moment you receive your order to cancel your purchase, without giving any reason and without penalty, as established by EU Directive 2023/2673 and the consumer protection laws applicable in your country.', 'conformitico-recesso-54-bis' );
@@ -121,7 +122,7 @@ class Plugin {
 			$p_how  = __( 'Fill in the form below. You will receive an automatic confirmation by email once your request is registered. The refund will be processed within the legal deadline that applies to your purchase.', 'conformitico-recesso-54-bis' );
 
 			$h2_excl = __( 'When the right of withdrawal does not apply', 'conformitico-recesso-54-bis' );
-			$p_excl  = __( 'EU Directive 2011/83/EU lists several categories of goods and services excluded from the 14-day right of withdrawal. The sections below cover the cases that may apply to this shop: remove the ones you do not sell.', 'conformitico-recesso-54-bis' );
+			$p_excl  = __( 'EU Directive 2011/83/EU lists several categories of goods and services excluded from the 14-day right of withdrawal. The sections below describe the main cases that may apply to purchases made in this shop.', 'conformitico-recesso-54-bis' );
 
 			$h3_digital = __( 'Digital content downloaded with your express consent', 'conformitico-recesso-54-bis' );
 			$p_digital  = __( 'When you purchase digital content (downloadable files, streamed videos, online courses with immediate access, software licences, etc.) and expressly request its immediate supply, acknowledging that you lose the withdrawal right by doing so, the 14-day withdrawal period no longer applies (Art. 16(m) of Directive 2011/83/EU). The express consent is collected at checkout.', 'conformitico-recesso-54-bis' );
@@ -136,7 +137,6 @@ class Plugin {
 			$p_dated  = __( 'Services tied to a specific date or period of performance, accommodation other than for residential purpose (hotels, vacation rentals), vehicle rental, transport of goods, catering and leisure services such as event tickets, are excluded from the right of withdrawal (Art. 16(l) of Directive 2011/83/EU).', 'conformitico-recesso-54-bis' );
 
 			$blocks = array(
-				sprintf( "<!-- wp:paragraph -->\n<p><strong>%s</strong></p>\n<!-- /wp:paragraph -->", esc_html( $disclaimer ) ),
 				sprintf( "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">%s</h2>\n<!-- /wp:heading -->", esc_html( $h2_right ) ),
 				sprintf( "<!-- wp:paragraph -->\n<p>%s</p>\n<!-- /wp:paragraph -->", esc_html( $p_right ) ),
 				sprintf( "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">%s</h2>\n<!-- /wp:heading -->", esc_html( $h2_how ) ),
@@ -160,7 +160,7 @@ class Plugin {
 				array(
 					'post_title'   => __( 'Right of withdrawal', 'conformitico-recesso-54-bis' ),
 					'post_content' => $content,
-					'post_status'  => 'publish',
+					'post_status'  => 'draft',
 					'post_type'    => 'page',
 					'post_author'  => get_current_user_id(),
 				),
@@ -227,10 +227,15 @@ class Plugin {
 	 * services/landing page or 'contact' for the contact/quote page. The result is
 	 * filterable so the URLs can be changed without touching the touchpoints.
 	 *
+	 * Every link carries UTM parameters so the site owner of Conformitico can tell
+	 * which touchpoint of the plugin a visit came from. Nothing is sent by the
+	 * plugin itself: these are plain query arguments on an outbound link.
+	 *
 	 * @param string $context 'services' (site), 'contact', or 'landing' (conversion page with form).
+	 * @param string $content Optional touchpoint identifier, sent as utm_content (e.g. 'page-notice').
 	 * @return string
 	 */
-	public static function conformitico_url( $context = 'services' ) {
+	public static function conformitico_url( $context = 'services', $content = '' ) {
 
 		switch ( $context ) {
 			case 'contact':
@@ -244,11 +249,23 @@ class Plugin {
 				break;
 		}
 
+		$utm = array(
+			'utm_source'   => 'wp-plugin',
+			'utm_medium'   => is_admin() ? 'admin' : 'frontend',
+			'utm_campaign' => 'recesso-54-bis',
+		);
+
+		if ( '' !== $content ) {
+			$utm['utm_content'] = sanitize_key( $content );
+		}
+
+		$url = add_query_arg( $utm, $url );
+
 		/**
 		 * Filter a Conformitico destination URL.
 		 *
-		 * @param string $url     Default URL for the given context.
-		 * @param string $context Requested context ('services'|'contact').
+		 * @param string $url     Default URL for the given context (UTM parameters included).
+		 * @param string $context Requested context ('services'|'contact'|'landing').
 		 */
 		return esc_url_raw( (string) apply_filters( 'r54b_conformitico_url', $url, $context ) );
 	}
@@ -304,6 +321,27 @@ class Plugin {
 	}
 
 	/**
+	 * Permalink of the withdrawal page, but only when it is publicly reachable.
+	 *
+	 * The page is created as a draft, so every front-end or email link must go
+	 * through this helper: linking a draft would send customers to a 404.
+	 *
+	 * @return string Permalink, or an empty string when the page is missing or not published.
+	 */
+	public static function get_public_page_url() {
+
+		$page_id = self::get_page_id();
+
+		if ( ! $page_id || 'publish' !== get_post_status( $page_id ) ) {
+			return '';
+		}
+
+		$url = get_permalink( $page_id );
+
+		return $url ? (string) $url : '';
+	}
+
+	/**
 	 * Add quick links (Settings, Withdrawals) to the plugin row in Plugins screen.
 	 *
 	 * @param array $links Existing action links.
@@ -345,15 +383,15 @@ class Plugin {
 		$wc_active = class_exists( 'WooCommerce' );
 		$page_id   = (int) get_option( 'r54b_page_id', 0 );
 		$page      = ( $page_id && get_post( $page_id ) ) ? get_post( $page_id ) : null;
+		$is_draft  = $page && 'publish' !== $page->post_status;
 		?>
 		<div class="notice notice-success is-dismissible">
 			<p>
 				<strong><?php esc_html_e( 'Recesso 54-bis is active and already working.', 'conformitico-recesso-54-bis' ); ?></strong>
 			</p>
-			<p>
-				<?php
-				if ( $wc_active ) {
-
+			<?php if ( $wc_active ) : ?>
+				<p>
+					<?php
 					$statuses = (array) get_option( 'r54b_allowed_statuses', array( 'processing', 'completed' ) );
 					$labels   = array_map( 'wc_get_order_status_name', $statuses );
 
@@ -362,34 +400,57 @@ class Plugin {
 						esc_html__( 'The "Withdraw from contract" button is live in My Account for orders in the following statuses: %s.', 'conformitico-recesso-54-bis' ),
 						esc_html( implode( ', ', $labels ) )
 					);
+					?>
+				</p>
+			<?php elseif ( ! $page ) : ?>
+				<p><?php esc_html_e( 'Recesso 54-bis is ready to use.', 'conformitico-recesso-54-bis' ); ?></p>
+			<?php endif; ?>
 
-				} elseif ( $page ) {
-
+			<?php if ( $is_draft ) : ?>
+				<p>
+					<strong><?php esc_html_e( 'Next step:', 'conformitico-recesso-54-bis' ); ?></strong>
+					<?php
+					printf(
+						/* translators: %s: withdrawal page title. */
+						esc_html__( 'we prepared the page "%s" as a draft. Review the texts, adapt them to your shop and publish it. Nothing is visible to your customers until you do.', 'conformitico-recesso-54-bis' ),
+						esc_html( get_the_title( $page ) )
+					);
+					?>
+				</p>
+			<?php elseif ( $page ) : ?>
+				<p>
+					<?php
 					printf(
 						/* translators: %s: withdrawal page title. */
 						esc_html__( 'The withdrawal form is published on the page "%s".', 'conformitico-recesso-54-bis' ),
 						esc_html( get_the_title( $page ) )
 					);
+					?>
+				</p>
+			<?php endif; ?>
 
-				} else {
-
-					esc_html_e( 'Recesso 54-bis is ready to use.', 'conformitico-recesso-54-bis' );
-				}
-				?>
-			</p>
 			<p>
 				<?php
 				esc_html_e( 'Optional: a two-step quick setup lets you confirm the notification email and the eligible order statuses. Everything else is pre-configured and adjustable later under Settings.', 'conformitico-recesso-54-bis' );
 				?>
 			</p>
 			<p>
-				<a href="<?php echo esc_url( admin_url( 'admin.php?page=r54b-setup' ) ); ?>" class="button button-primary">
-					<?php esc_html_e( 'Quick setup (2 steps)', 'conformitico-recesso-54-bis' ); ?>
-				</a>
-				<?php if ( $page ) : ?>
-					<a href="<?php echo esc_url( get_permalink( $page ) ); ?>" class="button" target="_blank" rel="noopener">
-						<?php esc_html_e( 'View withdrawal page', 'conformitico-recesso-54-bis' ); ?>
+				<?php if ( $is_draft ) : ?>
+					<a href="<?php echo esc_url( get_edit_post_link( $page->ID, 'raw' ) ); ?>" class="button button-primary">
+						<?php esc_html_e( 'Review and publish the page', 'conformitico-recesso-54-bis' ); ?>
 					</a>
+					<a href="<?php echo esc_url( admin_url( 'admin.php?page=r54b-setup' ) ); ?>" class="button">
+						<?php esc_html_e( 'Quick setup (2 steps)', 'conformitico-recesso-54-bis' ); ?>
+					</a>
+				<?php else : ?>
+					<a href="<?php echo esc_url( admin_url( 'admin.php?page=r54b-setup' ) ); ?>" class="button button-primary">
+						<?php esc_html_e( 'Quick setup (2 steps)', 'conformitico-recesso-54-bis' ); ?>
+					</a>
+					<?php if ( $page ) : ?>
+						<a href="<?php echo esc_url( get_permalink( $page ) ); ?>" class="button" target="_blank" rel="noopener">
+							<?php esc_html_e( 'View withdrawal page', 'conformitico-recesso-54-bis' ); ?>
+						</a>
+					<?php endif; ?>
 				<?php endif; ?>
 				<a href="<?php echo esc_url( self::get_settings_url() ); ?>" class="button">
 					<?php esc_html_e( 'Open settings', 'conformitico-recesso-54-bis' ); ?>

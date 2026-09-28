@@ -185,10 +185,28 @@ class Form {
 		}
 
 		if ( $success ) {
+
+			$home_url    = home_url( '/' );
+			$account_url = ( function_exists( 'wc_get_page_permalink' ) && is_user_logged_in() ) ? wc_get_page_permalink( 'myaccount' ) : '';
 			?>
 			<div class="r54b-wrapper r54b-wrapper--feedback" id="r54b-form">
-				<div class="r54b-notice r54b-notice--success" role="status">
-					<p><?php esc_html_e( 'We have received your withdrawal request and sent a confirmation email. Your request will be reviewed against the legal deadlines and conditions before it is accepted.', 'conformitico-recesso-54-bis' ); ?></p>
+				<div class="r54b-success" role="status">
+					<span class="r54b-success__icon" aria-hidden="true">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+					</span>
+					<h2 class="r54b-success__title"><?php esc_html_e( 'Withdrawal request received', 'conformitico-recesso-54-bis' ); ?></h2>
+					<p class="r54b-success__lead"><?php esc_html_e( 'We have received your withdrawal request and sent a confirmation email. Your request will be reviewed against the legal deadlines and conditions before it is accepted.', 'conformitico-recesso-54-bis' ); ?></p>
+					<ol class="r54b-success__steps">
+						<li><?php esc_html_e( 'Check your inbox: the confirmation email is your proof that we received the request. Keep it.', 'conformitico-recesso-54-bis' ); ?></li>
+						<li><?php esc_html_e( 'We review the request against the legal deadlines and conditions.', 'conformitico-recesso-54-bis' ); ?></li>
+						<li><?php esc_html_e( 'We will email you the outcome. If the withdrawal is accepted, the refund follows the legal terms.', 'conformitico-recesso-54-bis' ); ?></li>
+					</ol>
+					<p class="r54b-success__actions">
+						<a class="r54b-button" href="<?php echo esc_url( $home_url ); ?>"><?php esc_html_e( 'Back to the home page', 'conformitico-recesso-54-bis' ); ?></a>
+						<?php if ( '' !== $account_url ) : ?>
+							<a class="r54b-button r54b-button--secondary" href="<?php echo esc_url( $account_url ); ?>"><?php esc_html_e( 'My account', 'conformitico-recesso-54-bis' ); ?></a>
+						<?php endif; ?>
+					</p>
 				</div>
 			</div>
 			<?php
@@ -459,9 +477,11 @@ class Form {
 			return;
 		}
 
+		// No rel="nofollow": the credit is an opt-in, editorial mention.
 		printf(
-			'<p class="r54b-credit"><a href="%1$s" target="_blank" rel="noopener">%2$s</a></p>',
-			esc_url( Plugin::conformitico_url( 'services' ) ),
+			'<p class="r54b-credit"><a href="%1$s" target="_blank" rel="noopener"><img src="%2$s" width="16" height="16" alt="" class="r54b-credit__mark"> %3$s</a></p>',
+			esc_url( Plugin::conformitico_url( 'services', 'credit' ) ),
+			esc_url( R54B_URL . 'assets/images/brand-mark.svg' ),
 			esc_html__( 'Withdrawal form by Conformitico', 'conformitico-recesso-54-bis' )
 		);
 	}

@@ -633,6 +633,17 @@ class Settings {
 			'r54b_emails_section'
 		);
 
+		// Optional accent colour of the public form (empty = follow the theme).
+		register_setting(
+			'r54b_settings_group',
+			'r54b_accent_color',
+			array(
+				'type'              => 'string',
+				'sanitize_callback' => array( self::class, 'sanitize_accent_color' ),
+				'default'           => '',
+			)
+		);
+
 		// Optional front-end "by Conformitico" credit (off by default).
 		register_setting(
 			'r54b_settings_group',
@@ -663,6 +674,14 @@ class Settings {
 			'r54b_consumer_check_enabled',
 			__( 'Consumer self-declaration', 'conformitico-recesso-54-bis' ),
 			array( self::class, 'field_consumer_check_callback' ),
+			'r54b-settings',
+			'r54b_form_section'
+		);
+
+		add_settings_field(
+			'r54b_accent_color',
+			__( 'Accent colour', 'conformitico-recesso-54-bis' ),
+			array( self::class, 'field_accent_color_callback' ),
 			'r54b-settings',
 			'r54b_form_section'
 		);
@@ -707,6 +726,19 @@ class Settings {
 	public static function sanitize_yes_no( $value ) {
 
 		return 'yes' === $value ? 'yes' : 'no';
+	}
+
+	/**
+	 * Sanitize the accent colour: a valid hex colour, or an empty string.
+	 *
+	 * @param mixed $value Raw value.
+	 * @return string
+	 */
+	public static function sanitize_accent_color( $value ) {
+
+		$color = sanitize_hex_color( (string) $value );
+
+		return $color ? $color : '';
 	}
 
 	/**
@@ -1075,22 +1107,39 @@ class Settings {
 	 */
 	public static function consent_section_callback() {
 
-		echo '<p>' . esc_html__( 'These two checkboxes record the checkout-time consent needed to apply an Article 16 exception to the right of withdrawal. They only appear for products or categories whose “Withdrawal status” is set accordingly.', 'conformitico-recesso-54-bis' ) . '</p>';
+		echo '<p>' . esc_html__( 'These checkboxes record, at checkout, the customer’s express consent needed to apply an Article 16 exception to the right of withdrawal. Here you only switch each checkbox on or off and choose its wording.', 'conformitico-recesso-54-bis' ) . '</p>';
 
-		echo '<p>' . wp_kses(
-			__( 'This tab only sets the <strong>on/off switch and wording</strong> of each checkbox. Which products show them is decided elsewhere: set the <strong>“Withdrawal status”</strong> dropdown on the product or category, the same one used by the Excluded products tab.', 'conformitico-recesso-54-bis' ),
-			array(
-				'strong' => array(),
-				'em'     => array(),
-			)
-		) . '</p>';
-
-		if ( class_exists( 'WooCommerce' ) && self::checkout_uses_block() ) {
-
-			echo '<p><strong>' . esc_html__( 'Heads up:', 'conformitico-recesso-54-bis' ) . '</strong> ';
-			echo esc_html__( 'your checkout page uses the WooCommerce Checkout block. Consents work there too, but the block checkout cannot show or hide a field per cart: an enabled checkbox appears on every checkout, but it is only required and recorded when the cart actually contains a product that triggers it. The classic shortcode checkout, instead, shows the checkbox only when it is actually needed.', 'conformitico-recesso-54-bis' );
-			echo '</p>';
+		if ( ! class_exists( 'WooCommerce' ) ) {
+			return;
 		}
+
+		$link_kses = array(
+			'a' => array(
+				'href'           => array(),
+				'data-r54b-goto' => array(),
+			),
+		);
+
+		$exclusions_link = '<a href="#r54b-tab-exclusions" data-r54b-goto="exclusions">' . esc_html__( 'Set the withdrawal status on your products', 'conformitico-recesso-54-bis' ) . '</a>';
+
+		// A block checkout on a WooCommerce too old for conditional field rules can
+		// only show the checkbox on every checkout: say so plainly.
+		if ( self::checkout_uses_block() && ! \Conformitico\Recesso54bis\WooCommerce\BlockCheckoutConsent::supports_conditional_rules() ) {
+
+			echo '<div class="notice notice-warning inline r54b-inline-notice"><p><strong>' . esc_html__( 'Your checkout shows these checkboxes to everyone.', 'conformitico-recesso-54-bis' ) . '</strong> ';
+			echo esc_html__( 'Your checkout page uses the WooCommerce Checkout block, and this version of WooCommerce cannot show or hide a field depending on the cart. An enabled checkbox therefore appears on every checkout, but it is only mandatory and recorded when the cart contains a product that requires it. Update WooCommerce to show each checkbox only when it is needed.', 'conformitico-recesso-54-bis' );
+			echo '</p><p>' . wp_kses( $exclusions_link, $link_kses ) . '</p></div>';
+			return;
+		}
+
+		echo '<div class="notice notice-info inline r54b-inline-notice"><p><strong>' . esc_html__( 'How it works at checkout', 'conformitico-recesso-54-bis' ) . '</strong></p>';
+		echo '<p>' . esc_html__( 'The two checkboxes below are not shown to everyone: each one appears only when the cart contains a product (or a category) with the matching “Withdrawal status”.', 'conformitico-recesso-54-bis' ) . '</p>';
+		echo '<ul class="r54b-inline-notice__list">';
+		echo '<li><strong>' . esc_html__( 'Consent for digital content', 'conformitico-recesso-54-bis' ) . '</strong> — ' . esc_html__( 'products with the status “Digital content”. Mandatory: without the tick the order cannot be placed.', 'conformitico-recesso-54-bis' ) . '</li>';
+		echo '<li><strong>' . esc_html__( 'Consent to start a service early', 'conformitico-recesso-54-bis' ) . '</strong> — ' . esc_html__( 'products with the status “Service started early”. Optional: it only records the customer’s request.', 'conformitico-recesso-54-bis' ) . '</li>';
+		echo '</ul>';
+		echo '<p>' . esc_html__( 'Works with both the classic and the block checkout.', 'conformitico-recesso-54-bis' ) . '</p>';
+		echo '<p>' . wp_kses( $exclusions_link, $link_kses ) . '</p></div>';
 	}
 
 	/**
@@ -1143,12 +1192,18 @@ class Settings {
 				<?php esc_html_e( 'Enable globally', 'conformitico-recesso-54-bis' ); ?>
 			</label>
 			<p class="description">
+				<?php esc_html_e( 'Turning this on is not enough: the checkbox only appears at checkout when the cart contains a product or category whose “Withdrawal status” is Digital content.', 'conformitico-recesso-54-bis' ); ?>
+			</p>
+			<p class="description">
 				<?php
 				echo wp_kses(
 					__( '<strong>This is the consent that lets you apply the Article 16(m) exception of Directive 2011/83/EU</strong> for digital content (courses, downloads, software, eBooks, memberships): the customer requests immediate access and accepts losing the 14-day right of withdrawal. Without it, the customer keeps that right even after accessing the content. <strong>Mandatory if you sell this kind of product</strong>; otherwise optional, consult a lawyer if unsure.', 'conformitico-recesso-54-bis' ),
 					array( 'strong' => array() )
 				);
 				?>
+				<a href="<?php echo esc_url( \Conformitico\Recesso54bis\Plugin::conformitico_url( 'landing', 'consent-a' ) ); ?>" target="_blank" rel="noopener">
+					<?php esc_html_e( 'Not sure? Have Conformitico review your texts.', 'conformitico-recesso-54-bis' ); ?>
+				</a>
 			</p>
 			<p>
 				<label for="r54b_consent_a_text"><strong><?php esc_html_e( 'Checkbox text shown at checkout', 'conformitico-recesso-54-bis' ); ?></strong></label>
@@ -1184,6 +1239,9 @@ class Settings {
 				<input type="checkbox" name="r54b_consent_b_enabled" value="yes" <?php checked( 'yes', $enabled ); ?>>
 				<?php esc_html_e( 'Enable globally', 'conformitico-recesso-54-bis' ); ?>
 			</label>
+			<p class="description">
+				<?php esc_html_e( 'Turning this on is not enough: the checkbox only appears at checkout when the cart contains a product or category whose “Withdrawal status” is Service started early.', 'conformitico-recesso-54-bis' ); ?>
+			</p>
 			<p class="description">
 				<?php
 				echo wp_kses(
@@ -1373,6 +1431,21 @@ class Settings {
 				array( 'strong' => array() )
 			);
 			?>
+		</p>
+		<?php
+	}
+
+	/**
+	 * Field: optional accent colour of the public form.
+	 */
+	public static function field_accent_color_callback() {
+
+		$color = sanitize_hex_color( (string) get_option( 'r54b_accent_color', '' ) );
+
+		?>
+		<input type="text" name="r54b_accent_color" value="<?php echo esc_attr( (string) $color ); ?>" class="r54b-color-field" maxlength="7" size="9">
+		<p class="description">
+			<?php esc_html_e( 'Colour of the buttons and links in the public form. Leave empty to follow your theme. Pick a colour that stays readable with white text on top.', 'conformitico-recesso-54-bis' ); ?>
 		</p>
 		<?php
 	}
@@ -1733,28 +1806,32 @@ class Settings {
 	 */
 	public static function render_legal_disclaimer() {
 
-		?>
-		<div class="r54b-legal-disclaimer" role="note">
-			<p class="r54b-legal-disclaimer__title">
-				<span class="dashicons dashicons-info-outline" aria-hidden="true"></span>
-				<?php esc_html_e( 'Legal note', 'conformitico-recesso-54-bis' ); ?>
-			</p>
-			<p class="r54b-legal-disclaimer__body">
-				<?php
-				esc_html_e(
-					'This plugin provides technical tools to help comply with the EU right of withdrawal (Directive 2011/83/EU, as amended by Directive 2023/2673). It does not guarantee legal compliance: the correct setup depends on your business model, catalogue and jurisdiction. Consult a lawyer for your specific case.',
-					'conformitico-recesso-54-bis'
-				);
-				?>
-			</p>
-			<p class="r54b-legal-disclaimer__cta">
-				<?php esc_html_e( 'Conformitico, the plugin’s lawyers, can review and tailor your withdrawal texts and draft your Terms & Conditions.', 'conformitico-recesso-54-bis' ); ?>
-			</p>
-			<p class="r54b-legal-disclaimer__action">
-				<?php \Conformitico\Recesso54bis\Admin\Conformitico::cta_link( __( 'Request a review', 'conformitico-recesso-54-bis' ), 'landing', false, 'external' ); ?>
-			</p>
-		</div>
-		<?php
+		\Conformitico\Recesso54bis\Admin\Conformitico::render_hero(
+			array(
+				'content'    => 'settings-disclaimer',
+				'title'      => __( 'Legal note', 'conformitico-recesso-54-bis' ),
+				'title_icon' => 'info-outline',
+				'paragraphs' => array(
+					__( 'This plugin provides technical tools to help comply with the EU right of withdrawal (Directive 2011/83/EU, as amended by Directive 2023/2673). It does not guarantee legal compliance: the correct setup depends on your business model, catalogue and jurisdiction. Consult a lawyer for your specific case.', 'conformitico-recesso-54-bis' ),
+					__( 'Conformitico, the plugin’s lawyers, can review and tailor your withdrawal texts and draft your Terms & Conditions.', 'conformitico-recesso-54-bis' ),
+				),
+				'buttons'    => array(
+					array(
+						'label'   => __( 'Request a review', 'conformitico-recesso-54-bis' ),
+						'context' => 'landing',
+						'primary' => true,
+						'icon'    => 'external',
+						'content' => 'settings-disclaimer',
+					),
+					array(
+						'label'   => __( 'Technical support', 'conformitico-recesso-54-bis' ),
+						'context' => 'contact',
+						'primary' => false,
+						'content' => 'settings-support',
+					),
+				),
+			)
+		);
 	}
 
 	/**
@@ -1869,13 +1946,15 @@ class Settings {
 		}
 		?>
 		<div class="wrap">
+			<?php \Conformitico\Recesso54bis\Admin\Branding::render_brandbar(); ?>
 			<h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
 
 			<?php
-			$page_id = (int) get_option( 'r54b_page_id', 0 );
+			// The page is created as a draft: only show the public URL once published
+			// (the page notice above already reminds the owner to publish it).
+			$page_url = \Conformitico\Recesso54bis\Plugin::get_public_page_url();
 
-			if ( $page_id && get_post( $page_id ) ) {
-				$page_url = get_permalink( $page_id );
+			if ( '' !== $page_url ) {
 				printf(
 					'<p>%1$s <a href="%2$s" target="_blank" rel="noopener nofollow">%3$s</a></p>',
 					esc_html__( 'Withdrawal form public URL:', 'conformitico-recesso-54-bis' ),

@@ -251,15 +251,9 @@ class Annex {
 	 */
 	public static function annex_b_get_print_url() {
 
-		$page_id = \Conformitico\Recesso54bis\Plugin::get_page_id();
+		$base_url = \Conformitico\Recesso54bis\Plugin::get_public_page_url();
 
-		if ( ! $page_id || ! get_post( $page_id ) ) {
-			return '';
-		}
-
-		$base_url = get_permalink( $page_id );
-
-		if ( ! $base_url ) {
+		if ( '' === $base_url ) {
 			return '';
 		}
 
