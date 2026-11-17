@@ -4,7 +4,7 @@ Tags: withdrawal, consumer-rights, gdpr, woocommerce, compliance
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,8 +34,8 @@ It is built with Italian e-commerce in mind (the "diritto di recesso" rules of a
   * Mandatory consent for **digital content (Art. 16(m))** — blocks the place-order step until accepted.
   * Optional consent for **services started within the 14-day window (Art. 14(4)(a))** — enables pro-rated billing if the customer later withdraws.
   Each consent is stored on the order with the exact text shown, accepted/declined state, timestamp, IP and user agent, as durable proof.
-* **Article 16 exclusions per product and per category** with full subcategory inheritance, driven by a single "Withdrawal status" dropdown (Standard, Digital content, Service started early, Other Article 16 exception) that also sets the matching checkout consent.
-* **Configurable excluded-product notice**, rendered between price and add-to-cart on single product pages, with separate title and body for digital content and for other Article 16 exceptions.
+* **Article 16 exclusions per product and per category** with full subcategory inheritance, driven by a single "Withdrawal status" dropdown (Standard, Digital content, Service started early, Dated services, Made-to-measure or perishable goods, Sealed goods or other exclusion) that also sets the matching checkout consent. Each order line records its status at checkout.
+* **Configurable excluded-product notice**, rendered between price and add-to-cart on single product pages, with separate title and body for each excluded status.
 * **Request log** stored as a private custom post type with a status lifecycle (pending → accepted → rejected → completed), customer details, scope (full / partial), IP, user agent and UTC submission timestamp for legal traceability.
 * **Role-based access**: choose which user roles, besides the administrator, may view and manage requests, because each request holds personal data.
 * **Status emails on a durable medium**: an acknowledgement email on confirmation and a follow-up email on every status transition, with editable bodies and a configurable sender. A notification email is also sent to the shop admin, with reply-to set to the customer.
@@ -44,7 +44,8 @@ It is built with Italian e-commerce in mind (the "diritto di recesso" rules of a
 = WooCommerce features (auto-enabled when WooCommerce is active) =
 
 * **My Account → Right of withdrawal** endpoint with a per-order "Withdraw" button while the order is in an eligible status, deep-linked to the form with the order pre-filled.
-* **Withdrawal notice injected into transactional emails** (processing, completed, customer invoice) with a direct link to the pre-filled form. Eligible statuses are configurable; admin emails never receive the notice.
+* **Withdrawal notice injected into transactional emails** (processing, completed, customer invoice) with a direct link to the pre-filled form. Eligible statuses are configurable; admin emails never receive the notice. Orders where nothing can be withdrawn from (dated services, made-to-measure or perishable goods) get no notice; digital-content orders with a confirmed consent are told the right ends on first access.
+* **Consent confirmation on a durable medium** (Art. 8(7)(b)): customer order emails quote the checkout consent wording the customer accepted, with date and time.
 * **Order/email verification**: the request is matched to a real order and gated by the configured eligible statuses. The 14-day deadline is surfaced as an advisory flag for the admin rather than an automatic rejection, since the period legally runs from delivery.
 * **Private order notes** added at every lifecycle step (received, accepted, rejected, completed), including any admin comment.
 * **HPOS support**, declared via `FeaturesUtil::declare_compatibility()`.
@@ -92,7 +93,7 @@ No, not by default. The 14-day period legally starts when the goods are delivere
 
 Use the single **Withdrawal status** dropdown, available per category and per product:
 
-1. **By category**: edit a category under **Products → Categories** and pick a status — for example *Other Article 16 exception* for perishable or custom-made goods, or *Digital content (Art. 16(m))* for sealed digital content. Every product in that category and its descendants inherits it.
+1. **By category**: edit a category under **Products → Categories** and pick a status — for example *Made-to-measure, personalised or perishable goods* (Art. 16(c)(d)), *Sealed goods or other exclusion* for hygiene-sealed goods and sealed media (Art. 16(e)(i), withdrawable until unsealed), or *Digital content (Art. 16(m))*. Every product in that category and its descendants inherits it.
 2. **By product**: edit the product, open the General tab and pick a status. The default is *Inherit from category*; pick any other value (including *Standard*) to override for that product only.
 
 When a request lands on an order with excluded items, the plugin flags it but **never auto-rejects** it, because a partial withdrawal over the non-excluded items can still be valid — the admin reviews and decides.
@@ -149,6 +150,8 @@ Filters:
 * `r54b_grace_days` — extra days added to the advisory deadline.
 * `r54b_allowed_statuses` — order statuses (without the `wc-` prefix) for which the button and email notice are offered.
 * `r54b_email_ids` — WooCommerce email IDs where the withdrawal notice is injected (return an empty array to remove it).
+* `r54b_consent_email_ids` — WooCommerce email IDs that carry the confirmation of the accepted checkout consents.
+* `r54b_consent_email_enabled` — return `false` to remove the consent confirmation from customer emails (receives the order).
 * `r54b_allow_unverified_order` — return `true` to accept submissions whose order number cannot be matched to a real order.
 * `r54b_pre_resolve_wc_order` — short-circuit the order resolver (return a `WC_Order`, `false`, or `null` to fall through).
 * `r54b_resolve_wc_order` — late filter receiving the resolved order and the raw reference, for auditing or last-chance overrides.
@@ -190,6 +193,14 @@ This plugin builds on the foundations of "EU Withdrawal Compliance" by Fernando 
 
 == Changelog ==
 
+= 1.3.0 =
+* Durable-medium confirmation of the checkout consents (Art. 8(7)(b) Directive 2011/83/EU): the customer order emails (on hold, processing, completed, invoice) now quote the consent wording accepted at checkout for digital content (Art. 16(m)) and the request for early service start (Art. 14(4)(a)), with the date and time it was given. Links in the consent text are kept (in plain-text emails as "text (URL)"). New filters `r54b_consent_email_enabled` and `r54b_consent_email_ids`.
+* New withdrawal status "Made-to-measure, personalised or perishable goods" (Art. 16(c)(d)), with its own product-page notice. The "Other Article 16 exception" status is now described as "Sealed goods or other exclusion" (Art. 16(e)(i)): its behaviour does not change. If you used it for made-to-measure or perishable goods, switch those categories or products to the new status.
+* Order emails no longer promise "14 days to withdraw" when nothing in the order can be withdrawn from: orders made only of dated services (Art. 16(l)) or made-to-measure/perishable goods get no withdrawal notice. When the order is digital content and the same email confirms the consent, the notice says instead that the right ends once the customer starts accessing the content, with the link to withdraw until then. Orders with sealed goods, or with digital content but no confirmed consent, keep the 14-day notice.
+* Each order line now records its withdrawal status at checkout, so emails and withdrawal requests judge it by what applied at purchase, even if the product is later deleted or recategorised. Orders without it (created in the admin, via REST or before this version) use the current product status.
+* Fixed: the request form linked to the Privacy Policy page even when it was not published; it now links only to a published page.
+* Fixed: in plain-text emails WooCommerce removed apostrophes from translated strings of the withdrawal notice (e.g. French or Italian).
+
 = 1.2.0 =
 * The withdrawal page is now created as a draft on first activation, so you can review the sample texts before it goes public. An admin notice reminds you to review and publish it, and emails and the [r54b_link] shortcode only link to the page once it is published. Existing sites are not changed.
 * Block checkout: the consent checkboxes now appear only when the cart contains a product that needs them, and the mandatory digital-content consent no longer reads "(optional)". This needs a WooCommerce version that supports conditional checkout-field rules; older versions keep the previous behaviour, still enforced on the server.
@@ -226,6 +237,9 @@ This plugin builds on the foundations of "EU Withdrawal Compliance" by Fernando 
 * HPOS compatible; standalone with optional WooCommerce integration.
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+Order emails confirm the checkout consents and give the right withdrawal information per order. New status for made-to-measure or perishable goods: review categories that used "Other Article 16 exception" for them.
 
 = 1.2.0 =
 On new installs the withdrawal page is now created as a draft for you to review. Block-checkout consents show only when the cart needs them. Existing settings and requests are preserved.

@@ -396,8 +396,9 @@ class Form {
 				?>
 
 				<?php
-				$privacy_policy = get_option( 'wp_page_for_privacy_policy' );
-				$privacy_url    = $privacy_policy ? get_permalink( $privacy_policy ) : '';
+				// get_privacy_policy_url() returns '' unless the page is published, so a
+				// draft Privacy Policy never becomes a link that 404s for visitors.
+				$privacy_url = get_privacy_policy_url();
 				?>
 				<div class="r54b-field r54b-field--checkbox<?php echo esc_attr( self::field_error_class( 'privacy', $errors ) ); ?>">
 					<label for="r54b_privacy">

@@ -320,6 +320,26 @@ class Settings {
 
 		register_setting(
 			'r54b_settings_group',
+			'r54b_excluded_notice_title_art16cd_goods',
+			array(
+				'type'              => 'string',
+				'sanitize_callback' => 'sanitize_text_field',
+				'default'           => '',
+			)
+		);
+
+		register_setting(
+			'r54b_settings_group',
+			'r54b_excluded_notice_body_art16cd_goods',
+			array(
+				'type'              => 'string',
+				'sanitize_callback' => 'wp_kses_post',
+				'default'           => '',
+			)
+		);
+
+		register_setting(
+			'r54b_settings_group',
 			'r54b_excluded_notice_title_art16_other',
 			array(
 				'type'              => 'string',
@@ -560,8 +580,16 @@ class Settings {
 		);
 
 		add_settings_field(
+			'r54b_excluded_notice_goods',
+			__( 'Notice for made-to-measure or perishable goods (Art. 16(c)(d))', 'conformitico-recesso-54-bis' ),
+			array( self::class, 'field_excluded_notice_goods_callback' ),
+			'r54b-settings',
+			'r54b_excluded_notice_section'
+		);
+
+		add_settings_field(
 			'r54b_excluded_notice_other',
-			__( 'Notice for other Article 16 exceptions', 'conformitico-recesso-54-bis' ),
+			__( 'Notice for sealed goods and other Article 16 exceptions', 'conformitico-recesso-54-bis' ),
 			array( self::class, 'field_excluded_notice_other_callback' ),
 			'r54b-settings',
 			'r54b_excluded_notice_section'
@@ -1473,10 +1501,10 @@ class Settings {
 	 *
 	 * Outputs the input + textarea pair and a single description so the admin
 	 * sees one cohesive editor per status (digital content, Article 16(l) dated
-	 * services or other Article 16 exception). Reused by the three status-specific
-	 * callbacks below.
+	 * services, Article 16(c)(d) goods, sealed goods or other Article 16
+	 * exception). Reused by the status-specific callbacks below.
 	 *
-	 * @param string $status One of 'art16m_digital', 'art16l_accommodation' or 'art16_other'.
+	 * @param string $status One of the excluded statuses (Exclusions::is_excluded_status()).
 	 */
 	public static function render_excluded_notice_status_editor( $status ) {
 
@@ -1543,7 +1571,15 @@ class Settings {
 	}
 
 	/**
-	 * Excluded-notice other-Article-16 editor callback.
+	 * Excluded-notice made-to-measure or perishable goods (Art. 16(c)(d)) editor callback.
+	 */
+	public static function field_excluded_notice_goods_callback() {
+
+		self::render_excluded_notice_status_editor( 'art16cd_goods' );
+	}
+
+	/**
+	 * Excluded-notice sealed goods and other Article 16 editor callback.
 	 */
 	public static function field_excluded_notice_other_callback() {
 

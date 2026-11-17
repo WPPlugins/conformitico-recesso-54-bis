@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Conformitico Recesso 54-bis for WooCommerce 1.2.0\n"
+"Project-Id-Version: Conformitico Recesso 54-bis for WooCommerce 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/conformitico-recesso-54-bis\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-22T08:05:17+00:00\n"
+"POT-Creation-Date: 2026-11-17T10:18:48+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: conformitico-recesso-54-bis\n"
@@ -178,7 +178,7 @@ msgid "Need help setting up the plugin?"
 msgstr ""
 
 #: src/admin/class-branding.php:98
-#: src/class-settings.php:1827
+#: src/class-settings.php:1863
 msgid "Technical support"
 msgstr ""
 
@@ -405,7 +405,7 @@ msgid "This plugin provides the technical withdrawal function and sample legal t
 msgstr ""
 
 #: src/admin/class-conformitico.php:135
-#: src/class-settings.php:1820
+#: src/class-settings.php:1856
 msgid "Request a review"
 msgstr ""
 
@@ -458,7 +458,7 @@ msgstr ""
 #: src/admin/class-metaboxes.php:78
 #: src/class-emails.php:132
 #: src/class-form.php:346
-#: src/class-form.php:547
+#: src/class-form.php:548
 #: src/class-privacy.php:129
 msgid "Order date"
 msgstr ""
@@ -532,7 +532,7 @@ msgstr ""
 
 #: src/admin/class-metaboxes.php:74
 #: src/class-form.php:339
-#: src/class-form.php:542
+#: src/class-form.php:543
 msgid "Order number"
 msgstr ""
 
@@ -608,7 +608,7 @@ msgstr ""
 
 #: src/admin/class-metaboxes.php:387
 #: src/admin/class-setupwizard.php:454
-#: src/class-settings.php:1854
+#: src/class-settings.php:1890
 msgid "Checkout consents"
 msgstr ""
 
@@ -617,7 +617,7 @@ msgid "Snapshot of the exact consent text shown at checkout, with timestamp, IP 
 msgstr ""
 
 #: src/admin/class-metaboxes.php:410
-#: src/class-settings.php:675
+#: src/class-settings.php:703
 msgid "Consumer self-declaration"
 msgstr ""
 
@@ -762,8 +762,8 @@ msgid "Run the quick setup"
 msgstr ""
 
 #: src/admin/class-overview.php:299
-#: src/class-plugin.php:443
-#: src/class-plugin.php:447
+#: src/class-plugin.php:444
+#: src/class-plugin.php:448
 msgid "Quick setup (2 steps)"
 msgstr ""
 
@@ -844,7 +844,7 @@ msgid "Review the texts, delete the exclusion sections that do not apply to your
 msgstr ""
 
 #: src/admin/class-pagenotice.php:151
-#: src/class-plugin.php:440
+#: src/class-plugin.php:441
 msgid "Review and publish the page"
 msgstr ""
 
@@ -1019,7 +1019,7 @@ msgid "digital-content and early-service checkboxes at checkout"
 msgstr ""
 
 #: src/admin/class-setupwizard.php:459
-#: src/class-settings.php:1858
+#: src/class-settings.php:1894
 msgid "Excluded products"
 msgstr ""
 
@@ -1028,7 +1028,7 @@ msgid "Article 16 exceptions by product or category"
 msgstr ""
 
 #: src/admin/class-setupwizard.php:464
-#: src/class-settings.php:1866
+#: src/class-settings.php:1902
 msgid "Emails"
 msgstr ""
 
@@ -1037,8 +1037,8 @@ msgid "sender name, address and status email bodies"
 msgstr ""
 
 #: src/admin/class-setupwizard.php:469
-#: src/class-settings.php:699
-#: src/class-settings.php:1870
+#: src/class-settings.php:727
+#: src/class-settings.php:1906
 msgid "Who can manage requests"
 msgstr ""
 
@@ -1204,7 +1204,7 @@ msgstr ""
 
 #: src/class-emails.php:138
 #: src/class-form.php:359
-#: src/class-form.php:557
+#: src/class-form.php:558
 msgid "Affected products / additional information"
 msgstr ""
 
@@ -1304,84 +1304,96 @@ msgstr ""
 msgid "Additional information from our team:"
 msgstr ""
 
-#: src/class-exclusions.php:178
+#: src/class-exclusions.php:183
 msgid "Standard — withdrawal applies"
 msgstr ""
 
-#: src/class-exclusions.php:179
+#: src/class-exclusions.php:184
 msgid "Digital content (art. 59(1)(o) Consumer Code / Art. 16(m) Dir. 2011/83/EU) — excluded, mandatory checkout consent"
 msgstr ""
 
-#: src/class-exclusions.php:180
+#: src/class-exclusions.php:185
 msgid "Service started early (art. 57(3) Consumer Code / Art. 14(4)(a) Dir. 2011/83/EU) — withdrawal applies, optional consent for pro-rata billing"
 msgstr ""
 
-#: src/class-exclusions.php:181
+#: src/class-exclusions.php:186
 msgid "Dated accommodation, transport, car rental, catering or leisure (art. 59(1)(n) Consumer Code / Art. 16(l) Dir. 2011/83/EU) — excluded, no consent needed"
 msgstr ""
 
-#: src/class-exclusions.php:182
-msgid "Other exclusion — perishable, custom-made, hygiene-sealed or sealed media (art. 59(1)(c)(d)(e)(i) Consumer Code / Art. 16 Dir. 2011/83/EU) — excluded, no consent needed"
+#: src/class-exclusions.php:187
+msgid "Made-to-measure, personalised or perishable goods (art. 59(1)(c)(d) Consumer Code / Art. 16(c)(d) Dir. 2011/83/EU) — excluded, no consent needed"
+msgstr ""
+
+#: src/class-exclusions.php:188
+msgid "Sealed goods or other exclusion — hygiene-sealed goods, sealed audio, video or software media (art. 59(1)(e)(i) Consumer Code / Art. 16(e)(i) Dir. 2011/83/EU) — withdrawal applies until unsealed, so order emails keep the withdrawal notice"
 msgstr ""
 
 #. translators: %s: short label of the status inherited from the category, e.g. "Digital content (Art. 16(m))".
-#: src/class-exclusions.php:372
+#: src/class-exclusions.php:380
 #, php-format
 msgid "— Inherit from category: %s"
 msgstr ""
 
 #. translators: 1: status label, 2: parent category name.
-#: src/class-exclusions.php:376
+#: src/class-exclusions.php:384
 #, php-format
 msgid "This product inherits “%1$s” from the “%2$s” category. Pick an explicit status to override it for this product only, including <em>Standard</em> to restore the regular right of withdrawal."
 msgstr ""
 
-#: src/class-exclusions.php:383
+#: src/class-exclusions.php:391
 msgid "— Inherit from category (Standard)"
 msgstr ""
 
-#: src/class-exclusions.php:384
+#: src/class-exclusions.php:392
 msgid "Defines whether this product is excluded from the EU right of withdrawal and which checkout consent (if any) is shown to the customer. Categories can set a default that products inherit."
 msgstr ""
 
-#: src/class-exclusions.php:390
-#: src/class-exclusions.php:483
+#: src/class-exclusions.php:398
+#: src/class-exclusions.php:491
 msgid "Withdrawal status"
 msgstr ""
 
-#: src/class-exclusions.php:477
+#: src/class-exclusions.php:485
 msgid "— Standard (no exclusion, no checkout consent)"
 msgstr ""
 
-#: src/class-exclusions.php:490
+#: src/class-exclusions.php:498
 msgid "Default status for every product in this category and its descendants. Individual products can override this."
 msgstr ""
 
-#: src/class-exclusions.php:677
+#: src/class-exclusions.php:833
 msgid "Digital content — withdrawal right lost on access"
 msgstr ""
 
-#: src/class-exclusions.php:678
+#: src/class-exclusions.php:834
 msgid "This is digital content under art. 59(1)(o) of the Consumer Code (Art. 16(m) Directive 2011/83/EU). Starting access, downloading or viewing it after purchase means you request immediate supply and lose the 14-day right of withdrawal. {withdrawal_page_link}"
 msgstr ""
 
-#: src/class-exclusions.php:681
+#: src/class-exclusions.php:837
 msgid "Dated service — excluded from the right of withdrawal"
 msgstr ""
 
-#: src/class-exclusions.php:682
+#: src/class-exclusions.php:838
 msgid "This service is excluded from the right of withdrawal under art. 59(1)(n) of the Consumer Code (Art. 16(l) Directive 2011/83/EU): accommodation, transport, car rental, catering or leisure services tied to a specific date. Check the booking conditions before purchasing. {withdrawal_page_link}"
 msgstr ""
 
-#: src/class-exclusions.php:685
+#: src/class-exclusions.php:841
+msgid "Made-to-measure or perishable — excluded from the right of withdrawal"
+msgstr ""
+
+#: src/class-exclusions.php:842
+msgid "This product is excluded from the right of withdrawal under art. 59(1)(c) and (d) of the Consumer Code (Art. 16(c) and (d) Directive 2011/83/EU): goods made to the consumer's specifications or clearly personalised, or goods liable to deteriorate or expire rapidly. Check the conditions before purchasing. {withdrawal_page_link}"
+msgstr ""
+
+#: src/class-exclusions.php:845
 msgid "Excluded from the right of withdrawal"
 msgstr ""
 
-#: src/class-exclusions.php:686
+#: src/class-exclusions.php:846
 msgid "This product is excluded from the right of withdrawal under art. 59 of the Consumer Code (Art. 16 Directive 2011/83/EU): made-to-measure or personalised goods (lett. c), perishable goods (lett. d), hygiene-sealed goods unsealed after delivery (lett. e), or sealed audio, video or software media unsealed after delivery (lett. i). Check the conditions before purchasing. {withdrawal_page_link}"
 msgstr ""
 
-#: src/class-exclusions.php:785
+#: src/class-exclusions.php:945
 msgid "See the full withdrawal policy"
 msgstr ""
 
@@ -1442,7 +1454,7 @@ msgid "Leave this field empty"
 msgstr ""
 
 #: src/class-form.php:326
-#: src/class-form.php:538
+#: src/class-form.php:539
 msgid "Full name"
 msgstr ""
 
@@ -1459,17 +1471,17 @@ msgid "You can find it in the confirmation email we sent you."
 msgstr ""
 
 #: src/class-form.php:351
-#: src/class-form.php:552
+#: src/class-form.php:553
 msgid "Scope of the withdrawal"
 msgstr ""
 
 #: src/class-form.php:353
-#: src/class-form.php:520
+#: src/class-form.php:521
 msgid "Full order"
 msgstr ""
 
 #: src/class-form.php:354
-#: src/class-form.php:519
+#: src/class-form.php:520
 msgid "Specific products only"
 msgstr ""
 
@@ -1478,209 +1490,209 @@ msgid "If you have selected partial withdrawal, list the products affected here.
 msgstr ""
 
 #. translators: %s: privacy policy URL.
-#: src/class-form.php:411
+#: src/class-form.php:412
 #, php-format
 msgid "I have read and accept the <a href=\"%s\" target=\"_blank\" rel=\"noopener nofollow\">privacy policy</a>."
 msgstr ""
 
-#: src/class-form.php:423
+#: src/class-form.php:424
 msgid "I confirm that the information provided is correct."
 msgstr ""
 
-#: src/class-form.php:447
+#: src/class-form.php:448
 msgid "Continue"
 msgstr ""
 
-#: src/class-form.php:485
+#: src/class-form.php:486
 msgid "Withdrawal form by Conformitico"
 msgstr ""
 
-#: src/class-form.php:525
+#: src/class-form.php:526
 msgid "Review and confirm your withdrawal"
 msgstr ""
 
-#: src/class-form.php:528
+#: src/class-form.php:529
 msgid "Please review the details below. Your withdrawal will only be submitted when you press the “Confirm withdrawal” button."
 msgstr ""
 
-#: src/class-form.php:565
+#: src/class-form.php:566
 msgid "You will receive the acknowledgement of receipt at this address:"
 msgstr ""
 
-#: src/class-form.php:578
+#: src/class-form.php:579
 msgid "Edit data"
 msgstr ""
 
-#: src/class-form.php:579
+#: src/class-form.php:580
 msgid "Confirm withdrawal"
 msgstr ""
 
-#: src/class-form.php:615
+#: src/class-form.php:616
 msgid "Select the products you are withdrawing from"
 msgstr ""
 
-#: src/class-form.php:616
+#: src/class-form.php:617
 msgid "Tick each product and adjust the quantity if you are not returning all of it."
 msgstr ""
 
-#: src/class-form.php:626
+#: src/class-form.php:627
 msgid "Quantity"
 msgstr ""
 
 #. translators: %d: quantity ordered.
-#: src/class-form.php:632
+#: src/class-form.php:633
 #, php-format
 msgid "of %d"
 msgstr ""
 
-#: src/class-form.php:654
+#: src/class-form.php:655
 msgid "Security check failed. Please refresh the page and try again."
 msgstr ""
 
-#: src/class-form.php:655
+#: src/class-form.php:656
 msgid "Your request looks like spam and was rejected."
 msgstr ""
 
-#: src/class-form.php:656
+#: src/class-form.php:657
 msgid "Please complete the fields highlighted below."
 msgstr ""
 
-#: src/class-form.php:657
+#: src/class-form.php:658
 msgid "The email address is not valid."
 msgstr ""
 
-#: src/class-form.php:658
+#: src/class-form.php:659
 msgid "We could not match this email with the order number provided."
 msgstr ""
 
-#: src/class-form.php:659
+#: src/class-form.php:660
 msgid "This order is not eligible for withdrawal because of its current order status. If you believe this is a mistake, please contact us."
 msgstr ""
 
-#: src/class-form.php:660
+#: src/class-form.php:661
 msgid "The withdrawal period for this order has passed. If you believe this is a mistake, please contact us."
 msgstr ""
 
-#: src/class-form.php:661
+#: src/class-form.php:662
 msgid "Your confirmation link has expired or was already used. Please fill in the form again."
 msgstr ""
 
-#: src/class-form.php:662
+#: src/class-form.php:663
 msgid "An error occurred. Please try again later."
 msgstr ""
 
-#: src/class-plugin.php:118
+#: src/class-plugin.php:119
 msgid "Your 14-day right of withdrawal"
 msgstr ""
 
-#: src/class-plugin.php:119
+#: src/class-plugin.php:120
 msgid "You have a 14-day withdrawal period from the moment you receive your order to cancel your purchase, without giving any reason and without penalty, as established by EU Directive 2023/2673 and the consumer protection laws applicable in your country."
 msgstr ""
 
-#: src/class-plugin.php:121
+#: src/class-plugin.php:122
 msgid "How to exercise it"
 msgstr ""
 
-#: src/class-plugin.php:122
+#: src/class-plugin.php:123
 msgid "Fill in the form below. You will receive an automatic confirmation by email once your request is registered. The refund will be processed within the legal deadline that applies to your purchase."
 msgstr ""
 
-#: src/class-plugin.php:124
+#: src/class-plugin.php:125
 msgid "When the right of withdrawal does not apply"
 msgstr ""
 
-#: src/class-plugin.php:125
+#: src/class-plugin.php:126
 msgid "EU Directive 2011/83/EU lists several categories of goods and services excluded from the 14-day right of withdrawal. The sections below describe the main cases that may apply to purchases made in this shop."
 msgstr ""
 
-#: src/class-plugin.php:127
+#: src/class-plugin.php:128
 msgid "Digital content downloaded with your express consent"
 msgstr ""
 
-#: src/class-plugin.php:128
+#: src/class-plugin.php:129
 msgid "When you purchase digital content (downloadable files, streamed videos, online courses with immediate access, software licences, etc.) and expressly request its immediate supply, acknowledging that you lose the withdrawal right by doing so, the 14-day withdrawal period no longer applies (Art. 16(m) of Directive 2011/83/EU). The express consent is collected at checkout."
 msgstr ""
 
-#: src/class-plugin.php:130
+#: src/class-plugin.php:131
 msgid "Services started during the withdrawal period at your request"
 msgstr ""
 
-#: src/class-plugin.php:131
+#: src/class-plugin.php:132
 msgid "When you ask us to start providing a service before the 14-day withdrawal period has expired, you may still withdraw, but you owe us a pro-rated amount for the work already performed (Art. 14(4)(a) of Directive 2011/83/EU). Your express request is collected at checkout."
 msgstr ""
 
-#: src/class-plugin.php:133
+#: src/class-plugin.php:134
 msgid "Custom-made, perishable, hygiene-sealed or sealed media items"
 msgstr ""
 
-#: src/class-plugin.php:134
+#: src/class-plugin.php:135
 msgid "Items made to your specifications or clearly personalised, goods likely to deteriorate or expire rapidly (perishables), items sealed for hygiene or health protection and unsealed after delivery, and sealed audio, video or software recordings unsealed after delivery are excluded from the right of withdrawal (Art. 16(a), (c), (d), (e), (i) of Directive 2011/83/EU)."
 msgstr ""
 
-#: src/class-plugin.php:136
+#: src/class-plugin.php:137
 msgid "Dated accommodation, rentals, catering or leisure services"
 msgstr ""
 
-#: src/class-plugin.php:137
+#: src/class-plugin.php:138
 msgid "Services tied to a specific date or period of performance, accommodation other than for residential purpose (hotels, vacation rentals), vehicle rental, transport of goods, catering and leisure services such as event tickets, are excluded from the right of withdrawal (Art. 16(l) of Directive 2011/83/EU)."
 msgstr ""
 
-#: src/class-plugin.php:161
+#: src/class-plugin.php:162
 #: src/class-shortcodes.php:82
-#: src/woocommerce/class-emailnotice.php:95
-#: src/woocommerce/class-emailnotice.php:102
+#: src/woocommerce/class-emailnotice.php:125
+#: src/woocommerce/class-emailnotice.php:132
 #: src/woocommerce/class-integration.php:567
 msgid "Right of withdrawal"
 msgstr ""
 
-#: src/class-plugin.php:356
+#: src/class-plugin.php:357
 #: src/class-settings.php:41
 msgid "Settings"
 msgstr ""
 
-#: src/class-plugin.php:361
+#: src/class-plugin.php:362
 msgid "Withdrawals"
 msgstr ""
 
-#: src/class-plugin.php:390
+#: src/class-plugin.php:391
 msgid "Recesso 54-bis is active and already working."
 msgstr ""
 
 #. translators: %s: comma-separated list of eligible order status labels.
-#: src/class-plugin.php:400
+#: src/class-plugin.php:401
 #, php-format
 msgid "The \"Withdraw from contract\" button is live in My Account for orders in the following statuses: %s."
 msgstr ""
 
-#: src/class-plugin.php:406
+#: src/class-plugin.php:407
 msgid "Recesso 54-bis is ready to use."
 msgstr ""
 
-#: src/class-plugin.php:411
+#: src/class-plugin.php:412
 msgid "Next step:"
 msgstr ""
 
 #. translators: %s: withdrawal page title.
-#: src/class-plugin.php:415
+#: src/class-plugin.php:416
 #, php-format
 msgid "we prepared the page \"%s\" as a draft. Review the texts, adapt them to your shop and publish it. Nothing is visible to your customers until you do."
 msgstr ""
 
 #. translators: %s: withdrawal page title.
-#: src/class-plugin.php:425
+#: src/class-plugin.php:426
 #, php-format
 msgid "The withdrawal form is published on the page \"%s\"."
 msgstr ""
 
-#: src/class-plugin.php:434
+#: src/class-plugin.php:435
 msgid "Optional: a two-step quick setup lets you confirm the notification email and the eligible order statuses. Everything else is pre-configured and adjustable later under Settings."
 msgstr ""
 
-#: src/class-plugin.php:451
+#: src/class-plugin.php:452
 msgid "View withdrawal page"
 msgstr ""
 
-#: src/class-plugin.php:456
+#: src/class-plugin.php:457
 msgid "Open settings"
 msgstr ""
 
@@ -1936,525 +1948,529 @@ msgstr ""
 msgid "Products without a withdrawal right"
 msgstr ""
 
-#: src/class-settings.php:471
+#: src/class-settings.php:491
 msgid "Consents asked at checkout"
 msgstr ""
 
-#: src/class-settings.php:478
-#: src/class-settings.php:1138
+#: src/class-settings.php:498
+#: src/class-settings.php:1166
 msgid "Consent for digital content"
 msgstr ""
 
-#: src/class-settings.php:486
-#: src/class-settings.php:1139
+#: src/class-settings.php:506
+#: src/class-settings.php:1167
 msgid "Consent to start a service early"
 msgstr ""
 
-#: src/class-settings.php:494
+#: src/class-settings.php:514
 msgid "Standard withdrawal form (Annex I.B)"
 msgstr ""
 
-#: src/class-settings.php:501
+#: src/class-settings.php:521
 msgid "Show model form"
 msgstr ""
 
-#: src/class-settings.php:509
+#: src/class-settings.php:529
 msgid "Trader postal address"
 msgstr ""
 
-#: src/class-settings.php:517
+#: src/class-settings.php:537
 msgid "Trader phone (optional)"
 msgstr ""
 
-#: src/class-settings.php:525
+#: src/class-settings.php:545
 msgid "Trader contact email"
 msgstr ""
 
-#: src/class-settings.php:533
+#: src/class-settings.php:553
 msgid "On-page notice for excluded products"
 msgstr ""
 
-#: src/class-settings.php:540
+#: src/class-settings.php:560
 msgid "Show notice on excluded products"
 msgstr ""
 
-#: src/class-settings.php:548
+#: src/class-settings.php:568
 msgid "Notice for digital content (Art. 16(m))"
 msgstr ""
 
-#: src/class-settings.php:556
+#: src/class-settings.php:576
 msgid "Notice for dated services (Art. 16(l))"
 msgstr ""
 
-#: src/class-settings.php:564
-msgid "Notice for other Article 16 exceptions"
+#: src/class-settings.php:584
+msgid "Notice for made-to-measure or perishable goods (Art. 16(c)(d))"
 msgstr ""
 
-#: src/class-settings.php:583
+#: src/class-settings.php:592
+msgid "Notice for sealed goods and other Article 16 exceptions"
+msgstr ""
+
+#: src/class-settings.php:611
 msgid "Emails sent to customers"
 msgstr ""
 
-#: src/class-settings.php:590
+#: src/class-settings.php:618
 msgid "From name"
 msgstr ""
 
-#: src/class-settings.php:598
+#: src/class-settings.php:626
 msgid "From address"
 msgstr ""
 
-#: src/class-settings.php:606
+#: src/class-settings.php:634
 msgid "Attach PDF receipt"
 msgstr ""
 
-#: src/class-settings.php:614
+#: src/class-settings.php:642
 msgid "Accepted email text"
 msgstr ""
 
-#: src/class-settings.php:622
+#: src/class-settings.php:650
 msgid "Rejected email text"
 msgstr ""
 
-#: src/class-settings.php:630
+#: src/class-settings.php:658
 msgid "Completed email text"
 msgstr ""
 
-#: src/class-settings.php:660
+#: src/class-settings.php:688
 msgid "The form your customers fill in"
 msgstr ""
 
-#: src/class-settings.php:667
-#: src/class-settings.php:1708
+#: src/class-settings.php:695
+#: src/class-settings.php:1744
 msgid "Intro text"
 msgstr ""
 
-#: src/class-settings.php:683
+#: src/class-settings.php:711
 msgid "Accent colour"
 msgstr ""
 
-#: src/class-settings.php:691
+#: src/class-settings.php:719
 msgid "Conformitico credit"
 msgstr ""
 
-#: src/class-settings.php:706
+#: src/class-settings.php:734
 msgid "Roles allowed to see requests"
 msgstr ""
 
-#: src/class-settings.php:714
+#: src/class-settings.php:742
 msgid "Linking the withdrawal page"
 msgstr ""
 
-#: src/class-settings.php:807
+#: src/class-settings.php:835
 msgid "Configure where notifications are sent and which page hosts the withdrawal form."
 msgstr ""
 
-#: src/class-settings.php:822
+#: src/class-settings.php:850
 msgid "<strong>Recommended.</strong> Receives a notification for each withdrawal request. Use commas for multiple addresses. Defaults to the site admin email."
 msgstr ""
 
-#: src/class-settings.php:836
+#: src/class-settings.php:864
 msgid "— Select a page —"
 msgstr ""
 
-#: src/class-settings.php:857
+#: src/class-settings.php:885
 msgid "<strong>Mandatory.</strong> Page hosting the withdrawal form via the <code>[r54b_form]</code> shortcode. Created automatically on activation."
 msgstr ""
 
-#: src/class-settings.php:870
+#: src/class-settings.php:898
 msgid "Order statuses that trigger the withdrawal button and email notice, in both the \"My Account\" page and transactional emails. Unchecking every status disables the prompt without disabling the plugin."
 msgstr ""
 
-#: src/class-settings.php:927
+#: src/class-settings.php:955
 msgid "WooCommerce is not active, so there are no order statuses to choose from."
 msgstr ""
 
-#: src/class-settings.php:935
+#: src/class-settings.php:963
 msgid "Order statuses eligible for withdrawal"
 msgstr ""
 
-#: src/class-settings.php:951
+#: src/class-settings.php:979
 msgid "<strong>Recommended.</strong> Defaults to Processing and Completed. Plugins that register additional statuses (e.g. shipping plugins) appear here automatically."
 msgstr ""
 
-#: src/class-settings.php:959
+#: src/class-settings.php:987
 msgid "Directive 2011/83/EU sets a 14-day withdrawal period. Since it legally runs from delivery (which the shop cannot detect automatically), late-looking requests are flagged for manual review instead of blocked. These settings tune that calculation."
 msgstr ""
 
-#: src/class-settings.php:995
+#: src/class-settings.php:1023
 msgid "Order date (when the customer placed the order)"
 msgstr ""
 
-#: src/class-settings.php:996
+#: src/class-settings.php:1024
 msgid "Completion date (when the WooCommerce order was marked as completed)"
 msgstr ""
 
-#: src/class-settings.php:1010
+#: src/class-settings.php:1038
 msgid "<strong>Recommended.</strong> Date used to compute the advisory deadline flag. Falls back to the order date if the order is not yet completed."
 msgstr ""
 
-#: src/class-settings.php:1023
+#: src/class-settings.php:1051
 msgid "days"
 msgstr ""
 
-#: src/class-settings.php:1026
+#: src/class-settings.php:1054
 msgid "<strong>Optional.</strong> Extra days added to the 14-day minimum when computing the deadline flag, useful if you offer a longer return window."
 msgstr ""
 
-#: src/class-settings.php:1037
+#: src/class-settings.php:1065
 msgid "Advisory — never block, only flag late requests for manual review"
 msgstr ""
 
-#: src/class-settings.php:1038
+#: src/class-settings.php:1066
 msgid "Strict — hide the button and reject requests past the deadline plus grace days"
 msgstr ""
 
-#: src/class-settings.php:1052
+#: src/class-settings.php:1080
 msgid "<strong>Recommended: Advisory.</strong> Since the legal period runs from delivery, strict mode risks turning away consumers still within their real window. Use it only if the order or completion date reliably tracks delivery."
 msgstr ""
 
-#: src/class-settings.php:1072
+#: src/class-settings.php:1100
 msgid "Article 16 of Directive 2011/83/EU exempts categories such as custom-made goods, perishables, opened sealed digital content and hygiene-sealed items. Orders containing excluded items are flagged for manual review, not auto-rejected, since a partial withdrawal on the rest of the order can still be valid."
 msgstr ""
 
-#: src/class-settings.php:1075
+#: src/class-settings.php:1103
 msgid "Each product (and category) has its own <strong>Withdrawal status</strong> dropdown, controlling both the Article 16 exclusion and the matching checkout consent in one place. Set it on a category to apply it to every product underneath, or override it per product."
 msgstr ""
 
-#: src/class-settings.php:1081
+#: src/class-settings.php:1109
 msgid "WooCommerce is not active, so there are no product categories or products to configure yet."
 msgstr ""
 
-#: src/class-settings.php:1091
+#: src/class-settings.php:1119
 msgid "Open product categories"
 msgstr ""
 
-#: src/class-settings.php:1095
+#: src/class-settings.php:1123
 msgid "Open products list"
 msgstr ""
 
-#: src/class-settings.php:1100
+#: src/class-settings.php:1128
 msgid "Edit a category or product, pick the right \"Withdrawal status\" and save. Categories from earlier plugin versions were migrated automatically."
 msgstr ""
 
-#: src/class-settings.php:1110
+#: src/class-settings.php:1138
 msgid "These checkboxes record, at checkout, the customer’s express consent needed to apply an Article 16 exception to the right of withdrawal. Here you only switch each checkbox on or off and choose its wording."
 msgstr ""
 
-#: src/class-settings.php:1123
+#: src/class-settings.php:1151
 msgid "Set the withdrawal status on your products"
 msgstr ""
 
-#: src/class-settings.php:1129
+#: src/class-settings.php:1157
 msgid "Your checkout shows these checkboxes to everyone."
 msgstr ""
 
-#: src/class-settings.php:1130
+#: src/class-settings.php:1158
 msgid "Your checkout page uses the WooCommerce Checkout block, and this version of WooCommerce cannot show or hide a field depending on the cart. An enabled checkbox therefore appears on every checkout, but it is only mandatory and recorded when the cart contains a product that requires it. Update WooCommerce to show each checkbox only when it is needed."
 msgstr ""
 
-#: src/class-settings.php:1135
+#: src/class-settings.php:1163
 msgid "How it works at checkout"
 msgstr ""
 
-#: src/class-settings.php:1136
+#: src/class-settings.php:1164
 msgid "The two checkboxes below are not shown to everyone: each one appears only when the cart contains a product (or a category) with the matching “Withdrawal status”."
 msgstr ""
 
-#: src/class-settings.php:1138
+#: src/class-settings.php:1166
 msgid "products with the status “Digital content”. Mandatory: without the tick the order cannot be placed."
 msgstr ""
 
-#: src/class-settings.php:1139
+#: src/class-settings.php:1167
 msgid "products with the status “Service started early”. Optional: it only records the customer’s request."
 msgstr ""
 
-#: src/class-settings.php:1141
+#: src/class-settings.php:1169
 msgid "Works with both the classic and the block checkout."
 msgstr ""
 
-#: src/class-settings.php:1177
-#: src/class-settings.php:1225
+#: src/class-settings.php:1205
+#: src/class-settings.php:1253
 msgid "WooCommerce is not active, so checkout consents cannot be injected."
 msgstr ""
 
-#: src/class-settings.php:1192
-#: src/class-settings.php:1240
+#: src/class-settings.php:1220
+#: src/class-settings.php:1268
 msgid "Enable globally"
 msgstr ""
 
-#: src/class-settings.php:1195
+#: src/class-settings.php:1223
 msgid "Turning this on is not enough: the checkbox only appears at checkout when the cart contains a product or category whose “Withdrawal status” is Digital content."
 msgstr ""
 
-#: src/class-settings.php:1200
+#: src/class-settings.php:1228
 msgid "<strong>This is the consent that lets you apply the Article 16(m) exception of Directive 2011/83/EU</strong> for digital content (courses, downloads, software, eBooks, memberships): the customer requests immediate access and accepts losing the 14-day right of withdrawal. Without it, the customer keeps that right even after accessing the content. <strong>Mandatory if you sell this kind of product</strong>; otherwise optional, consult a lawyer if unsure."
 msgstr ""
 
-#: src/class-settings.php:1205
+#: src/class-settings.php:1233
 msgid "Not sure? Have Conformitico review your texts."
 msgstr ""
 
-#: src/class-settings.php:1209
-#: src/class-settings.php:1254
+#: src/class-settings.php:1237
+#: src/class-settings.php:1282
 msgid "Checkbox text shown at checkout"
 msgstr ""
 
-#: src/class-settings.php:1213
-#: src/class-settings.php:1258
+#: src/class-settings.php:1241
+#: src/class-settings.php:1286
 msgid "Leave empty to fall back to the bundled default. Basic HTML allowed: links, strong, em."
 msgstr ""
 
-#: src/class-settings.php:1243
+#: src/class-settings.php:1271
 msgid "Turning this on is not enough: the checkbox only appears at checkout when the cart contains a product or category whose “Withdrawal status” is Service started early."
 msgstr ""
 
-#: src/class-settings.php:1248
+#: src/class-settings.php:1276
 msgid "<strong>Optional.</strong> For services that start within the 14-day withdrawal period (maintenance, consultancy, SaaS, subscriptions), under Article 14(4)(a) of Directive 2011/83/EU. If the customer accepts it and later withdraws early, you may charge a pro-rated amount for the work already done; if not accepted, an early withdrawal requires a full refund."
 msgstr ""
 
-#: src/class-settings.php:1269
+#: src/class-settings.php:1297
 msgid "Annex I.B of Directive 2011/83/EU defines a standard model withdrawal form. Providing it is a pre-contractual obligation under Art. 6(1)(h), which the online function from Directive 2023/2673 complements but does not replace. Enable it to show the model below the public form, with a printable view."
 msgstr ""
 
-#: src/class-settings.php:1282
+#: src/class-settings.php:1310
 msgid "Display the model form below the public withdrawal form"
 msgstr ""
 
-#: src/class-settings.php:1287
+#: src/class-settings.php:1315
 msgid "<strong>Recommended.</strong> Required under Art. 6(1)(h) of Directive 2011/83/EU. Generated automatically from the shop name, address and notification email."
 msgstr ""
 
-#: src/class-settings.php:1310
+#: src/class-settings.php:1338
 msgid "Acme Ltd., 123 Example Street, 28001 Madrid, Spain"
 msgstr ""
 
-#: src/class-settings.php:1315
+#: src/class-settings.php:1343
 msgid "<strong>Recommended.</strong> Address the consumer sends the withdrawal to, shown in the Annex I.B form. Leave empty to use your WooCommerce store address, or override it (e.g. a dedicated returns address)."
 msgstr ""
 
-#: src/class-settings.php:1317
+#: src/class-settings.php:1345
 msgid "<strong>Required for the model form.</strong> Address the consumer sends the withdrawal to, as required by Annex I.B of Directive 2011/83/EU. Without WooCommerce there is no store address to fall back on: enter it here, or the form shows a placeholder instead."
 msgstr ""
 
-#: src/class-settings.php:1331
+#: src/class-settings.php:1359
 msgid "+34 600 123 456"
 msgstr ""
 
-#: src/class-settings.php:1334
+#: src/class-settings.php:1362
 msgid "<strong>Optional.</strong> Annex I.B includes a phone line in the trader address block: leave empty if you only want email contact."
 msgstr ""
 
-#: src/class-settings.php:1353
+#: src/class-settings.php:1381
 msgid "<strong>Optional.</strong> Contact email shown in the Annex I.B model form. Leave empty to use the first notification address above, falling back to the site admin email."
 msgstr ""
 
-#: src/class-settings.php:1361
+#: src/class-settings.php:1389
 msgid "Shows a visible warning on the product page when it is flagged as excluded from the right of withdrawal (directly or via category). Not legally required, but reinforces informed consent and reduces post-purchase complaints."
 msgstr ""
 
-#: src/class-settings.php:1370
-#: src/class-settings.php:1484
+#: src/class-settings.php:1398
+#: src/class-settings.php:1512
 msgid "WooCommerce is not active, so there are no product pages where the notice could be rendered."
 msgstr ""
 
-#: src/class-settings.php:1379
+#: src/class-settings.php:1407
 msgid "Show the notice on excluded product pages"
 msgstr ""
 
-#: src/class-settings.php:1384
+#: src/class-settings.php:1412
 msgid "<strong>Recommended.</strong> Shown between price and add-to-cart on the product page when it is marked as excluded, reinforcing informed consent before purchase."
 msgstr ""
 
-#: src/class-settings.php:1402
+#: src/class-settings.php:1430
 msgid "Include a public verification link in the acknowledgement email and PDF receipt"
 msgstr ""
 
-#: src/class-settings.php:1407
+#: src/class-settings.php:1435
 msgid "<strong>Recommended.</strong> Anyone with the link can confirm online that a receipt matches the stored, untampered record (no login required). The link is signed; it reveals only the request reference, order, submission time and hash."
 msgstr ""
 
-#: src/class-settings.php:1425
+#: src/class-settings.php:1453
 msgid "Attach a PDF copy of the receipt to the acknowledgement email"
 msgstr ""
 
-#: src/class-settings.php:1430
+#: src/class-settings.php:1458
 msgid "<strong>Recommended.</strong> Gives the customer a self-contained durable-medium record of the request, including its SHA-256 verification hash. If the PDF cannot be generated, the email is still sent without it."
 msgstr ""
 
-#: src/class-settings.php:1448
+#: src/class-settings.php:1476
 msgid "Colour of the buttons and links in the public form. Leave empty to follow your theme. Pick a colour that stays readable with white text on top."
 msgstr ""
 
-#: src/class-settings.php:1463
+#: src/class-settings.php:1491
 msgid "Show a small “Withdrawal form by Conformitico” credit under the public form"
 msgstr ""
 
-#: src/class-settings.php:1466
+#: src/class-settings.php:1494
 msgid "Off by default. Optional and never required for the form to work. Turn it on to display a discreet credit link to Conformitico on the front-end form."
 msgstr ""
 
-#: src/class-settings.php:1506
+#: src/class-settings.php:1534
 msgid "Title"
 msgstr ""
 
-#: src/class-settings.php:1511
+#: src/class-settings.php:1539
 msgid "Body"
 msgstr ""
 
-#: src/class-settings.php:1518
+#: src/class-settings.php:1546
 msgid "<strong>Optional.</strong> Leave empty to use the bundled default. The body supports basic HTML and the <code>{withdrawal_page_link}</code> placeholder, which links to the configured withdrawal page."
 msgstr ""
 
-#: src/class-settings.php:1562
+#: src/class-settings.php:1598
 msgid "Article 11a of Directive 2023/2673 requires the withdrawal function to stay clearly identifiable and accessible throughout the withdrawal period, typically a permanent footer link next to the privacy policy and terms of service. The plugin never injects it automatically: pick whichever route below fits your theme."
 msgstr ""
 
-#: src/class-settings.php:1566
+#: src/class-settings.php:1602
 msgid "Classic themes (Appearance → Menus)"
 msgstr ""
 
-#: src/class-settings.php:1567
+#: src/class-settings.php:1603
 msgid "Open your footer menu, add the \"Right of withdrawal\" page from the left column, and save."
 msgstr ""
 
-#: src/class-settings.php:1570
+#: src/class-settings.php:1606
 msgid "Block themes (Appearance → Editor)"
 msgstr ""
 
-#: src/class-settings.php:1571
+#: src/class-settings.php:1607
 msgid "Open the Editor, edit the Footer template part, insert a Navigation or Page List block linked to the \"Right of withdrawal\" page, and save."
 msgstr ""
 
-#: src/class-settings.php:1574
+#: src/class-settings.php:1610
 msgid "Shortcode"
 msgstr ""
 
-#: src/class-settings.php:1575
+#: src/class-settings.php:1611
 msgid "Use this shortcode anywhere shortcodes are accepted (widgets, classic pages, the \"Shortcode\" block in block themes):"
 msgstr ""
 
-#: src/class-settings.php:1577
+#: src/class-settings.php:1613
 msgid "Optional attributes:"
 msgstr ""
 
-#: src/class-settings.php:1589
+#: src/class-settings.php:1625
 msgid "Customise who the plugin emails come from and the wording of the status-change messages your customers receive. Leave a field empty to keep the current default."
 msgstr ""
 
-#: src/class-settings.php:1605
+#: src/class-settings.php:1641
 msgid "<strong>Optional.</strong> Sender name for the plugin’s emails (acknowledgement, admin notification, status updates). Leave empty to use the site default."
 msgstr ""
 
-#: src/class-settings.php:1620
+#: src/class-settings.php:1656
 msgid "<strong>Optional.</strong> Sender address for the plugin’s emails, using your own domain improves deliverability. Leave empty for the WordPress default."
 msgstr ""
 
-#: src/class-settings.php:1654
+#: src/class-settings.php:1690
 msgid "Leave empty to fall back to the bundled default. The order number and a sober sign-off are always appended automatically, as is any per-request comment you add when changing the status."
 msgstr ""
 
-#: src/class-settings.php:1686
+#: src/class-settings.php:1722
 msgid "Fine-tune the public withdrawal form. The fixed legal note shown below the intro cannot be edited because it must stay identical across the form, the confirmation screen and the acknowledgement email."
 msgstr ""
 
-#: src/class-settings.php:1705
+#: src/class-settings.php:1741
 msgid "Show the intro paragraph above the form"
 msgstr ""
 
-#: src/class-settings.php:1712
+#: src/class-settings.php:1748
 msgid "Untick the box to hide the intro entirely. Leave the text empty to use the bundled default. Plain text only; the fixed legal note is always shown below it."
 msgstr ""
 
-#: src/class-settings.php:1734
+#: src/class-settings.php:1770
 msgid "Require a “bought as a consumer” self-declaration on the form"
 msgstr ""
 
-#: src/class-settings.php:1739
+#: src/class-settings.php:1775
 msgid "<strong>Optional, off by default.</strong> The right of withdrawal protects consumers, not B2B buyers. When enabled, the form requires a checkbox declaring the purchase was made as a consumer (a good-faith declaration, not a legal guarantee)."
 msgstr ""
 
-#: src/class-settings.php:1745
+#: src/class-settings.php:1781
 msgid "Declaration text shown on the form"
 msgstr ""
 
-#: src/class-settings.php:1749
+#: src/class-settings.php:1785
 msgid "Leave empty to use the bundled default. Plain text only."
 msgstr ""
 
-#: src/class-settings.php:1760
+#: src/class-settings.php:1796
 msgid "Choose which user roles, besides the administrator, can view and manage withdrawal requests. Because each request stores personal data (name, email, IP), access is scoped to the roles you select here instead of every editor on the site."
 msgstr ""
 
-#: src/class-settings.php:1772
+#: src/class-settings.php:1808
 msgid "Roles allowed to manage withdrawal requests"
 msgstr ""
 
-#: src/class-settings.php:1776
+#: src/class-settings.php:1812
 msgid "Administrator (always allowed)"
 msgstr ""
 
-#: src/class-settings.php:1797
+#: src/class-settings.php:1833
 msgid "<strong>Privacy hardening.</strong> The administrator always has access. Tick a role to let it view and manage requests; unticking it revokes access immediately. New sites start with the administrator only."
 msgstr ""
 
-#: src/class-settings.php:1812
+#: src/class-settings.php:1848
 msgid "Legal note"
 msgstr ""
 
-#: src/class-settings.php:1815
+#: src/class-settings.php:1851
 msgid "This plugin provides technical tools to help comply with the EU right of withdrawal (Directive 2011/83/EU, as amended by Directive 2023/2673). It does not guarantee legal compliance: the correct setup depends on your business model, catalogue and jurisdiction. Consult a lawyer for your specific case."
 msgstr ""
 
-#: src/class-settings.php:1816
+#: src/class-settings.php:1852
 msgid "Conformitico, the plugin’s lawyers, can review and tailor your withdrawal texts and draft your Terms & Conditions."
 msgstr ""
 
-#: src/class-settings.php:1846
+#: src/class-settings.php:1882
 msgid "Getting started"
 msgstr ""
 
-#: src/class-settings.php:1850
+#: src/class-settings.php:1886
 msgid "Orders & timing"
 msgstr ""
 
-#: src/class-settings.php:1862
+#: src/class-settings.php:1898
 msgid "Withdrawal page & form"
 msgstr ""
 
-#: src/class-settings.php:1892
+#: src/class-settings.php:1928
 msgid "Settings sections"
 msgstr ""
 
-#: src/class-settings.php:1960
+#: src/class-settings.php:1996
 msgid "Withdrawal form public URL:"
 msgstr ""
 
-#: src/class-settings.php:1972
+#: src/class-settings.php:2008
 msgid "Save changes"
 msgstr ""
 
-#: src/class-settings.php:1978
+#: src/class-settings.php:2014
 msgid "How to use this plugin"
 msgstr ""
 
-#: src/class-settings.php:1980
+#: src/class-settings.php:2016
 msgid "You can place the withdrawal form anywhere on your site using the following shortcode:"
 msgstr ""
 
 #. translators: %s: WooCommerce My Account withdrawal endpoint URL.
-#: src/class-settings.php:1989
+#: src/class-settings.php:2025
 #, php-format
 msgid "WooCommerce customers can also access the form from their account at: %s"
 msgstr ""
 
-#: src/class-settings.php:1998
+#: src/class-settings.php:2034
 msgid "Link the withdrawal page from your footer, next to your privacy policy and terms of service, so customers can find it within a couple of clicks from any page."
 msgstr ""
 
-#: src/class-settings.php:2007
+#: src/class-settings.php:2043
 msgid "About the EU withdrawal function"
 msgstr ""
 
-#: src/class-settings.php:2011
+#: src/class-settings.php:2047
 msgid "This plugin implements the digital withdrawal function required by <a href=\"https://eur-lex.europa.eu/eli/dir/2023/2673/oj\" target=\"_blank\" rel=\"noopener\">EU Directive 2023/2673</a>, applicable to all EU online retailers from June 19, 2026."
 msgstr ""
 
@@ -2492,15 +2508,41 @@ msgstr ""
 msgid "I expressly request that the service starts within the 14-day withdrawal period. I understand that if I withdraw before the period ends, I will have to pay the amount proportionate to the service already provided up to the date of my withdrawal request, under Article 14(4)(a) of Directive 2011/83/EU (art. 57(3) Legislative Decree 206/2005, Italy)."
 msgstr ""
 
-#: src/woocommerce/class-emailnotice.php:96
+#. translators: %s: date and time the consent was given.
+#: src/woocommerce/class-consentemail.php:149
+#, php-format
+msgid "Given on: %s"
+msgstr ""
+
+#: src/woocommerce/class-consentemail.php:192
+msgid "Your consent to the immediate supply of digital content"
+msgstr ""
+
+#: src/woocommerce/class-consentemail.php:193
+msgid "At checkout you gave the following express consent:"
+msgstr ""
+
+#: src/woocommerce/class-consentemail.php:196
+msgid "Your request for the service to start during the withdrawal period"
+msgstr ""
+
+#: src/woocommerce/class-consentemail.php:197
+msgid "At checkout you made the following express request:"
+msgstr ""
+
+#: src/woocommerce/class-emailnotice.php:113
+msgid "Your right of withdrawal for the digital content ends as soon as you start accessing, viewing or downloading it, as confirmed above. Until then you can withdraw without giving any reason."
+msgstr ""
+
+#: src/woocommerce/class-emailnotice.php:115
 msgid "You have 14 days from receipt to withdraw without giving a reason. Use our online withdrawal function:"
 msgstr ""
 
-#: src/woocommerce/class-emailnotice.php:103
+#: src/woocommerce/class-emailnotice.php:117
 msgid "You have 14 days from receipt to exercise your withdrawal right without giving any reason."
 msgstr ""
 
-#: src/woocommerce/class-emailnotice.php:106
+#: src/woocommerce/class-emailnotice.php:136
 msgid "Withdraw from contract here"
 msgstr ""
 

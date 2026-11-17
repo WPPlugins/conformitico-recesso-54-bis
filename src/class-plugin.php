@@ -41,6 +41,7 @@ class Plugin {
 		WooCommerce\Integration::register();
 		WooCommerce\CheckoutConsent::register();
 		WooCommerce\BlockCheckoutConsent::register();
+		WooCommerce\ConsentEmail::register();
 		WooCommerce\EmailNotice::register();
 		WooCommerce\Refunds::register();
 
