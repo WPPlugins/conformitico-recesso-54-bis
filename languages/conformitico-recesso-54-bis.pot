@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Conformitico Recesso 54-bis for WooCommerce 1.3.1\n"
+"Project-Id-Version: Conformitico Recesso 54-bis for WooCommerce 1.3.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/conformitico-recesso-54-bis\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-18T19:07:21+00:00\n"
+"POT-Creation-Date: 2026-12-18T21:17:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: conformitico-recesso-54-bis\n"
@@ -196,12 +196,12 @@ msgid "Export to CSV"
 msgstr ""
 
 #: src/admin/class-bulkactions.php:186
-#: src/woocommerce/class-integration.php:519
+#: src/woocommerce/class-integration.php:591
 msgid "accepted"
 msgstr ""
 
 #: src/admin/class-bulkactions.php:187
-#: src/woocommerce/class-integration.php:521
+#: src/woocommerce/class-integration.php:593
 msgid "completed"
 msgstr ""
 
@@ -280,8 +280,8 @@ msgstr ""
 #: src/admin/class-dashboard.php:80
 #: src/admin/class-export.php:45
 #: src/admin/class-metaboxes.php:449
-#: src/woocommerce/class-integration.php:777
-#: src/woocommerce/class-integration.php:1075
+#: src/woocommerce/class-integration.php:858
+#: src/woocommerce/class-integration.php:1156
 msgid "Pending"
 msgstr ""
 
@@ -290,8 +290,8 @@ msgstr ""
 #: src/admin/class-export.php:46
 #: src/admin/class-metaboxes.php:349
 #: src/admin/class-metaboxes.php:450
-#: src/woocommerce/class-integration.php:778
-#: src/woocommerce/class-integration.php:1076
+#: src/woocommerce/class-integration.php:859
+#: src/woocommerce/class-integration.php:1157
 msgid "Accepted"
 msgstr ""
 
@@ -299,8 +299,8 @@ msgstr ""
 #: src/admin/class-dashboard.php:82
 #: src/admin/class-export.php:47
 #: src/admin/class-metaboxes.php:451
-#: src/woocommerce/class-integration.php:779
-#: src/woocommerce/class-integration.php:1077
+#: src/woocommerce/class-integration.php:860
+#: src/woocommerce/class-integration.php:1158
 msgid "Rejected"
 msgstr ""
 
@@ -308,8 +308,8 @@ msgstr ""
 #: src/admin/class-dashboard.php:83
 #: src/admin/class-export.php:48
 #: src/admin/class-metaboxes.php:452
-#: src/woocommerce/class-integration.php:780
-#: src/woocommerce/class-integration.php:1078
+#: src/woocommerce/class-integration.php:861
+#: src/woocommerce/class-integration.php:1159
 msgid "Completed"
 msgstr ""
 
@@ -457,8 +457,8 @@ msgstr ""
 #: src/admin/class-export.php:81
 #: src/admin/class-metaboxes.php:78
 #: src/class-emails.php:132
-#: src/class-form.php:344
-#: src/class-form.php:546
+#: src/class-form.php:346
+#: src/class-form.php:557
 #: src/class-privacy.php:129
 msgid "Order date"
 msgstr ""
@@ -531,8 +531,8 @@ msgid "Customer name"
 msgstr ""
 
 #: src/admin/class-metaboxes.php:74
-#: src/class-form.php:337
-#: src/class-form.php:541
+#: src/class-form.php:339
+#: src/class-form.php:552
 msgid "Order number"
 msgstr ""
 
@@ -1203,8 +1203,8 @@ msgid "Content of your declaration:"
 msgstr ""
 
 #: src/class-emails.php:138
-#: src/class-form.php:357
-#: src/class-form.php:556
+#: src/class-form.php:368
+#: src/class-form.php:567
 msgid "Affected products / additional information"
 msgstr ""
 
@@ -1421,163 +1421,163 @@ msgstr ""
 msgid "This field is required."
 msgstr ""
 
-#: src/class-form.php:197
+#: src/class-form.php:199
 msgid "Withdrawal request received"
 msgstr ""
 
-#: src/class-form.php:198
+#: src/class-form.php:200
 msgid "We have received your withdrawal request and sent a confirmation email. Your request will be reviewed against the legal deadlines and conditions before it is accepted."
 msgstr ""
 
-#: src/class-form.php:200
+#: src/class-form.php:202
 msgid "Check your inbox: the confirmation email is your proof that we received the request. Keep it."
 msgstr ""
 
-#: src/class-form.php:201
+#: src/class-form.php:203
 msgid "We review the request against the legal deadlines and conditions."
 msgstr ""
 
-#: src/class-form.php:202
+#: src/class-form.php:204
 msgid "We will email you the outcome. If the withdrawal is accepted, the refund follows the legal terms."
 msgstr ""
 
-#: src/class-form.php:205
+#: src/class-form.php:207
 msgid "Back to the home page"
 msgstr ""
 
-#: src/class-form.php:207
+#: src/class-form.php:209
 msgid "My account"
 msgstr ""
 
-#: src/class-form.php:319
+#: src/class-form.php:321
 msgid "Leave this field empty"
 msgstr ""
 
-#: src/class-form.php:324
-#: src/class-form.php:537
+#: src/class-form.php:326
+#: src/class-form.php:548
 msgid "Full name"
 msgstr ""
 
-#: src/class-form.php:330
+#: src/class-form.php:332
 msgid "Email used in the order"
 msgstr ""
 
-#: src/class-form.php:332
+#: src/class-form.php:334
 msgid "The withdrawal acknowledgement will be sent to this address."
 msgstr ""
 
-#: src/class-form.php:339
+#: src/class-form.php:341
 msgid "You can find it in the confirmation email we sent you."
 msgstr ""
 
-#: src/class-form.php:349
-#: src/class-form.php:551
+#: src/class-form.php:360
+#: src/class-form.php:562
 msgid "Scope of the withdrawal"
 msgstr ""
 
-#: src/class-form.php:351
-#: src/class-form.php:519
+#: src/class-form.php:362
+#: src/class-form.php:530
 msgid "Full order"
 msgstr ""
 
-#: src/class-form.php:352
-#: src/class-form.php:518
+#: src/class-form.php:363
+#: src/class-form.php:529
 msgid "Specific products only"
 msgstr ""
 
-#: src/class-form.php:359
+#: src/class-form.php:370
 msgid "If you have selected partial withdrawal, list the products affected here."
 msgstr ""
 
 #. translators: %s: privacy policy URL.
-#: src/class-form.php:410
+#: src/class-form.php:421
 #, php-format
 msgid "I have read and accept the <a href=\"%s\" target=\"_blank\" rel=\"noopener nofollow\">privacy policy</a>."
 msgstr ""
 
-#: src/class-form.php:422
+#: src/class-form.php:433
 msgid "I confirm that the information provided is correct."
 msgstr ""
 
-#: src/class-form.php:446
+#: src/class-form.php:457
 msgid "Continue"
 msgstr ""
 
-#: src/class-form.php:484
+#: src/class-form.php:495
 msgid "Withdrawal form by Conformitico"
 msgstr ""
 
-#: src/class-form.php:524
+#: src/class-form.php:535
 msgid "Review and confirm your withdrawal"
 msgstr ""
 
-#: src/class-form.php:527
+#: src/class-form.php:538
 msgid "Please review the details below. Your withdrawal will only be submitted when you press the “Confirm withdrawal” button."
 msgstr ""
 
-#: src/class-form.php:564
+#: src/class-form.php:575
 msgid "You will receive the acknowledgement of receipt at this address:"
 msgstr ""
 
-#: src/class-form.php:577
+#: src/class-form.php:588
 msgid "Edit data"
 msgstr ""
 
-#: src/class-form.php:578
+#: src/class-form.php:589
 msgid "Confirm withdrawal"
 msgstr ""
 
-#: src/class-form.php:614
+#: src/class-form.php:625
 msgid "Select the products you are withdrawing from"
 msgstr ""
 
-#: src/class-form.php:615
+#: src/class-form.php:626
 msgid "Tick each product and adjust the quantity if you are not returning all of it."
 msgstr ""
 
-#: src/class-form.php:625
+#: src/class-form.php:636
 msgid "Quantity"
 msgstr ""
 
 #. translators: %d: quantity ordered.
-#: src/class-form.php:631
+#: src/class-form.php:642
 #, php-format
 msgid "of %d"
 msgstr ""
 
-#: src/class-form.php:653
+#: src/class-form.php:664
 msgid "Security check failed. Please refresh the page and try again."
 msgstr ""
 
-#: src/class-form.php:654
+#: src/class-form.php:665
 msgid "Your request looks like spam and was rejected."
 msgstr ""
 
-#: src/class-form.php:655
+#: src/class-form.php:666
 msgid "Please complete the fields highlighted below."
 msgstr ""
 
-#: src/class-form.php:656
+#: src/class-form.php:667
 msgid "The email address is not valid."
 msgstr ""
 
-#: src/class-form.php:657
+#: src/class-form.php:668
 msgid "We could not match this email with the order number provided."
 msgstr ""
 
-#: src/class-form.php:658
+#: src/class-form.php:669
 msgid "This order is not eligible for withdrawal because of its current order status. If you believe this is a mistake, please contact us."
 msgstr ""
 
-#: src/class-form.php:659
+#: src/class-form.php:670
 msgid "The withdrawal period for this order has passed. If you believe this is a mistake, please contact us."
 msgstr ""
 
-#: src/class-form.php:660
+#: src/class-form.php:671
 msgid "Your confirmation link has expired or was already used. Please fill in the form again."
 msgstr ""
 
-#: src/class-form.php:661
+#: src/class-form.php:672
 msgid "An error occurred. Please try again later."
 msgstr ""
 
@@ -1641,7 +1641,7 @@ msgstr ""
 #: src/class-shortcodes.php:82
 #: src/woocommerce/class-emailnotice.php:125
 #: src/woocommerce/class-emailnotice.php:132
-#: src/woocommerce/class-integration.php:583
+#: src/woocommerce/class-integration.php:655
 msgid "Right of withdrawal"
 msgstr ""
 
@@ -2475,7 +2475,7 @@ msgid "This plugin implements the digital withdrawal function required by <a hre
 msgstr ""
 
 #. translators: 1: order number, 2: customer name.
-#: src/class-submissionhandler.php:291
+#: src/class-submissionhandler.php:300
 #, php-format
 msgid "Order %1$s — %2$s"
 msgstr ""
@@ -2546,78 +2546,78 @@ msgstr ""
 msgid "Withdraw from contract here"
 msgstr ""
 
-#: src/woocommerce/class-integration.php:481
+#: src/woocommerce/class-integration.php:553
 msgid "partial"
 msgstr ""
 
-#: src/woocommerce/class-integration.php:482
+#: src/woocommerce/class-integration.php:554
 msgid "full"
 msgstr ""
 
 #. translators: 1: scope label, 2: details, 3: log ID.
-#: src/woocommerce/class-integration.php:486
+#: src/woocommerce/class-integration.php:558
 #, php-format
 msgid "EU withdrawal request received (%1$s). Details: %2$s. Log ID: #%3$d"
 msgstr ""
 
-#: src/woocommerce/class-integration.php:518
+#: src/woocommerce/class-integration.php:590
 msgid "pending"
 msgstr ""
 
-#: src/woocommerce/class-integration.php:520
+#: src/woocommerce/class-integration.php:592
 msgid "rejected"
 msgstr ""
 
 #. translators: 1: status label, 2: log ID.
-#: src/woocommerce/class-integration.php:528
+#: src/woocommerce/class-integration.php:600
 #, php-format
 msgid "EU withdrawal request %1$s. Log ID: #%2$d"
 msgstr ""
 
 #. translators: %s: admin comment.
-#: src/woocommerce/class-integration.php:536
+#: src/woocommerce/class-integration.php:608
 #, php-format
 msgid "Comment: %s"
 msgstr ""
 
 #. translators: %s: withdrawal request status label.
-#: src/woocommerce/class-integration.php:702
+#: src/woocommerce/class-integration.php:783
 #, php-format
 msgid "Withdrawal: %s"
 msgstr ""
 
-#: src/woocommerce/class-integration.php:713
-#: src/woocommerce/class-integration.php:795
+#: src/woocommerce/class-integration.php:794
+#: src/woocommerce/class-integration.php:876
 msgid "Contest the rejection"
 msgstr ""
 
-#: src/woocommerce/class-integration.php:723
 #: src/woocommerce/class-integration.php:804
+#: src/woocommerce/class-integration.php:885
 msgid "Withdraw from contract"
 msgstr ""
 
-#: src/woocommerce/class-integration.php:787
+#: src/woocommerce/class-integration.php:868
 msgid "Withdrawal request status:"
 msgstr ""
 
 #. translators: %d: number of days left to withdraw.
-#: src/woocommerce/class-integration.php:828
+#: src/woocommerce/class-integration.php:909
 #, php-format
 msgid "%d day left to withdraw."
 msgid_plural "%d days left to withdraw."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/woocommerce/class-integration.php:832
+#: src/woocommerce/class-integration.php:913
 msgid "The standard 14-day window may have elapsed; depending on the delivery date your right may still apply."
 msgstr ""
 
-#: src/woocommerce/class-integration.php:1013
-#: src/woocommerce/class-integration.php:1019
+#: src/woocommerce/class-integration.php:1094
+#: src/woocommerce/class-integration.php:1100
 msgid "Withdrawal"
 msgstr ""
 
-#: src/woocommerce/class-integration.php:1068
+#: src/woocommerce/class-integration.php:1149
 msgid "No withdrawal request"
 msgstr ""
 

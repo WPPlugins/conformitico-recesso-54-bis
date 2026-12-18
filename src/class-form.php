@@ -133,6 +133,8 @@ class Form {
 	 *                      email, order, date) read-only. Only set by the My
 	 *                      Account button, where the values come from an order the
 	 *                      logged-in customer owns, so they match what we validate.
+	 *                      The locked date is shown but not posted: the review step
+	 *                      takes it from the order.
 	 */
 	public static function render_form( $atts = array() ) {
 
@@ -342,7 +344,16 @@ class Form {
 
 				<div class="r54b-field">
 					<label for="r54b_date"><?php esc_html_e( 'Order date', 'conformitico-recesso-54-bis' ); ?></label>
-					<input type="date" id="r54b_date" name="r54b_date" value="<?php echo esc_attr( $prefill['date'] ); ?>" max="<?php echo esc_attr( gmdate( 'Y-m-d' ) ); ?>" <?php echo esc_attr( $lock_attr ); ?>>
+					<?php if ( $lock ) : ?>
+						<?php
+						// The locked date is the order's own: shown, never posted. The review
+						// step takes it from the order and marks it as such, so it cannot
+						// outlive a change of order number after an error or "Edit data".
+						?>
+						<input type="date" id="r54b_date" value="<?php echo esc_attr( $prefill['date'] ); ?>" readonly>
+					<?php else : ?>
+						<input type="date" id="r54b_date" name="r54b_date" value="<?php echo esc_attr( $prefill['date'] ); ?>" max="<?php echo esc_attr( gmdate( 'Y-m-d' ) ); ?>">
+					<?php endif; ?>
 				</div>
 
 				<div class="r54b-field">

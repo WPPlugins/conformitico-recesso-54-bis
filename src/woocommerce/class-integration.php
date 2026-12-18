@@ -152,7 +152,9 @@ class Integration {
 		if ( ! $order && ctype_digit( $order_ref ) ) {
 			$candidate = wc_get_order( absint( $order_ref ) );
 
-			if ( $candidate ) {
+			// A refund shares the order ID space but is not an order: it has no
+			// number, billing email or customer to check against.
+			if ( $candidate && $candidate instanceof \WC_Order ) {
 				$displayed = method_exists( $candidate, 'get_order_number' )
 					? (string) $candidate->get_order_number()
 					: (string) $candidate->get_id();
@@ -189,12 +191,44 @@ class Integration {
 	}
 
 	/**
+	 * Whether the order belongs to the logged-in customer.
+	 *
+	 * @param \WC_Order|false|null $order WooCommerce order.
+	 * @param string|null          $email When given, it must also be the account's
+	 *                                    email (case-insensitive).
+	 * @return bool False for guests and for orders with no customer account.
+	 */
+	public static function current_user_owns_order( $order, $email = null ) {
+
+		if ( ! $order || ! method_exists( $order, 'get_customer_id' ) ) {
+			return false;
+		}
+
+		$customer_id = (int) $order->get_customer_id();
+
+		if ( $customer_id <= 0 || get_current_user_id() !== $customer_id ) {
+			return false;
+		}
+
+		if ( null === $email ) {
+			return true;
+		}
+
+		$user = wp_get_current_user();
+
+		return $user && '' !== (string) $user->user_email
+			&& strtolower( trim( $user->user_email ) ) === strtolower( trim( (string) $email ) );
+	}
+
+	/**
 	 * Validate that a given order/email pair belongs to a real WC order
 	 * and that the 14-day withdrawal window is still open.
 	 *
 	 * If WooCommerce is not active, the function returns valid by default
 	 * because we cannot check anything against an order database. When WC is
-	 * active, the order must exist and the email must match its billing email;
+	 * active, the order must exist and the email must match its billing email
+	 * (an order with no billing email is accepted only from the logged-in
+	 * customer it belongs to, see `r54b_allow_order_without_email`);
 	 * sites that genuinely accept non-WC purchases can opt back into the
 	 * lenient behaviour through the `r54b_allow_unverified_order` filter.
 	 *
@@ -245,6 +279,44 @@ class Integration {
 				'error'    => 'order',
 				'order_id' => 0,
 			);
+		}
+
+		// An order with no billing email (created by hand in the admin, for example)
+		// has nothing to match the email against, so the order number alone would
+		// open it to anyone. Only the logged-in customer the order belongs to may
+		// use it, with their account's email; the same error as a mismatch keeps
+		// the order's existence private.
+		if ( empty( $order_email ) && ! self::current_user_owns_order( $order, $email ) ) {
+
+			/**
+			 * Allow a withdrawal request on an order that has no billing email.
+			 *
+			 * Without an email the order number is the only check, so anyone who
+			 * knows or guesses it can file a request and see the order's items on
+			 * the confirmation screen. Return true only if order numbers on the site
+			 * are not guessable or every request is verified by hand.
+			 *
+			 * @param bool      $allow     Default false.
+			 * @param \WC_Order $order     The resolved order.
+			 * @param string    $order_ref Raw order reference typed by the customer.
+			 * @param string    $email     Email typed by the customer.
+			 */
+			$allow = apply_filters( 'r54b_allow_order_without_email', false, $order, $order_ref, $email );
+
+			if ( ! $allow ) {
+
+				// Sites that accept unverified orders take this one as unverified
+				// too: accepted with no link to the order, so its items are not shown.
+				if ( apply_filters( 'r54b_allow_unverified_order', false, $order_ref, $email ) ) {
+					return $default;
+				}
+
+				return array(
+					'valid'    => false,
+					'error'    => 'order',
+					'order_id' => 0,
+				);
+			}
 		}
 
 		// The order status must be one of the configured eligible statuses — the
@@ -654,9 +726,18 @@ class Integration {
 
 		$date = self::get_order_date( $order );
 
+		// An order with no billing email (created in the admin) falls back to the
+		// account's email, so the locked field is never sent empty.
+		$email = method_exists( $order, 'get_billing_email' ) ? $order->get_billing_email() : '';
+
+		if ( '' === (string) $email ) {
+			$user  = wp_get_current_user();
+			$email = ( $user && ! empty( $user->user_email ) ) ? $user->user_email : '';
+		}
+
 		return array(
 			'order_id' => $order_ref,
-			'email'    => method_exists( $order, 'get_billing_email' ) ? $order->get_billing_email() : '',
+			'email'    => $email,
 			'name'     => $name,
 			'date'     => $date,
 			'lock'     => true,

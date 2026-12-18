@@ -1,3 +1,9 @@
+= 1.3.2 =
+* Security: for an order with no billing email (one created by hand in the admin, for example), the public withdrawal form accepted any email address, so anyone who knew the order number could file a request and see the order's items. Such an order is now accepted only from the logged-in customer it belongs to, with the account's email, which the My Account form fills in. On sites that use `r54b_allow_unverified_order` it is accepted as an unverified order, without its items and without the status and deadline checks. The new filter `r54b_allow_order_without_email` restores the previous behaviour.
+* Fixed: a refund ID typed as the order number was taken for an order.
+* Fixed: when the form was opened from the My Account withdrawal button, the order date filled in from the order could stay in the form after an error or "Edit data", even if the customer then entered another order number, so the request could carry the first order's date. That form now shows the order date without sending it: the date is always taken from the order entered. A typed date equal to the order's is treated the same way.
+* Tested with WordPress 7.2.
+
 = 1.3.1 =
 * Fixed: when the optional "Order date" field of the request form was left empty, the request, its PDF receipt and the acknowledgement email had no order date, even though the WooCommerce order has one. The date is now taken from the validated order and shown on the confirmation screen, before the request is registered and its hash computed. A date typed by the customer is kept. Requests registered before this version, with their receipts and hashes, are not changed.
 

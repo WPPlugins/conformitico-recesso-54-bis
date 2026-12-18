@@ -126,7 +126,8 @@ class SubmissionHandler {
 	 * even though the order it names carries the date. Taking it from the order
 	 * here, at the review step, shows it on the confirmation screen, and the
 	 * request is then registered (receipt, hash, email, PDF) with exactly what
-	 * the consumer confirmed. A date the consumer typed is kept as typed; without
+	 * the consumer confirmed. A date the consumer typed is kept as typed (one
+	 * equal to the order's date is treated as taken from the order); without
 	 * a matched order (WooCommerce inactive, or an unverified order let through
 	 * by the `r54b_allow_unverified_order` filter) the field stays empty.
 	 *
@@ -145,13 +146,21 @@ class SubmissionHandler {
 			$data['date'] = '';
 		}
 
-		if ( '' !== (string) $data['date'] || empty( $data['order_id'] ) || ! function_exists( 'wc_get_order' ) ) {
+		if ( empty( $data['order_id'] ) || ! function_exists( 'wc_get_order' ) ) {
 			return $data;
 		}
 
-		$data['date'] = \Conformitico\Recesso54bis\WooCommerce\Integration::get_order_date( wc_get_order( $data['order_id'] ) );
+		$order_date = \Conformitico\Recesso54bis\WooCommerce\Integration::get_order_date( wc_get_order( $data['order_id'] ) );
 
-		if ( '' !== $data['date'] ) {
+		if ( '' === $order_date ) {
+			return $data;
+		}
+
+		// An empty field takes the order's date. A typed date equal to it is the
+		// order's date too, and must not survive a change of order number after
+		// "Edit data" either. The locked My Account form does not post the date.
+		if ( '' === (string) $data['date'] || $order_date === (string) $data['date'] ) {
+			$data['date']            = $order_date;
 			$data['date_from_order'] = true;
 		}
 

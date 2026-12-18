@@ -2,9 +2,9 @@
 Contributors: conformitico
 Tags: withdrawal, consumer-rights, gdpr, woocommerce, compliance
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -152,7 +152,8 @@ Filters:
 * `r54b_email_ids` — WooCommerce email IDs where the withdrawal notice is injected (return an empty array to remove it).
 * `r54b_consent_email_ids` — WooCommerce email IDs that carry the confirmation of the accepted checkout consents.
 * `r54b_consent_email_enabled` — return `false` to remove the consent confirmation from customer emails (receives the order).
-* `r54b_allow_unverified_order` — return `true` to accept submissions whose order number cannot be matched to a real order.
+* `r54b_allow_unverified_order` — return `true` to accept submissions whose order number cannot be matched to a real order. It also accepts, as unverified, an order without a billing email entered by someone other than its owner.
+* `r54b_allow_order_without_email` — return `true` to accept an order that has no billing email from anyone who enters its number (by default only its logged-in owner can use it).
 * `r54b_pre_resolve_wc_order` — short-circuit the order resolver (return a `WC_Order`, `false`, or `null` to fall through).
 * `r54b_resolve_wc_order` — late filter receiving the resolved order and the raw reference, for auditing or last-chance overrides.
 * `r54b_validation_result` — the order/email validation result before the request proceeds; return `valid => false` with an `error` code to reject (e.g. a captcha integration).
@@ -192,6 +193,12 @@ Recesso 54-bis is built and maintained by **Conformitico**, a team of lawyers an
 This plugin builds on the foundations of "EU Withdrawal Compliance" by Fernando Tellado, released under the GPLv2 or later. Recesso 54-bis is an independent, restructured and Italian-specialised work, distributed under the same licence in the spirit of the GPL.
 
 == Changelog ==
+
+= 1.3.2 =
+* Security: for an order with no billing email (one created by hand in the admin, for example), the public withdrawal form accepted any email address, so anyone who knew the order number could file a request and see the order's items. Such an order is now accepted only from the logged-in customer it belongs to, with the account's email, which the My Account form fills in. On sites that use `r54b_allow_unverified_order` it is accepted as an unverified order, without its items and without the status and deadline checks. The new filter `r54b_allow_order_without_email` restores the previous behaviour.
+* Fixed: a refund ID typed as the order number was taken for an order.
+* Fixed: when the form was opened from the My Account withdrawal button, the order date filled in from the order could stay in the form after an error or "Edit data", even if the customer then entered another order number, so the request could carry the first order's date. That form now shows the order date without sending it: the date is always taken from the order entered. A typed date equal to the order's is treated the same way.
+* Tested with WordPress 7.2.
 
 = 1.3.1 =
 * Fixed: when the optional "Order date" field of the request form was left empty, the request, its PDF receipt and the acknowledgement email had no order date, even though the WooCommerce order has one. The date is now taken from the validated order and shown on the confirmation screen, before the request is registered and its hash computed. A date typed by the customer is kept. Requests registered before this version, with their receipts and hashes, are not changed.
@@ -240,6 +247,9 @@ This plugin builds on the foundations of "EU Withdrawal Compliance" by Fernando 
 * HPOS compatible; standalone with optional WooCommerce integration.
 
 == Upgrade Notice ==
+
+= 1.3.2 =
+An order without a billing email can no longer be withdrawn through the public form by anyone who knows its number. Tested with WordPress 7.2.
 
 = 1.3.1 =
 The withdrawal form fills an empty order date from the WooCommerce order. Existing requests, receipts and hashes are not changed.
