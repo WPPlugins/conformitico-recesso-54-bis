@@ -96,7 +96,7 @@ class Emails {
 	 * @param string $receipt_hash Optional SHA-256 receipt hash to include as proof.
 	 * @param string $submitted_at Optional GMT timestamp (Y-m-d H:i:s) of submission.
 	 * @param string $details      Optional free-text details of the declaration.
-	 * @param string $date         Optional order date as provided by the customer.
+	 * @param string $date         Optional order date as confirmed by the customer (typed, or taken from the order).
 	 * @param int    $post_id      Optional request CPT ID, enabling the verify link and the PDF attachment.
 	 * @return bool Whether the email was accepted for delivery.
 	 */

@@ -173,6 +173,22 @@ class Integration {
 	}
 
 	/**
+	 * The date an order was placed, as the withdrawal form's "Order date" field
+	 * holds it: Y-m-d in the site's timezone.
+	 *
+	 * @param \WC_Order|false|null $order WooCommerce order.
+	 * @return string Y-m-d, or an empty string when there is no order or date.
+	 */
+	public static function get_order_date( $order ) {
+
+		if ( ! $order || ! method_exists( $order, 'get_date_created' ) || ! $order->get_date_created() ) {
+			return '';
+		}
+
+		return $order->get_date_created()->date( 'Y-m-d' );
+	}
+
+	/**
 	 * Validate that a given order/email pair belongs to a real WC order
 	 * and that the 14-day withdrawal window is still open.
 	 *
@@ -636,9 +652,7 @@ class Integration {
 			? trim( $order->get_formatted_billing_full_name() )
 			: '';
 
-		$date = ( method_exists( $order, 'get_date_created' ) && $order->get_date_created() )
-			? $order->get_date_created()->date( 'Y-m-d' )
-			: '';
+		$date = self::get_order_date( $order );
 
 		return array(
 			'order_id' => $order_ref,

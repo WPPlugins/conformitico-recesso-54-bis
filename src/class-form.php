@@ -242,10 +242,8 @@ class Form {
 			$editing = get_transient( 'r54b_pending_' . $edit_token );
 
 			if ( is_array( $editing ) ) {
-				foreach ( array( 'name', 'email', 'order', 'date', 'scope', 'details' ) as $field ) {
-					if ( isset( $editing[ $field ] ) ) {
-						$prefill[ $field ] = $editing[ $field ];
-					}
+				foreach ( SubmissionHandler::form_values( $editing ) as $field => $value ) {
+					$prefill[ $field ] = $value;
 				}
 
 				$lock = false;

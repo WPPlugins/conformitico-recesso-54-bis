@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Conformitico Recesso 54-bis for WooCommerce
  * Description:       Complete right-of-withdrawal toolkit under Directive 2011/83/EU (Italian art. 54-bis, Legislative Decree 206/2005), as amended by Directive (EU) 2023/2673: withdrawal form, checkout consents, model withdrawal form (Annex I part B), Article 16 exclusions (Italian art. 59, Legislative Decree 206/2005), durable-medium confirmation. Use with or without WooCommerce.
- * Version:           1.3.0
+ * Version:           1.3.1
  * Requires at least: 6.0
  * Tested up to:      7.1
  * Requires PHP:      7.4
@@ -29,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Plugin constants.
-define( 'R54B_VERSION', '1.3.0' );
+define( 'R54B_VERSION', '1.3.1' );
 define( 'R54B_FILE', __FILE__ );
 define( 'R54B_DIR', plugin_dir_path( __FILE__ ) );
 define( 'R54B_URL', plugin_dir_url( __FILE__ ) );

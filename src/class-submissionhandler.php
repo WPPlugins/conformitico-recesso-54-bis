@@ -120,6 +120,73 @@ class SubmissionHandler {
 	}
 
 	/**
+	 * Fill an empty "Order date" from the validated WooCommerce order.
+	 *
+	 * The field is optional on the public form, so a consumer may leave it empty
+	 * even though the order it names carries the date. Taking it from the order
+	 * here, at the review step, shows it on the confirmation screen, and the
+	 * request is then registered (receipt, hash, email, PDF) with exactly what
+	 * the consumer confirmed. A date the consumer typed is kept as typed; without
+	 * a matched order (WooCommerce inactive, or an unverified order let through
+	 * by the `r54b_allow_unverified_order` filter) the field stays empty.
+	 *
+	 * A filled date is marked with 'date_from_order' (never stored or hashed):
+	 * when the form is shown again for editing, self::form_values() gives the
+	 * field back empty, so a corrected order number gets its own order's date.
+	 *
+	 * @param array $data Validated submission, with the resolved 'order_id'.
+	 * @return array The submission, with 'date' filled when it was empty.
+	 */
+	public static function fill_order_date( $data ) {
+
+		unset( $data['date_from_order'] );
+
+		if ( ! isset( $data['date'] ) ) {
+			$data['date'] = '';
+		}
+
+		if ( '' !== (string) $data['date'] || empty( $data['order_id'] ) || ! function_exists( 'wc_get_order' ) ) {
+			return $data;
+		}
+
+		$data['date'] = \Conformitico\Recesso54bis\WooCommerce\Integration::get_order_date( wc_get_order( $data['order_id'] ) );
+
+		if ( '' !== $data['date'] ) {
+			$data['date_from_order'] = true;
+		}
+
+		return $data;
+	}
+
+	/**
+	 * The values of a pending declaration to put back into the editable form.
+	 *
+	 * Used by the "Edit data" link of the confirmation screen and by the
+	 * recovery after a failed validation. A date taken from the order by
+	 * self::fill_order_date() is not the consumer's own entry: the field is
+	 * given back empty, as the consumer left it.
+	 *
+	 * @param array $data Pending or submitted declaration.
+	 * @return array Field values keyed by name, email, order, date, scope, details.
+	 */
+	public static function form_values( $data ) {
+
+		$values = array();
+
+		foreach ( array( 'name', 'email', 'order', 'date', 'scope', 'details' ) as $field ) {
+			if ( isset( $data[ $field ] ) ) {
+				$values[ $field ] = $data[ $field ];
+			}
+		}
+
+		if ( ! empty( $data['date_from_order'] ) ) {
+			$values['date'] = '';
+		}
+
+		return $values;
+	}
+
+	/**
 	 * Step 1: validate the declaration and show the confirmation screen.
 	 *
 	 * The request is NOT registered here. Article 11a(3) of Directive 2011/83/EU
@@ -160,6 +227,8 @@ class SubmissionHandler {
 		// Remember the resolved order so the confirmation screen can list its line
 		// items for a partial withdrawal without re-resolving the order reference.
 		$data['order_id'] = (int) $wc_validation['order_id'];
+
+		$data = self::fill_order_date( $data );
 
 		// 4. Stash the validated declaration and send the consumer to confirm it.
 		$token = wp_generate_password( 40, false );
@@ -483,14 +552,17 @@ class SubmissionHandler {
 		);
 
 		if ( ! empty( $data ) && is_array( $data ) ) {
-			$recover = array(
-				'name'     => isset( $data['name'] ) ? $data['name'] : '',
-				'email'    => isset( $data['email'] ) ? $data['email'] : '',
-				'order'    => isset( $data['order'] ) ? $data['order'] : '',
-				'date'     => isset( $data['date'] ) ? $data['date'] : '',
-				'scope'    => isset( $data['scope'] ) ? $data['scope'] : '',
-				'details'  => isset( $data['details'] ) ? $data['details'] : '',
-				'_invalid' => array_map( 'sanitize_key', (array) $invalid ),
+			$recover = array_merge(
+				array(
+					'name'    => '',
+					'email'   => '',
+					'order'   => '',
+					'date'    => '',
+					'scope'   => '',
+					'details' => '',
+				),
+				self::form_values( $data ),
+				array( '_invalid' => array_map( 'sanitize_key', (array) $invalid ) )
 			);
 
 			$recover_token = wp_generate_password( 20, false );
@@ -537,7 +609,7 @@ class SubmissionHandler {
 	 * @param string $email        Customer email.
 	 * @param string $order        Order reference.
 	 * @param string $scope        Withdrawal scope (full|partial).
-	 * @param string $date         Order date as submitted by the customer.
+	 * @param string $date         Order date as confirmed by the customer (typed, or taken from the order).
 	 * @param string $submitted_at GMT timestamp (Y-m-d H:i:s) the request was registered.
 	 * @return string Lowercase 64-char SHA-256 hex digest.
 	 */

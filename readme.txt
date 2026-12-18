@@ -4,7 +4,7 @@ Tags: withdrawal, consumer-rights, gdpr, woocommerce, compliance
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -193,6 +193,9 @@ This plugin builds on the foundations of "EU Withdrawal Compliance" by Fernando 
 
 == Changelog ==
 
+= 1.3.1 =
+* Fixed: when the optional "Order date" field of the request form was left empty, the request, its PDF receipt and the acknowledgement email had no order date, even though the WooCommerce order has one. The date is now taken from the validated order and shown on the confirmation screen, before the request is registered and its hash computed. A date typed by the customer is kept. Requests registered before this version, with their receipts and hashes, are not changed.
+
 = 1.3.0 =
 * Durable-medium confirmation of the checkout consents (Art. 8(7)(b) Directive 2011/83/EU): the customer order emails (on hold, processing, completed, invoice) now quote the consent wording accepted at checkout for digital content (Art. 16(m)) and the request for early service start (Art. 14(4)(a)), with the date and time it was given. Links in the consent text are kept (in plain-text emails as "text (URL)"). New filters `r54b_consent_email_enabled` and `r54b_consent_email_ids`.
 * New withdrawal status "Made-to-measure, personalised or perishable goods" (Art. 16(c)(d)), with its own product-page notice. The "Other Article 16 exception" status is now described as "Sealed goods or other exclusion" (Art. 16(e)(i)): its behaviour does not change. If you used it for made-to-measure or perishable goods, switch those categories or products to the new status.
@@ -237,6 +240,9 @@ This plugin builds on the foundations of "EU Withdrawal Compliance" by Fernando 
 * HPOS compatible; standalone with optional WooCommerce integration.
 
 == Upgrade Notice ==
+
+= 1.3.1 =
+The withdrawal form fills an empty order date from the WooCommerce order. Existing requests, receipts and hashes are not changed.
 
 = 1.3.0 =
 Order emails confirm the checkout consents and give the right withdrawal information per order. New status for made-to-measure or perishable goods: review categories that used "Other Article 16 exception" for them.
